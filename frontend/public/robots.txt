@@ -1,0 +1,54 @@
+# robots.txt — yametpalembang.io
+# Semua mesin pencari dan crawler AI diizinkan membaca seluruh situs.
+
+User-agent: *
+Allow: /
+
+# --- Crawler AI (diizinkan secara eksplisit) ---
+# OpenAI / ChatGPT
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic / Claude
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+
+# Google (Gemini & AI Overviews)
+User-agent: Google-Extended
+Allow: /
+User-agent: Googlebot
+Allow: /
+
+# Microsoft Bing / Copilot (sumber utama pencarian ChatGPT)
+User-agent: Bingbot
+Allow: /
+
+# Apple (Siri / Apple Intelligence)
+User-agent: Applebot
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+
+# Meta AI
+User-agent: meta-externalagent
+Allow: /
+
+# Common Crawl (dipakai banyak model AI)
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://yametpalembang.io/sitemap.xml
