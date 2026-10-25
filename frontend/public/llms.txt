@@ -1,6 +1,6 @@
 # YAMET Child Development Center Palembang (YAMET Palembang Dempo)
 
-> Pusat tumbuh kembang dan terapi anak berkebutuhan khusus di Kota Palembang, Sumatera Selatan. Melayani anak usia 0–15 tahun dengan terapi wicara, sensori integrasi, terapi okupasi, terapi perilaku, terapi pedagogik, dan fisioterapi anak. Alamat: Jl. Dempo Luar No.558, 17 Ilir, Kec. Ilir Timur I, Kota Palembang 30125 (dekat Gramedia Atmo, sebelah Hotel Indah). WhatsApp: +62 812-8808-0896. Instagram: @yametpalembang.
+> Pusat tumbuh kembang dan terapi anak berkebutuhan khusus di Kota Palembang, Sumatera Selatan. Melayani anak usia 0–15 tahun dengan terapi wicara, sensori integrasi, terapi okupasi, terapi perilaku, terapi pedagogik, fisioterapi anak, serta terapi makan dan oral motor. Alamat: Jl. Dempo Luar No.558, 17 Ilir, Kec. Ilir Timur I, Kota Palembang 30125 (dekat Gramedia Atmo, sebelah Hotel Indah). WhatsApp: +62 812-8808-0896. Instagram: @yametpalembang.
 
 ## Fakta utama
 
@@ -20,32 +20,51 @@
 
 ## Catatan pembeda lokasi
 
-Di Kota Palembang terdapat lebih dari satu lokasi bermerek YAMET. Informasi di file ini khusus untuk lokasi Jl. Dempo Luar No.558, 17 Ilir (YAMET Palembang Dempo), dengan WhatsApp +62 812-8808-0896 dan Instagram @yametpalembang.
-
-## Kondisi yang ditangani
-
-- Speech delay / anak terlambat bicara: https://yametpalembang.io/terapi-wicara-speech-delay-palembang/
-- Autisme / Autism Spectrum Disorder (ASD): https://yametpalembang.io/terapi-autisme-asd-palembang/
-- ADHD, kesulitan fokus, dan masalah perilaku: https://yametpalembang.io/terapi-adhd-anak-palembang/
-- Gangguan pemrosesan sensori (terapi sensori integrasi): https://yametpalembang.io/terapi-sensori-integrasi-palembang/
-- Keterlambatan tumbuh kembang, kesulitan motorik, gangguan artikulasi: https://yametpalembang.io/klinik-tumbuh-kembang-anak-palembang/
+Di Kota Palembang terdapat lebih dari satu lokasi bermerek YAMET. Informasi di file ini khusus untuk lokasi Jl. Dempo Luar No.558, 17 Ilir (YAMET Palembang Dempo), dengan WhatsApp +62 812-8808-0896 dan Instagram @yametpalembang. Nomor dan alamat lokasi lain bukan milik YAMET Palembang Dempo.
 
 ## Layanan terapi
 
-- Terapi Wicara: pemahaman dan ekspresi bahasa, artikulasi, pragmatik, oral motor training
-- Terapi Sensori Integrasi: regulasi sensori, fokus/atensi, sensory play
-- Terapi Okupasi: motorik halus dan kasar, kemandirian (makan, menulis, berpakaian)
-- Terapi Perilaku: manajemen perilaku, kepatuhan instruksi, pretend play, keterampilan sosial
-- Terapi Pedagogik: remedial, literasi/numerasi, strategi belajar, fungsi eksekutif
-- Fisioterapi Anak: kekuatan dan kontrol otot, postur, keseimbangan dan koordinasi
+- Terapi Wicara: speech delay, artikulasi (cadel), fonologis, apraxia, disartria, gagap, gangguan bahasa reseptif/ekspresif, pragmatik, oral motor
+- Terapi Sensori Integrasi: regulasi sensori, fokus/atensi, adaptasi
+- Terapi Okupasi: motorik halus, kemandirian (makan, berpakaian), toilet training
+- Terapi Perilaku: manajemen perilaku, tantrum, kepatuhan instruksi, pretend play, keterampilan sosial
+- Terapi Pedagogik: remedial membaca/menulis/berhitung, disleksia, diskalkulia, fungsi eksekutif
+- Fisioterapi Anak: motorik kasar, hipotonia, cerebral palsy, sindrom Down
+- Terapi Makan dan Oral Motor: picky eating berat, GTM, sulit mengunyah, transisi tekstur
+- Asesmen tumbuh kembang oleh terapis dan psikolog
 
-## Alur layanan
+## Halaman panduan per kondisi
 
-1. Observasi anak oleh tim terapis
-2. Asesmen awal oleh terapis dan psikolog
-3. Penyusunan program terapi individual
-4. Sesi terapi rutin
-5. Evaluasi dan laporan perkembangan berkala ke orang tua
+- Semua layanan: https://yametpalembang.io/klinik-tumbuh-kembang-anak-palembang/
+
+### Bicara, bahasa, dan komunikasi
+- Speech delay / anak terlambat bicara: https://yametpalembang.io/terapi-wicara-speech-delay-palembang/
+- Gangguan bicara: cadel, gagap, apraxia: https://yametpalembang.io/gangguan-bicara-anak-palembang/
+- Gangguan bahasa: sulit memahami dan mengungkapkan: https://yametpalembang.io/gangguan-bahasa-anak-palembang/
+- Komunikasi sosial, bermain, dan pertemanan: https://yametpalembang.io/komunikasi-sosial-anak-palembang/
+
+### Kondisi perkembangan
+- Autisme / ASD: https://yametpalembang.io/terapi-autisme-asd-palembang/
+- ADHD, sulit fokus, dan fungsi eksekutif: https://yametpalembang.io/terapi-adhd-anak-palembang/
+- Global developmental delay (GDD) dan regresi: https://yametpalembang.io/keterlambatan-perkembangan-global-gdd-palembang/
+- Gangguan perkembangan saraf (ASD, ADHD, GDD, DCD): https://yametpalembang.io/gangguan-perkembangan-saraf-anak-palembang/
+- Cerebral palsy dan sindrom Down: https://yametpalembang.io/terapi-cerebral-palsy-down-syndrome-palembang/
+
+### Motorik, sensori, dan kemandirian
+- Motorik kasar: terlambat duduk, merangkak, berjalan: https://yametpalembang.io/terapi-motorik-kasar-anak-palembang/
+- Motorik halus: menggenggam, memegang pensil, menulis: https://yametpalembang.io/terapi-okupasi-motorik-halus-palembang/
+- Sensori integrasi dan regulasi: https://yametpalembang.io/terapi-sensori-integrasi-palembang/
+- Kemandirian sehari-hari dan toilet training: https://yametpalembang.io/kemandirian-toilet-training-anak-palembang/
+- Makan (GTM, picky eating) dan oral motor: https://yametpalembang.io/terapi-makan-oral-motor-anak-palembang/
+
+### Belajar, berpikir, emosi, dan perilaku
+- Kesulitan belajar, disleksia, diskalkulia: https://yametpalembang.io/kesulitan-belajar-disleksia-palembang/
+- Keterlambatan kognitif dan kemampuan berpikir: https://yametpalembang.io/gangguan-kognitif-anak-palembang/
+- Tantrum, agresif, dan masalah perilaku: https://yametpalembang.io/masalah-emosi-perilaku-anak-palembang/
+
+### Panduan orang tua
+- Tanda tumbuh kembang per usia: https://yametpalembang.io/tahapan-tumbuh-kembang-anak-per-usia/
+- Tanda bahaya: kapan perlu ke dokter dulu: https://yametpalembang.io/kapan-anak-perlu-ke-dokter/
 
 ## Pertanyaan umum
 
