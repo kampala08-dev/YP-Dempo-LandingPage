@@ -85,7 +85,7 @@ export default function Gallery() {
             <div className="wrap flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
                 <h2 className="max-w-[22ch] text-[clamp(2.4rem,4.8vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.03em]">
                     Begini suasana sesi di YAMET.{" "}
-                    <span className="tone-muted-mat">Foto asli kegiatan terapi kami.</span>
+                    <span className="tone-muted-mat">Geser untuk melihat kegiatan lainnya.</span>
                 </h2>
                 <div className="flex shrink-0 gap-2.5">
                     <button type="button" onClick={() => scrollRail(-1)} disabled={edge.start} aria-label="Geser ke foto sebelumnya" className={arrow}>
