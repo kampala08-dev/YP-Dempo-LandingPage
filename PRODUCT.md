@@ -33,7 +33,7 @@ The differentiators parents confirmed, in this order:
 - Flow: Observasi Anak → Asesmen Awal → Program Individual → Sesi Terapi Rutin → Evaluasi & Laporan.
 - No doctor's referral is required. An existing referral or diagnosis is used as extra input.
 - Registration flow (stated by the owner, Dec 2026): first an observation with the therapist team, 60–90 minutes, a holistic check of the child's development; then an assessment with a psychologist, who establishes the diagnosis and recommends the therapy programme. Therapy starts after that.
-- The registration landing page is `/pendaftaran` (`frontend/src/pages/Pendaftaran.jsx`). Its list of what the observation checks (communication, gross and fine motor, social and behaviour, sensory, daily independence) was drafted from the service list and still needs the owner's confirmation.
+- The registration landing page is `/pendaftaran` (`frontend/src/pages/Pendaftaran.jsx`). Its list of what the observation checks (communication, gross and fine motor, social and behaviour, cognitive, sensory, daily independence) was drafted from the service list; the owner asked for the cognitive check to be added (Dec 2026), and the rest still needs confirmation.
 - WhatsApp messages are answered by the admin team, not by therapists (confirmed by the owner, Dec 2026). Copy says "tanya tim kami", not "tanya terapis kami".
 - Registration and pricing questions go through WhatsApp. Prices depend on the therapy type and the number of sessions per month, and are not published.
 - Parents wait in a comfortable waiting room with CCTV so they can watch their child's session (mentioned repeatedly in Google reviews).

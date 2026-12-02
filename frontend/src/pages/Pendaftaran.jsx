@@ -25,6 +25,7 @@ const DICEK = [
     { label: "Motorik kasar", dot: "bg-domain-kasar" },
     { label: "Motorik halus", dot: "bg-domain-halus" },
     { label: "Sosial dan perilaku", dot: "bg-domain-sosial" },
+    { label: "Kognitif", dot: "bg-white" },
     { label: "Sensori", dot: "bg-white" },
     { label: "Kemandirian sehari-hari", dot: "bg-white" },
 ];
