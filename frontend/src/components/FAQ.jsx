@@ -11,25 +11,25 @@ import {
 export const FAQS = [
     {
         q: "Usia berapa anak sudah bisa mulai terapi?",
-        a: "YAMET melayani anak dari usia 0 hingga 15 tahun. Terapi dapat dimulai sejak dini — bahkan untuk bayi yang terdeteksi mengalami keterlambatan perkembangan. Semakin dini intervensi dilakukan, semakin optimal hasilnya bagi tumbuh kembang si kecil.",
+        a: "YAMET menerima anak usia 0 sampai 15 tahun. Bayi pun bisa mulai terapi kalau sudah terlihat ada keterlambatan. Makin cepat dimulai, makin baik hasilnya untuk tumbuh kembang si kecil.",
     },
     {
         q: "Berapa durasi dan frekuensi sesi terapinya?",
-        a: "Setiap sesi berlangsung 60 menit — terdiri dari 50 menit terapi bersama anak dan 10 menit laporan kepada orang tua, sehingga Anda selalu memahami perkembangan serta aktivitas yang dilakukan si kecil. Frekuensi sesi ditentukan berdasarkan kebutuhan anak setelah observasi & asesmen awal.",
+        a: "Satu sesi 60 menit: 50 menit terapi bersama anak, lalu 10 menit terapis menjelaskan ke Ayah atau Bunda apa yang dilatih hari itu. Berapa kali seminggu ditentukan setelah observasi dan asesmen, sesuai kebutuhan anak.",
     },
     {
         q: "Apakah perlu rujukan dari dokter?",
-        a: "Tidak wajib. Anda dapat langsung datang untuk konsultasi awal. Namun, jika sudah memiliki hasil pemeriksaan dokter spesialis anak atau psikiater, kami akan dengan senang hati menjadikannya sebagai referensi tambahan untuk mendukung program terapi anak.",
+        a: "Tidak wajib. Ayah dan Bunda bisa langsung datang untuk konsultasi awal. Kalau sudah punya hasil pemeriksaan dari dokter spesialis anak atau psikiater, bawa saja. Hasil itu kami pakai sebagai bahan tambahan untuk menyusun program.",
     },
     {
         q: "Bagaimana cara mendaftar?",
         wa: { label: "Daftar lewat WhatsApp", text: "Halo YAMET Palembang Dempo, saya ingin mendaftarkan anak saya untuk observasi." },
-        a: "Cukup hubungi WhatsApp kami untuk konsultasi. Tim YAMET akan membantu menjadwalkan observasi & asesmen awal sesuai ketersediaan Anda, lalu menjelaskan langkah-langkah selanjutnya dengan ramah dan jelas.",
+        a: "Hubungi kami lewat WhatsApp. Admin akan mengatur jadwal observasi bersama tim terapis, lalu asesmen bersama psikolog, dan menjelaskan langkah berikutnya.",
     },
     {
         q: "Berapa estimasi biaya dan paketnya?",
         wa: { label: "Tanya biaya lewat WhatsApp", text: "Halo YAMET Palembang Dempo, saya ingin bertanya soal biaya dan paket terapi." },
-        a: "Biaya disesuaikan dengan jenis terapi yang dibutuhkan dan jumlah sesi per bulan, sehingga fleksibel mengikuti kebutuhan dan kondisi setiap anak. Untuk informasi paket dan biaya terbaru, silakan hubungi kami via WhatsApp — tim YAMET akan dengan senang hati membantu.",
+        a: "Biayanya tergantung jenis terapi dan jumlah sesi per bulan, jadi berbeda untuk tiap anak. Untuk paket dan biaya terbaru, tanyakan lewat WhatsApp.",
     },
 ];
 

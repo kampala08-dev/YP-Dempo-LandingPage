@@ -23,27 +23,27 @@ const SERVICES = [
 const CONDITIONS = [
     {
         title: "Speech delay",
-        desc: "Anak belum mengeluarkan kata atau kalimat sesuai usianya: belum mengoceh, kosakata terbatas, atau sulit merangkai kalimat. Terapi wicara membantu memancing kemampuan bicara, bahasa, dan komunikasinya.",
+        desc: "Anak belum bicara sesuai usianya. Misalnya belum mengoceh, kata yang dikuasai masih sedikit, atau sulit merangkai kalimat. Terapi wicara melatih kemampuan bicara, bahasa, dan komunikasinya.",
     },
     {
         title: "Autisme / ASD",
-        desc: "Kondisi perkembangan yang memengaruhi cara anak berkomunikasi, berinteraksi, dan berperilaku, misalnya kontak mata terbatas, perilaku berulang, atau sensitif terhadap rangsangan. Intervensi dini lewat terapi perilaku dan sensori integrasi sangat membantu.",
+        desc: "Autisme memengaruhi cara anak berkomunikasi, bergaul, dan berperilaku. Tandanya antara lain jarang menatap mata, mengulang-ulang gerakan, atau sangat peka terhadap suara dan sentuhan. Terapi perilaku dan sensori integrasi yang dimulai sejak dini sangat membantu.",
     },
     {
         title: "Gangguan artikulasi",
-        desc: "Anak kesulitan melafalkan bunyi atau huruf tertentu sehingga ucapannya sulit dimengerti orang lain. Melalui latihan terarah, ia dibimbing mengucapkan bunyi dengan lebih jelas dan percaya diri.",
+        desc: "Anak sulit mengucapkan bunyi atau huruf tertentu, sehingga ucapannya sulit dipahami orang lain. Lewat latihan, ia belajar mengucapkannya dengan lebih jelas.",
     },
     {
         title: "Keterlambatan tumbuh kembang",
-        desc: "Pencapaian perkembangan seperti duduk, berjalan, bicara, atau bermain belum muncul sesuai tahapan usianya. Observasi dan asesmen membantu menemukan area yang perlu lebih dulu distimulasi.",
+        desc: "Kemampuan seperti duduk, berjalan, bicara, atau bermain belum muncul pada usia yang semestinya. Observasi dan asesmen menunjukkan bagian mana yang perlu dilatih lebih dulu.",
     },
     {
         title: "Kesulitan motorik",
-        desc: "Anak kesulitan pada gerakan besar (berjalan, melompat, keseimbangan) maupun gerakan halus (menggenggam, menulis, menggunting). Fisioterapi dan terapi okupasi melatih kekuatan, koordinasi, serta kemandiriannya.",
+        desc: "Anak kesulitan dengan gerakan besar seperti berjalan, melompat, dan menjaga keseimbangan, atau gerakan halus seperti menggenggam, menulis, dan menggunting. Fisioterapi dan terapi okupasi melatih kekuatan, koordinasi, dan kemandiriannya.",
     },
     {
         title: "Kesulitan fokus & perilaku",
-        desc: "Anak sulit memusatkan perhatian, mudah teralihkan, atau menunjukkan emosi yang sulit dikendalikan. Pendekatan perilaku dan dukungan psikologis membantunya menjadi lebih fokus, tenang, dan adaptif.",
+        desc: "Anak sulit memusatkan perhatian, mudah teralihkan, atau emosinya sulit dikendalikan. Terapi perilaku dan dukungan psikologis membantunya lebih fokus dan tenang.",
     },
 ];
 

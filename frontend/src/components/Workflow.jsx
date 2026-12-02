@@ -7,9 +7,9 @@ const EASE = [0.16, 1, 0.3, 1];
 const STEPS = [
     { title: "Observasi Anak", desc: "60–90 menit bersama tim terapis: tumbuh kembang si kecil dicek secara menyeluruh." },
     { title: "Asesmen Psikolog", desc: "Psikolog menegakkan diagnosis dan memberi saran program terapi." },
-    { title: "Program Individual", desc: "Program disusun dari hasil asesmen, bukan satu solusi untuk semua." },
-    { title: "Sesi Terapi Rutin", desc: "Pendampingan rutin yang terstruktur dan menyenangkan untuk anak." },
-    { title: "Evaluasi & Laporan", desc: "Perkembangan dievaluasi berkala dan dilaporkan ke orang tua." },
+    { title: "Program Individual", desc: "Program disusun khusus untuk si kecil dari hasil asesmen." },
+    { title: "Sesi Terapi Rutin", desc: "Terapi rutin sesuai program, dengan cara yang menyenangkan untuk anak." },
+    { title: "Evaluasi & Laporan", desc: "Perkembangannya dicek berkala dan dilaporkan ke Ayah & Bunda." },
 ];
 
 // One session measured like a dimension drawing: 50 minutes therapy + 10 minutes report.
