@@ -50,7 +50,7 @@ function AgeTabs({ active, onSelect }) {
                             aria-controls={`panel-${g.id}`}
                             tabIndex={g.id === active ? 0 : -1}
                             onClick={() => onSelect(g.id)}
-                            className="age-tag scroll-mx-4 px-5 py-2.5 text-[1.02rem]"
+                            className="age-tag min-h-[44px] scroll-mx-4 px-5 py-2.5 text-[1.02rem] [&[aria-selected=true]]:bg-sun"
                             data-testid={`growth-tab-${g.id}`}
                         >
                             {g.label}
@@ -81,7 +81,7 @@ function Stage({ stage }) {
                 {stage.cats.map((c) => (
                     <div key={c.key} className="grid grid-cols-[8.5rem_1fr] gap-4 py-3.5 sm:grid-cols-[10rem_1fr]">
                         <dt className="flex items-start gap-2.5 text-[0.98rem] font-semibold text-yamet-ink">
-                            <span aria-hidden="true" className={`mt-[0.3em] h-3 w-3 shrink-0 rounded-full ring-2 ring-yamet-ink ${DOMAINS[c.key]?.dot || "bg-paper"}`} />
+                            <span aria-hidden="true" className={`mt-[0.3em] h-3 w-3 shrink-0 rounded-full ring-2 ring-yamet-ink ${DOMAINS[c.key]?.dot || "bg-white"}`} />
                             {c.title}
                         </dt>
                         <dd className="text-[1.02rem] leading-snug text-ink-soft">{c.points.join(" · ")}</dd>
@@ -110,9 +110,9 @@ export default function GrowthJourney({ activeAge, onSelectAge }) {
     const group = AGE_GROUPS.find((g) => g.id === activeAge) || AGE_GROUPS[0];
 
     return (
-        <section id="tumbuh-kembang" data-testid="growth-section" className="bg-sun pb-20 sm:pb-24 lg:pb-32">
+        <section id="tumbuh-kembang" data-testid="growth-section" className="bg-paper pb-20 sm:pb-24 lg:pb-32">
             <div className="wrap">
-                <div className="grid gap-8 border-t-[3px] border-yamet-ink pt-16 sm:pt-20 lg:grid-cols-12 lg:items-end lg:pt-28">
+                <div className="grid gap-8 pt-10 sm:pt-12 lg:grid-cols-12 lg:items-end lg:pt-14">
                     <h2 className="text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.03em] lg:col-span-8">
                         Tahap tumbuh kembang, usia demi usia.{" "}
                         <span className="tone-muted-sun">Kalau ada yang belum muncul, tanyakan ke tim kami.</span>
@@ -124,7 +124,7 @@ export default function GrowthJourney({ activeAge, onSelectAge }) {
                 </div>
 
                 {/* The reading board: cream paper on the yellow wall */}
-                <div className="mt-10 rounded-[28px] border-[3px] border-yamet-ink bg-paper px-5 py-8 sm:px-10 sm:py-10 lg:mt-12 lg:px-14 lg:py-14" data-testid="growth-board">
+                <div className="mt-10 rounded-[28px] border-[3px] border-yamet-ink bg-white px-5 py-8 sm:px-10 sm:py-10 lg:mt-12 lg:px-14 lg:py-14" data-testid="growth-board">
                 <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                         key={group.id}

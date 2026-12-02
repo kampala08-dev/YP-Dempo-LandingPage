@@ -3,178 +3,127 @@ import { motion, useReducedMotion } from "framer-motion";
 import { AGE_GROUPS } from "../data/ages";
 import { waLink, GOOGLE_RATING, GOOGLE_REVIEW_COUNT, GOOGLE_REVIEW_URL } from "../data/site";
 import { WhatsAppIcon, StarIcon } from "./Icons";
+import { ArrowBadge, CloudDivider, Doodle, Sticker } from "./Playful";
 
 const EASE = [0.16, 1, 0.3, 1];
 
-/**
- * The age ruler: a measured vertical scale beside the real child.
- * Oldest checkpoint at the top, youngest at the bottom (height grows with age).
- * Each tag is a button: it selects the age and takes the parent to its milestones.
- */
-function AgeRuler({ active, onSelect }) {
-    const reduce = useReducedMotion();
+/** Age chooser: six tags; each selects the age and jumps to its milestones. */
+function AgePicker({ active, onSelect }) {
     const groups = [...AGE_GROUPS].reverse();
-
     return (
-        <div className="relative flex h-full" data-testid="hero-age-ruler">
-            {/* Double-headed dimension arrow with dashed caps */}
-            <div aria-hidden="true" className="relative mr-3 w-3 sm:mr-4">
-                <span className="absolute -left-6 top-0 w-12 border-t-2 border-dashed border-yamet-ink/70" />
-                <span className="absolute -left-6 bottom-0 w-12 border-t-2 border-dashed border-yamet-ink/70" />
-                <motion.span
-                    className="absolute bottom-1 left-1/2 top-1 w-[2px] -translate-x-1/2 origin-bottom bg-yamet-ink"
-                    initial={reduce ? false : { scaleY: 0 }}
-                    animate={{ scaleY: 1 }}
-                    transition={{ duration: 1.1, ease: EASE, delay: 0.25 }}
-                />
-                <svg className="absolute -top-0.5 left-1/2 h-3 w-3 -translate-x-1/2" viewBox="0 0 12 12">
-                    <path d="M6 0 12 10H0Z" fill="currentColor" className="text-yamet-ink" />
-                </svg>
-                <svg className="absolute -bottom-0.5 left-1/2 h-3 w-3 -translate-x-1/2" viewBox="0 0 12 12">
-                    <path d="M6 12 0 2h12Z" fill="currentColor" className="text-yamet-ink" />
-                </svg>
-            </div>
-
-            {/* The scale: a rule with minor ticks, a major tick per checkpoint */}
-            <div className="relative flex-1">
-                <motion.div
-                    aria-hidden="true"
-                    className="absolute bottom-0 left-0 top-0 w-5 origin-bottom border-l-[3px] border-yamet-ink sm:w-6"
-                    style={{
-                        backgroundImage:
-                            "repeating-linear-gradient(to top, #19150C 0 2px, transparent 2px 16px)",
-                        backgroundSize: "55% 100%",
-                        backgroundRepeat: "no-repeat",
-                    }}
-                    initial={reduce ? false : { scaleY: 0 }}
-                    animate={{ scaleY: 1 }}
-                    transition={{ duration: 1.1, ease: EASE, delay: 0.25 }}
-                />
-                <ul className="relative flex h-full flex-col justify-between py-[6%]" aria-label="Pilih usia anak">
-                    {groups.map((g, i) => {
-                        const isActive = g.id === active;
-                        return (
-                            <motion.li
-                                key={g.id}
-                                className="flex items-center"
-                                initial={reduce ? false : { opacity: 0, x: 12 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.6, ease: EASE, delay: 0.55 + (groups.length - 1 - i) * 0.08 }}
-                            >
-                                {/* major tick + connector + dot */}
-                                <span aria-hidden="true" className="h-[3px] w-6 bg-yamet-ink sm:w-9" />
-                                <span aria-hidden="true" className="h-[2px] w-3 bg-yamet-ink/70 sm:w-6" />
-                                <span aria-hidden="true" className="-ml-1 mr-2 h-2.5 w-2.5 rounded-full bg-yamet-ink sm:mr-3" />
-                                <button
-                                    type="button"
-                                    className="age-tag px-3 py-1.5 text-[0.82rem] sm:px-4 sm:py-2 sm:text-[0.95rem] lg:text-[1.02rem]"
-                                    aria-pressed={isActive}
-                                    onClick={() => onSelect(g.id, { scroll: true })}
-                                    data-testid={`hero-age-${g.id}`}
-                                >
-                                    {g.label}
-                                    <span className="sr-only">: lihat tahap tumbuh kembangnya</span>
-                                </button>
-                            </motion.li>
-                        );
-                    })}
-                </ul>
-            </div>
+        <div data-testid="hero-age-picker">
+            <p id="pilih-usia-label" className="text-[1.15rem] font-semibold leading-tight text-yamet-ink">
+                Pilih usia si kecil
+            </p>
+            <ul className="mt-3 grid grid-cols-3 gap-2 lg:grid-cols-2 lg:gap-2.5" aria-labelledby="pilih-usia-label">
+                {groups.map((g) => (
+                    <li key={g.id}>
+                        <button
+                            type="button"
+                            className="age-tag min-h-[44px] w-full justify-center px-2 text-[0.92rem] sm:text-[1rem]"
+                            aria-pressed={g.id === active}
+                            onClick={() => onSelect(g.id, { scroll: true })}
+                            data-testid={`hero-age-${g.id}`}
+                        >
+                            {g.label}
+                            <span className="sr-only">: lihat tahap tumbuh kembangnya</span>
+                        </button>
+                    </li>
+                ))}
+            </ul>
+            <p className="mt-3 text-[0.95rem] italic text-brown" data-testid="hero-disclaimer">
+                Panduan edukatif, bukan diagnosis.
+            </p>
         </div>
     );
 }
 
 export default function Hero({ activeAge, onSelectAge }) {
     const reduce = useReducedMotion();
-    const rise = (delay) =>
-        reduce
-            ? {}
-            : {
-                  initial: { opacity: 0, y: 22 },
-                  animate: { opacity: 1, y: 0 },
-                  transition: { duration: 0.8, ease: EASE, delay },
-              };
+    const enter = (delay, from = { opacity: 0, y: 22 }) =>
+        reduce ? {} : { initial: from, animate: { opacity: 1, y: 0, scale: 1, rotate: 0 }, transition: { duration: 0.8, ease: EASE, delay } };
 
     return (
-        <section
-            id="top"
-            data-testid="hero-section"
-            className="relative overflow-hidden bg-sun pt-[76px] lg:pt-[92px]"
-        >
-            <div className="wrap relative pb-12 pt-6 lg:flex lg:min-h-[min(calc(100svh-92px),860px)] lg:items-center lg:py-12">
-                {/* Copy: left half; the headline may reach just past it, as in the comp */}
-                <div className="relative z-20 lg:w-[54%]">
-                    <motion.h1
-                        {...rise(0)}
-                        data-testid="hero-headline"
-                        className="max-w-[11ch] text-[clamp(3rem,6.3vw,6.1rem)] font-bold leading-[0.98] tracking-[-0.035em] text-yamet-ink"
-                    >
+        <section id="top" data-testid="hero-section" className="relative overflow-hidden bg-sun pt-[76px] lg:pt-[92px]">
+            <div className="wrap relative pb-24 sm:pb-32 lg:h-[min(calc(100svh-92px),820px)] lg:min-h-[700px] lg:pb-0">
+                {/* The name, big and tilted, behind everything */}
+                <div aria-hidden="true" className="relative select-none pt-7 lg:absolute lg:inset-x-0 lg:top-[5%] lg:pt-0">
+                    {/* the tilt lives on the wrapper: the entrance animation owns the inner transform */}
+                    <div className="-rotate-[5deg]">
+                        <motion.p
+                            {...enter(0, { opacity: 0, y: 40 })}
+                            className="text-center text-[27vw] font-black leading-[0.82] tracking-[-0.045em] text-white lg:text-[min(23.5vw,21.5rem)]"
+                        >
+                            YAMET
+                        </motion.p>
+                    </div>
+                    <Sticker domain="komunikasi" className="absolute left-[6%] top-[-6%] h-[17vw] w-[17vw] -rotate-12 lg:left-[14%] lg:top-[-12%] lg:h-28 lg:w-28" />
+                    <Sticker domain="kasar" className="absolute right-[3%] top-[2%] h-[15vw] w-[15vw] rotate-12 lg:right-[11%] lg:top-[-4%] lg:h-24 lg:w-24" />
+                    <Sticker domain="sosial" className="absolute left-[60%] top-[78%] z-20 h-[14vw] w-[14vw] rotate-6 lg:left-[61%] lg:top-[70%] lg:h-[5.5rem] lg:w-[5.5rem]" />
+                </div>
+
+                {/* Real photo, standing in front of the name */}
+                <div className="relative z-10 -mt-[9vw] flex justify-center lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-[72%]">
+                    <motion.img
+                        {...enter(0.15, { opacity: 0, y: 36 })}
+                        src="/hero/anak-terapis.webp"
+                        alt="Seorang anak melompat di atas ban sambil digandeng terapis YAMET di ruang terapi."
+                        width="690"
+                        height="850"
+                        fetchPriority="high"
+                        draggable="false"
+                        className="block h-[320px] w-auto select-none sm:h-[420px] lg:h-full"
+                    />
+                </div>
+
+                {/* What this is and what to do */}
+                <motion.div {...enter(0.25)} className="relative z-30 mt-6 lg:absolute lg:bottom-[11%] lg:left-10 lg:mt-0 lg:w-[330px]">
+                    <h1 data-testid="hero-headline" className="text-[2.1rem] font-bold leading-[1.02] tracking-[-0.03em] text-yamet-ink lg:text-[2.35rem]">
                         Si kecil sudah sampai mana?
-                    </motion.h1>
-
-                    <motion.p
-                        {...rise(0.08)}
-                        data-testid="hero-subheadline"
-                        className="mt-6 max-w-[18ch] text-[clamp(1.5rem,2.7vw,2.4rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-brown"
-                    >
-                        Kenali tahap tumbuh kembangnya, lalu tanya tim kami.
-                    </motion.p>
-
-                    <motion.div {...rise(0.16)} className="mt-9 flex flex-col items-start gap-5">
+                    </h1>
+                    <p data-testid="hero-subheadline" className="mt-3 text-[1.1rem] leading-snug text-yamet-ink">
+                        YAMET Child Development Center, pusat tumbuh kembang dan terapi anak di Palembang Dempo. Kenali
+                        tahap usianya, lalu tanya tim kami.
+                    </p>
+                    <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-4">
                         <a
                             href={waLink()}
                             target="_blank"
                             rel="noopener noreferrer"
                             data-testid="hero-cta-whatsapp"
-                            className="pill pill-ink h-[3.75rem] px-8 text-[1.2rem] sm:h-16 sm:px-9 sm:text-[1.3rem]"
+                            className="pill pill-ink h-14 pl-6 pr-3 text-[1.1rem]"
                         >
-                            <WhatsAppIcon className="h-6 w-6 sm:h-7 sm:w-7" />
+                            <WhatsAppIcon className="h-6 w-6" />
                             Tanya via WhatsApp
+                            <ArrowBadge />
                         </a>
-                        <a
-                            href={GOOGLE_REVIEW_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group inline-flex items-center gap-2.5 rounded-full text-[1.15rem] font-semibold text-yamet-ink"
-                            data-testid="hero-rating"
-                        >
-                            <StarIcon className="h-6 w-6" />
-                            <span className="tabular-nums">{GOOGLE_RATING}</span>
-                            <span aria-hidden="true">·</span>
-                            <span className="underline decoration-yamet-ink/30 decoration-2 underline-offset-4 transition-colors group-hover:decoration-yamet-ink">
-                                {GOOGLE_REVIEW_COUNT} ulasan Google
-                            </span>
-                        </a>
-                        <p className="max-w-[34ch] text-[1.05rem] font-medium leading-snug text-brown" data-testid="hero-identity">
-                            YAMET Child Development Center: pusat tumbuh kembang dan terapi anak di Palembang Dempo.
-                        </p>
-                    </motion.div>
-                </div>
-
-                {/* Child + ruler: the right part of the wall, from the comp's 46% line to the edge */}
-                <div className="relative mt-10 lg:absolute lg:bottom-[5%] lg:left-[45%] lg:right-10 lg:top-[4%] lg:mt-0">
-                    <div className="relative mx-auto flex h-[420px] max-w-[560px] items-end sm:h-[540px] lg:h-full lg:max-w-none">
-                        <motion.img
-                            src="/hero/anak-terapis.webp"
-                            alt="Seorang anak melompat di atas ban sambil digandeng terapis YAMET di ruang terapi."
-                            width="690"
-                            height="850"
-                            fetchPriority="high"
-                            className="relative z-10 h-[80%] w-auto min-w-0 max-w-[64%] shrink select-none object-contain object-bottom lg:h-[84%] lg:max-w-[70%]"
-                            draggable="false"
-                            initial={reduce ? false : { opacity: 0, y: 30 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 1, ease: EASE, delay: 0.15 }}
-                        />
-                        <div className="relative ml-1 h-full w-[150px] shrink-0 pb-6 pt-1 sm:ml-3 sm:w-[190px] lg:w-[210px]">
-                            <AgeRuler active={activeAge} onSelect={onSelectAge} />
-                        </div>
+                        <Doodle kind="loop" className="hidden h-12 w-32 text-yamet-ink lg:block" />
                     </div>
-                    <p className="mt-2 text-right text-[0.95rem] italic text-brown lg:absolute lg:-bottom-6 lg:right-0 lg:mt-0" data-testid="hero-disclaimer">
-                        Ketuk usia si kecil. Panduan edukatif, bukan diagnosis.
-                    </p>
-                </div>
+                    <a
+                        href={GOOGLE_REVIEW_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group mt-5 inline-flex items-center gap-2.5 rounded-full text-[1.08rem] font-semibold text-yamet-ink"
+                        data-testid="hero-rating"
+                    >
+                        <StarIcon className="h-5 w-5" />
+                        <span className="tabular-nums">{GOOGLE_RATING}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="underline decoration-yamet-ink/30 decoration-2 underline-offset-4 transition-colors group-hover:decoration-yamet-ink">
+                            {GOOGLE_REVIEW_COUNT} ulasan Google
+                        </span>
+                    </a>
+                </motion.div>
+
+                {/* Choose the age */}
+                <motion.div {...enter(0.35)} className="relative z-30 mt-10 lg:absolute lg:bottom-[19%] lg:right-10 lg:mt-0 lg:w-[270px]">
+                    <Doodle kind="swoop" className="absolute -left-[8.5rem] top-0 hidden h-12 w-32 text-yamet-ink lg:block" />
+                    <AgePicker active={activeAge} onSelect={onSelectAge} />
+                </motion.div>
             </div>
+
+            {/* The next section rises into the hero as a cloud, in front of the photo's feet */}
+            <CloudDivider className="pointer-events-none absolute inset-x-0 bottom-[-1px] z-20 h-[64px] sm:h-[96px] lg:h-[118px]" />
         </section>
     );
 }

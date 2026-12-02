@@ -1,17 +1,23 @@
 import React from "react";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { waLink } from "../data/site";
-import { DOMAINS, DOMAIN_ORDER, CROSS_DOMAIN_DOT } from "../data/domains";
+import { ArrowBadge, Sticker } from "./Playful";
 
 // Daftar layanan terapi resmi YAMET Dempo (dari pemilik klinik, 8 Okt 2026).
 // "points" = fokus tiap terapi.
 const SERVICES = [
-    { id: "wicara", title: "Terapi Wicara", dot: DOMAINS.komunikasi.dot, points: ["Pemahaman & ekspresi bahasa", "Artikulasi", "Pragmatik", "Oral motor training"] },
-    { id: "sensori", title: "Terapi Sensori Integrasi", dot: CROSS_DOMAIN_DOT, points: ["Regulasi sensori", "Fokus & atensi", "Sensory play"] },
-    { id: "okupasi", title: "Terapi Okupasi", dot: DOMAINS.gerakHalus.dot, points: ["Motorik halus & kasar", "Kemandirian (makan, menulis, berpakaian)"] },
-    { id: "perilaku", title: "Terapi Perilaku", dot: DOMAINS.sosial.dot, points: ["Manajemen perilaku", "Kepatuhan instruksi", "Pretend play", "Keterampilan sosial"] },
-    { id: "pedagogik", title: "Terapi Pedagogik", dot: CROSS_DOMAIN_DOT, points: ["Remedial", "Literasi & numerasi", "Strategi belajar", "Fungsi eksekutif"] },
-    { id: "fisioterapi", title: "Fisioterapi", dot: DOMAINS.gerakKasar.dot, points: ["Kekuatan & kontrol otot", "Postur", "Keseimbangan & koordinasi"] },
+    { id: "wicara", title: "Terapi Wicara", domain: "komunikasi", card: "bg-domain-komunikasi text-white", chip: "bg-white/20", badge: "bg-white text-yamet-ink",
+      plain: "Untuk anak yang terlambat bicara atau ucapannya belum jelas.", points: ["Pemahaman & ekspresi bahasa", "Artikulasi", "Pragmatik", "Oral motor training"] },
+    { id: "sensori", title: "Terapi Sensori Integrasi", card: "bg-yamet-ink text-white", chip: "bg-white/15", badge: "bg-sun text-yamet-ink",
+      plain: "Untuk anak yang mudah terganggu rangsangan atau sulit tenang dan fokus.", points: ["Regulasi sensori", "Fokus & atensi", "Sensory play"] },
+    { id: "okupasi", title: "Terapi Okupasi", domain: "halus", card: "bg-domain-halus text-white", chip: "bg-white/20", badge: "bg-white text-yamet-ink",
+      plain: "Untuk melatih gerak tangan dan kemandirian sehari-hari.", points: ["Motorik halus & kasar", "Kemandirian (makan, menulis, berpakaian)"] },
+    { id: "perilaku", title: "Terapi Perilaku", domain: "sosial", card: "bg-domain-sosial text-white", chip: "bg-white/20", badge: "bg-white text-yamet-ink",
+      plain: "Untuk anak yang sulit mengikuti arahan atau bermain bersama teman.", points: ["Manajemen perilaku", "Kepatuhan instruksi", "Pretend play", "Keterampilan sosial"] },
+    { id: "pedagogik", title: "Terapi Pedagogik", card: "bg-paper text-yamet-ink", chip: "bg-yamet-ink/10", badge: "bg-yamet-ink text-paper",
+      plain: "Untuk anak yang kesulitan membaca, menulis, atau berhitung.", points: ["Remedial", "Literasi & numerasi", "Strategi belajar", "Fungsi eksekutif"] },
+    { id: "fisioterapi", title: "Fisioterapi", domain: "kasar", card: "bg-domain-kasar text-white", chip: "bg-white/20", badge: "bg-white text-yamet-ink",
+      plain: "Untuk kekuatan otot, postur, dan keseimbangan.", points: ["Kekuatan & kontrol otot", "Postur", "Keseimbangan & koordinasi"] },
 ];
 
 const CONDITIONS = [
@@ -50,45 +56,34 @@ export default function Services() {
                     <span className="tone-muted-sun">Dipilih dari hasil asesmen si kecil.</span>
                 </h2>
 
-                <ul className="mt-12 flex flex-wrap gap-x-6 gap-y-2 text-[0.98rem] text-yamet-ink lg:mt-16" aria-label="Kode warna aspek perkembangan">
-                    {DOMAIN_ORDER.map((k) => (
-                        <li key={k} className="inline-flex items-center gap-2">
-                            <span aria-hidden="true" className={`h-3 w-3 rounded-full ring-2 ring-yamet-ink ${DOMAINS[k].dot}`} />
-                            {DOMAINS[k].label}
-                        </li>
-                    ))}
-                    <li className="inline-flex items-center gap-2">
-                        <span aria-hidden="true" className={`h-3 w-3 rounded-full ring-2 ring-yamet-ink ${CROSS_DOMAIN_DOT}`} />
-                        Lintas aspek
-                    </li>
-                </ul>
-
-                <ul className="mt-6 border-t-[3px] border-yamet-ink">
+                <ul className="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:mt-16 lg:grid-cols-3">
                     {SERVICES.map((s) => (
-                        <li key={s.id} id={`layanan-${s.id}`} className="scroll-mt-28 border-b border-yamet-ink/[0.14]" data-testid={`service-${s.id}`}>
+                        <li key={s.id} id={`layanan-${s.id}`} className="scroll-mt-28" data-testid={`service-${s.id}`}>
                             <a
                                 href={waLink(`Halo YAMET Palembang Dempo, saya ingin bertanya tentang ${s.title} untuk anak saya.`)}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-3 py-6 transition-colors duration-200 hover:bg-white/35 sm:gap-x-6 sm:px-3 lg:grid-cols-[auto_minmax(0,1.1fr)_minmax(0,1fr)_auto] lg:py-8"
+                                aria-label={`Tanya soal ${s.title} lewat WhatsApp`}
+                                className={`group flex h-full min-h-[300px] flex-col rounded-[28px] p-6 transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:rounded-[28px] sm:p-7 ${s.card}`}
                             >
-                                <span aria-hidden="true" className={`h-4 w-4 rounded-full ring-2 ring-yamet-ink sm:h-5 sm:w-5 ${s.dot}`} />
-                                <h3 className="text-[clamp(1.6rem,3.2vw,2.6rem)] font-bold leading-[1.05] tracking-[-0.025em]">
-                                    {s.title}
-                                </h3>
-                                <ul className="col-span-3 col-start-1 flex flex-wrap gap-2 sm:col-span-2 sm:col-start-2 lg:col-span-1 lg:col-start-3 lg:row-start-1">
+                                <span className="flex items-start justify-between gap-4">
+                                    <span className="max-w-[24ch] text-[1.1rem] leading-snug">{s.plain}</span>
+                                    {s.domain ? (
+                                        <Sticker domain={s.domain} className="h-14 w-14 shrink-0 [&_path]:fill-white/25" />
+                                    ) : (
+                                        <span aria-hidden="true" className="h-14 w-14 shrink-0" />
+                                    )}
+                                </span>
+                                <ul className="mt-5 flex flex-wrap gap-1.5">
                                     {s.points.map((p) => (
-                                        <li
-                                            key={p}
-                                            className="rounded-full border border-yamet-ink/25 px-3 py-1 text-[0.95rem] font-medium text-ink-soft"
-                                        >
+                                        <li key={p} className={`rounded-full px-3 py-1 text-[0.92rem] font-medium ${s.chip}`}>
                                             {p}
                                         </li>
                                     ))}
                                 </ul>
-                                <span className="col-start-3 row-start-1 inline-flex items-center gap-1.5 rounded-full text-[1rem] font-semibold lg:col-start-4">
-                                    <span className="hidden sm:inline">Tanya</span>
-                                    <ArrowUpRight className="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                                <span className="mt-auto flex items-end justify-between gap-4 pt-8">
+                                    <h3 className="text-[clamp(1.75rem,2.6vw,2.2rem)] font-bold leading-[1] tracking-[-0.025em]">{s.title}</h3>
+                                    <ArrowBadge className={`h-11 w-11 transition-transform duration-200 group-hover:rotate-45 ${s.badge}`} />
                                 </span>
                             </a>
                         </li>

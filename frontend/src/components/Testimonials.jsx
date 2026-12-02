@@ -105,12 +105,12 @@ export default function Testimonials() {
     const shown = all ? TESTIMONIALS : TESTIMONIALS.slice(0, INITIAL);
 
     return (
-        <section id="testimoni" data-testid="testimonials-section" className="bg-paper py-20 sm:py-24 lg:py-32">
+        <section id="testimoni" data-testid="testimonials-section" className="bg-sun py-20 sm:py-24 lg:py-32">
             <div className="wrap">
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                     <h2 className="max-w-[18ch] text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.03em]">
                         Kata Ayah &amp; Bunda.{" "}
-                        <span className="tone-muted-paper">
+                        <span className="tone-muted-sun">
                             {GOOGLE_RATING} dari {GOOGLE_REVIEW_COUNT} ulasan Google.
                         </span>
                     </h2>

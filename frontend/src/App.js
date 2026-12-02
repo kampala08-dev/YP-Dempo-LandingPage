@@ -9,6 +9,7 @@ import Hero from "@/components/Hero";
 import GrowthJourney from "@/components/GrowthJourney";
 import SensoryRoom from "@/components/SensoryRoom";
 import Gallery from "@/components/Gallery";
+import Marquee from "@/components/Marquee";
 import Services from "@/components/Services";
 import Workflow from "@/components/Workflow";
 import Testimonials from "@/components/Testimonials";
@@ -43,6 +44,7 @@ function Landing() {
                 <GrowthJourney activeAge={age} onSelectAge={selectAge} />
                 <SensoryRoom />
                 <Gallery />
+                <Marquee />
                 <Services />
                 <Workflow />
                 <Testimonials />

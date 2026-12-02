@@ -67,7 +67,7 @@ module.exports = {
                 /* "Ruang Kuning" world */
                 sun: { DEFAULT: "#F4C20D", deep: "#E2B000" }, /* the bright wall yellow (logo yellow) */
                 /* development-domain code: logo primaries, deepened to >= 3:1 on paper (see data/domains.js) */
-                domain: { komunikasi: "#C9341A", halus: "#2E8B2A", kasar: "#1F6BB3", sosial: "#6E44B5" },
+                domain: { komunikasi: "#C9341A", halus: "#24761F", kasar: "#1F6BB3", sosial: "#6E44B5" },
                 paper: "#FFF7E6",
                 brown: "#6B3B12",
                 "ink-soft": "#4A3F2E",
