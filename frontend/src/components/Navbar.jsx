@@ -3,7 +3,7 @@ import { Menu, X } from "lucide-react";
 import { NAV_LINKS, waLink } from "../data/site";
 import { WhatsAppIcon } from "./Icons";
 
-export default function Navbar({ links = NAV_LINKS, homeHref = "#top" }) {
+export default function Navbar({ links = NAV_LINKS, homeHref = "#top", waMessage }) {
     const [scrolled, setScrolled] = useState(false);
     const [open, setOpen] = useState(false);
     const toggleRef = useRef(null);
@@ -83,7 +83,7 @@ export default function Navbar({ links = NAV_LINKS, homeHref = "#top" }) {
 
                 <div className="flex items-center gap-2">
                     <a
-                        href={waLink()}
+                        href={waLink(waMessage)}
                         target="_blank"
                         rel="noopener noreferrer"
                         data-testid="nav-cta-whatsapp"
@@ -147,7 +147,7 @@ export default function Navbar({ links = NAV_LINKS, homeHref = "#top" }) {
                 </ul>
                 <div className="wrap mt-auto pb-10">
                     <a
-                        href={waLink()}
+                        href={waLink(waMessage)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="pill pill-ink h-14 w-full text-lg"

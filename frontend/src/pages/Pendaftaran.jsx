@@ -8,10 +8,10 @@ import Gallery from "@/components/Gallery";
 import LeadForm from "@/components/LeadForm";
 import { WhatsAppIcon } from "@/components/Icons";
 import { ArrowBadge, CloudDivider, Doodle, Sticker } from "@/components/Playful";
-import { ADDRESS, MAPS_LINK, OPENING_HOURS, WHATSAPP_DISPLAY, waLink } from "@/data/site";
+import { ADDRESS, MAPS_LINK, OPENING_HOURS, WA_DAFTAR_MESSAGE, WHATSAPP_DISPLAY, waLink } from "@/data/site";
 
 const EASE = [0.16, 1, 0.3, 1];
-const WA_DAFTAR = "Halo YAMET Palembang Dempo, saya ingin mendaftar observasi untuk anak saya.";
+const WA_DAFTAR = WA_DAFTAR_MESSAGE;
 
 const NAV = [
     { label: "Beranda", href: "/" },
@@ -73,7 +73,7 @@ export default function Pendaftaran() {
             >
                 Lewati ke konten
             </a>
-            <Navbar links={NAV} homeHref="/" />
+            <Navbar links={NAV} homeHref="/" waMessage={WA_DAFTAR} />
 
             <main>
                 {/* Hero */}
@@ -248,7 +248,7 @@ export default function Pendaftaran() {
                 </section>
             </main>
 
-            <Footer base="/" />
+            <Footer base="/" waMessage={WA_DAFTAR} />
             <Toaster position="top-center" closeButton toastOptions={{ style: { fontFamily: "Gabarito, system-ui, sans-serif", borderRadius: "18px", fontSize: "1rem" } }} />
         </div>
     );

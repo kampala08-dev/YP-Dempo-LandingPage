@@ -42,3 +42,26 @@ export const MAPS_LINK = "https://maps.app.goo.gl/Dw8MyZpjp7bq1xmG9";
 export const GOOGLE_REVIEW_URL = "https://maps.app.goo.gl/Dw8MyZpjp7bq1xmG9";
 export const GOOGLE_RATING = "5,0";
 export const GOOGLE_REVIEW_COUNT = 127;
+
+// Pesan pendaftaran observasi & asesmen: template isian dari pemilik (Des 2026), ditulis apa adanya.
+// _*...*_ adalah format tebal-miring WhatsApp.
+export const WA_DAFTAR_MESSAGE = [
+    "Assalamualaikum! :)",
+    "Halo Yamet Palembang..",
+    "Saya mau daftar Observasi dan Assessment tumbuh kembang anak..",
+    "",
+    "_*Mohon isi form singkat berikut*_",
+    "1. Nama lengkap anak :",
+    "2. Nama panggilan :",
+    "3. TTL :",
+    "4. Umur :",
+    "5. Keluhan ( tuliskan minimal 3)",
+    "     a.",
+    "     b.",
+    "     c.",
+    "6. Nama ayah :",
+    "7. Nama bunda :",
+    "8. Usaha/ikhtiar yang sudah dilakukan selama ini :",
+    "9. Kendala ketika melakukan usaha tsb :",
+    "Tau YAMET Child Development Center dari ? :",
+].join("\n");

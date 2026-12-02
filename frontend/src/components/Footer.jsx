@@ -13,7 +13,7 @@ const GUIDES = [
 
 const link = "text-white/80 underline decoration-white/0 decoration-2 underline-offset-4 transition-colors hover:text-white hover:decoration-white/60";
 
-export default function Footer({ base = "" }) {
+export default function Footer({ base = "", waMessage }) {
     const year = new Date().getFullYear();
     return (
         <footer data-testid="footer" className="on-dark relative overflow-hidden bg-yamet-ink text-white">
@@ -24,7 +24,7 @@ export default function Footer({ base = "" }) {
                     <p className="mt-4 max-w-[34ch] text-[1.02rem] leading-relaxed text-white/70">
                         Pusat tumbuh kembang dan terapi anak usia 0–15 tahun di {ADDRESS_SHORT}.
                     </p>
-                    <a href={waLink()} target="_blank" rel="noopener noreferrer" className="pill pill-sun mt-7 h-12 px-6 text-[1.02rem]">
+                    <a href={waLink(waMessage)} target="_blank" rel="noopener noreferrer" className="pill pill-sun mt-7 h-12 px-6 text-[1.02rem]">
                         WhatsApp {WHATSAPP_DISPLAY}
                     </a>
                 </div>

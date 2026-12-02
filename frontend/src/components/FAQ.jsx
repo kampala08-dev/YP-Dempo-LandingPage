@@ -1,5 +1,5 @@
 import React from "react";
-import { waLink } from "../data/site";
+import { WA_DAFTAR_MESSAGE, waLink } from "../data/site";
 import { WhatsAppIcon } from "./Icons";
 import {
     Accordion,
@@ -23,7 +23,7 @@ export const FAQS = [
     },
     {
         q: "Bagaimana cara mendaftar?",
-        wa: { label: "Daftar lewat WhatsApp", text: "Halo YAMET Palembang Dempo, saya ingin mendaftarkan anak saya untuk observasi." },
+        wa: { label: "Daftar lewat WhatsApp", text: WA_DAFTAR_MESSAGE },
         a: "Hubungi kami lewat WhatsApp. Admin akan mengatur jadwal observasi bersama tim terapis, lalu asesmen bersama psikolog, dan menjelaskan langkah berikutnya.",
     },
     {
