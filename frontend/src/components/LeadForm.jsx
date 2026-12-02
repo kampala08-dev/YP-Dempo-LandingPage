@@ -5,9 +5,10 @@ import { toast } from "sonner";
 import { waLink } from "../data/site";
 import { WhatsAppIcon } from "./Icons";
 
-// Without a backend URL the form hands the message to WhatsApp instead of posting it.
+// REACT_APP_BACKEND_URL is set but empty in production: the API is on the same origin (/api, proxied by nginx).
+// Only when the variable is missing altogether does the form hand the message to WhatsApp instead.
 const BACKEND = process.env.REACT_APP_BACKEND_URL;
-const API = BACKEND ? `${BACKEND}/api` : null;
+const API = BACKEND === undefined ? null : `${BACKEND}/api`;
 
 const PHONE = /^(\+?62|0)8\d{7,11}$/;
 
