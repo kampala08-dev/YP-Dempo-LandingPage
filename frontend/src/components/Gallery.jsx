@@ -187,10 +187,10 @@ export default function Gallery() {
                                         Foto {index + 1} dari {count}
                                     </span>
                                 </p>
-                                <button type="button" onClick={() => go(-1)} aria-label="Foto sebelumnya" className="pill absolute left-3 top-1/2 h-12 w-12 -translate-y-1/2 bg-white/10 text-white hover:bg-white/20 sm:left-8">
+                                <button type="button" onClick={() => go(-1)} aria-label="Foto sebelumnya" className="pill absolute left-3 top-1/2 h-12 w-12 -translate-y-1/2 bg-yamet-ink/80 text-white hover:bg-yamet-ink sm:left-8">
                                     <ArrowLeft className="h-5 w-5" />
                                 </button>
-                                <button type="button" onClick={() => go(1)} aria-label="Foto berikutnya" className="pill absolute right-3 top-1/2 h-12 w-12 -translate-y-1/2 bg-white/10 text-white hover:bg-white/20 sm:right-8">
+                                <button type="button" onClick={() => go(1)} aria-label="Foto berikutnya" className="pill absolute right-3 top-1/2 h-12 w-12 -translate-y-1/2 bg-yamet-ink/80 text-white hover:bg-yamet-ink sm:right-8">
                                     <ArrowRight className="h-5 w-5" />
                                 </button>
                                 <DialogPrimitive.Close aria-label="Tutup" className="pill absolute right-3 top-3 h-12 w-12 bg-white text-yamet-ink hover:bg-sun sm:right-8 sm:top-8">

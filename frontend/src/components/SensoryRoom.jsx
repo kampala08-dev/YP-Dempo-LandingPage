@@ -48,8 +48,8 @@ function Pin({ label, x, y, side, i }) {
 export default function SensoryRoom() {
     return (
         <section id="ruang-sensori" data-testid="sensory-section" className="relative overflow-hidden bg-sun">
-            {/* same wall as the section above: a rule marks the turn on small screens */}
-            <div className="wrap lg:hidden" aria-hidden="true">
+            {/* same wall as the section above: a rule marks the turn at every width */}
+            <div className="wrap" aria-hidden="true">
                 <div className="border-t-[3px] border-yamet-ink" />
             </div>
             <div className="wrap grid grid-cols-1 items-center gap-10 py-20 sm:py-24 lg:grid-cols-12 lg:gap-12 lg:py-0">

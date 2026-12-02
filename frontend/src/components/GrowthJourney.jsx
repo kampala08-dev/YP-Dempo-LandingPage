@@ -1,6 +1,8 @@
 import React, { useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { AGE_GROUPS, ageWaMessage } from "../data/ages";
+import { DOMAINS, DOMAIN_ORDER } from "../data/domains";
 import { waLink } from "../data/site";
 import { WhatsAppIcon } from "./Icons";
 
@@ -69,7 +71,10 @@ function Stage({ stage }) {
             <dl className="mt-7 divide-y divide-yamet-ink/[0.12] border-y border-yamet-ink/[0.12]">
                 {stage.cats.map((c) => (
                     <div key={c.key} className="grid grid-cols-[8.5rem_1fr] gap-4 py-3.5 sm:grid-cols-[10rem_1fr]">
-                        <dt className="text-[0.98rem] font-semibold text-yamet-ink">{c.title}</dt>
+                        <dt className="flex items-start gap-2.5 text-[0.98rem] font-semibold text-yamet-ink">
+                            <span aria-hidden="true" className={`mt-[0.3em] h-3 w-3 shrink-0 rounded-full ring-2 ring-yamet-ink ${DOMAINS[c.key]?.dot || "bg-paper"}`} />
+                            {c.title}
+                        </dt>
                         <dd className="text-[1.02rem] leading-snug text-ink-soft">{c.points.join(" · ")}</dd>
                     </div>
                 ))}
@@ -109,6 +114,8 @@ export default function GrowthJourney({ activeAge, onSelectAge }) {
                     <AgeTabs active={group.id} onSelect={(id) => onSelectAge(id)} />
                 </div>
 
+                {/* The reading board: cream paper on the yellow wall */}
+                <div className="mt-10 rounded-[28px] border-[3px] border-yamet-ink bg-paper px-5 py-8 sm:px-10 sm:py-10 lg:mt-12 lg:px-14 lg:py-14" data-testid="growth-board">
                 <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                         key={group.id}
@@ -119,7 +126,7 @@ export default function GrowthJourney({ activeAge, onSelectAge }) {
                         animate={{ opacity: 1, y: 0 }}
                         exit={reduce ? undefined : { opacity: 0, y: -8 }}
                         transition={{ duration: 0.35, ease: EASE }}
-                        className="mt-12 grid gap-14 md:grid-cols-2 md:gap-12 lg:gap-20"
+                        className="grid gap-14 md:grid-cols-2 md:gap-12 lg:gap-20"
                     >
                         {group.stageData.map((s) => (
                             <Stage key={s.id} stage={s} />
@@ -127,7 +134,28 @@ export default function GrowthJourney({ activeAge, onSelectAge }) {
                     </motion.div>
                 </AnimatePresence>
 
-                <div className="mt-14 flex flex-col gap-5 border-t-[3px] border-yamet-ink pt-8 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-12 border-t border-yamet-ink/[0.14] pt-7" data-testid="growth-related-therapies">
+                    <h4 className="text-[1rem] font-bold">Ada yang belum muncul? Terapi yang biasanya membantu:</h4>
+                    <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+                        {DOMAIN_ORDER.map((k) => (
+                            <li key={k}>
+                                <a
+                                    href={`#layanan-${DOMAINS[k].serviceId}`}
+                                    className="group inline-flex items-center gap-2.5 rounded-full text-[1.02rem]"
+                                >
+                                    <span aria-hidden="true" className={`h-3 w-3 shrink-0 rounded-full ring-2 ring-yamet-ink ${DOMAINS[k].dot}`} />
+                                    <span className="text-ink-soft">{DOMAINS[k].label}</span>
+                                    <ArrowRight aria-hidden="true" className="h-4 w-4 text-ink-soft" />
+                                    <span className="font-semibold underline decoration-yamet-ink/25 decoration-2 underline-offset-4 transition-colors group-hover:decoration-yamet-ink">
+                                        {DOMAINS[k].therapy}
+                                    </span>
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+
+                <div className="mt-10 flex flex-col gap-5 border-t-[3px] border-yamet-ink pt-8 sm:flex-row sm:items-center sm:justify-between">
                     <p className="max-w-[46ch] text-[1rem] text-ink-soft">
                         Disarikan dari Denver II. Panduan edukatif, bukan diagnosis. Setiap anak tumbuh dengan kecepatannya sendiri.
                     </p>
@@ -141,6 +169,7 @@ export default function GrowthJourney({ activeAge, onSelectAge }) {
                         <WhatsAppIcon className="h-6 w-6" />
                         Tanya soal usia {group.long}
                     </a>
+                </div>
                 </div>
             </div>
         </section>

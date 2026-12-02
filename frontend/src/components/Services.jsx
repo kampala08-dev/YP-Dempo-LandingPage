@@ -1,16 +1,17 @@
 import React from "react";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { waLink } from "../data/site";
+import { DOMAINS, DOMAIN_ORDER, CROSS_DOMAIN_DOT } from "../data/domains";
 
 // Daftar layanan terapi resmi YAMET Dempo (dari pemilik klinik, 8 Okt 2026).
 // "points" = fokus tiap terapi.
 const SERVICES = [
-    { id: "wicara", title: "Terapi Wicara", dot: "bg-brand-red", points: ["Pemahaman & ekspresi bahasa", "Artikulasi", "Pragmatik", "Oral motor training"] },
-    { id: "sensori", title: "Terapi Sensori Integrasi", dot: "bg-brand-blue", points: ["Regulasi sensori", "Fokus & atensi", "Sensory play"] },
-    { id: "okupasi", title: "Terapi Okupasi", dot: "bg-white ring-2 ring-inset ring-yamet-ink", points: ["Motorik halus & kasar", "Kemandirian (makan, menulis, berpakaian)"] },
-    { id: "perilaku", title: "Terapi Perilaku", dot: "bg-brand-green", points: ["Manajemen perilaku", "Kepatuhan instruksi", "Pretend play", "Keterampilan sosial"] },
-    { id: "pedagogik", title: "Terapi Pedagogik", dot: "bg-brand-red", points: ["Remedial", "Literasi & numerasi", "Strategi belajar", "Fungsi eksekutif"] },
-    { id: "fisioterapi", title: "Fisioterapi", dot: "bg-brand-blue", points: ["Kekuatan & kontrol otot", "Postur", "Keseimbangan & koordinasi"] },
+    { id: "wicara", title: "Terapi Wicara", dot: DOMAINS.komunikasi.dot, points: ["Pemahaman & ekspresi bahasa", "Artikulasi", "Pragmatik", "Oral motor training"] },
+    { id: "sensori", title: "Terapi Sensori Integrasi", dot: CROSS_DOMAIN_DOT, points: ["Regulasi sensori", "Fokus & atensi", "Sensory play"] },
+    { id: "okupasi", title: "Terapi Okupasi", dot: DOMAINS.gerakHalus.dot, points: ["Motorik halus & kasar", "Kemandirian (makan, menulis, berpakaian)"] },
+    { id: "perilaku", title: "Terapi Perilaku", dot: DOMAINS.sosial.dot, points: ["Manajemen perilaku", "Kepatuhan instruksi", "Pretend play", "Keterampilan sosial"] },
+    { id: "pedagogik", title: "Terapi Pedagogik", dot: CROSS_DOMAIN_DOT, points: ["Remedial", "Literasi & numerasi", "Strategi belajar", "Fungsi eksekutif"] },
+    { id: "fisioterapi", title: "Fisioterapi", dot: DOMAINS.gerakKasar.dot, points: ["Kekuatan & kontrol otot", "Postur", "Keseimbangan & koordinasi"] },
 ];
 
 const CONDITIONS = [
@@ -49,16 +50,29 @@ export default function Services() {
                     <span className="tone-muted-sun">Dipilih dari hasil asesmen si kecil.</span>
                 </h2>
 
-                <ul className="mt-14 border-t-[3px] border-yamet-ink lg:mt-20">
+                <ul className="mt-12 flex flex-wrap gap-x-6 gap-y-2 text-[0.98rem] text-yamet-ink lg:mt-16" aria-label="Kode warna aspek perkembangan">
+                    {DOMAIN_ORDER.map((k) => (
+                        <li key={k} className="inline-flex items-center gap-2">
+                            <span aria-hidden="true" className={`h-3 w-3 rounded-full ring-2 ring-yamet-ink ${DOMAINS[k].dot}`} />
+                            {DOMAINS[k].label}
+                        </li>
+                    ))}
+                    <li className="inline-flex items-center gap-2">
+                        <span aria-hidden="true" className={`h-3 w-3 rounded-full ring-2 ring-yamet-ink ${CROSS_DOMAIN_DOT}`} />
+                        Lintas aspek
+                    </li>
+                </ul>
+
+                <ul className="mt-6 border-t-[3px] border-yamet-ink">
                     {SERVICES.map((s) => (
-                        <li key={s.id} className="border-b border-yamet-ink/[0.14]" data-testid={`service-${s.id}`}>
+                        <li key={s.id} id={`layanan-${s.id}`} className="scroll-mt-28 border-b border-yamet-ink/[0.14]" data-testid={`service-${s.id}`}>
                             <a
                                 href={waLink(`Halo YAMET Palembang Dempo, saya ingin bertanya tentang ${s.title} untuk anak saya.`)}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-3 py-6 transition-colors duration-200 hover:bg-white/35 sm:gap-x-6 sm:px-3 lg:grid-cols-[auto_minmax(0,1.1fr)_minmax(0,1fr)_auto] lg:py-8"
                             >
-                                <span aria-hidden="true" className={`h-4 w-4 rounded-full sm:h-5 sm:w-5 ${s.dot}`} />
+                                <span aria-hidden="true" className={`h-4 w-4 rounded-full ring-2 ring-yamet-ink sm:h-5 sm:w-5 ${s.dot}`} />
                                 <h3 className="text-[clamp(1.6rem,3.2vw,2.6rem)] font-bold leading-[1.05] tracking-[-0.025em]">
                                     {s.title}
                                 </h3>

@@ -17,7 +17,7 @@ import { WhatsAppIcon } from "./Icons";
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 const field =
-    "mt-2 block w-full rounded-2xl border-2 border-yamet-ink/20 bg-paper px-4 py-3.5 text-[1.05rem] text-yamet-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-ink-soft/70 focus:border-yamet-ink focus:shadow-[0_0_0_4px_rgba(25,21,12,0.12)] aria-[invalid=true]:border-[#b3261e]";
+    "mt-2 block w-full rounded-2xl border-2 border-[#807E79] bg-white px-4 py-3.5 text-[1.05rem] text-yamet-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[#6B5F4C] focus:border-yamet-ink focus:shadow-[0_0_0_4px_rgba(25,21,12,0.14)] aria-[invalid=true]:border-[#8a1c14]";
 const label = "text-[1rem] font-semibold text-yamet-ink";
 
 export default function Contact() {
@@ -115,7 +115,7 @@ export default function Contact() {
                     </div>
 
                     {/* Lead form → backend */}
-                    <form onSubmit={submit} noValidate data-testid="contact-form" className="lg:col-span-7">
+                    <form onSubmit={submit} noValidate data-testid="contact-form" className="rounded-[28px] border-[3px] border-yamet-ink bg-paper p-5 sm:p-8 lg:col-span-7 lg:p-10">
                         <div className="grid gap-5 sm:grid-cols-2">
                             <div>
                                 <label className={label} htmlFor="parent_name">Nama Ayah / Bunda</label>
