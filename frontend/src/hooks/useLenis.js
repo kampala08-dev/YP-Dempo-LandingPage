@@ -46,7 +46,9 @@ export default function useLenis() {
                 const el = document.querySelector(href);
                 if (el) {
                     e.preventDefault();
-                    lenis.scrollTo(el, { offset: -80 });
+                    // Lenis already honours each target's scroll-margin-top, so no extra offset.
+                    lenis.scrollTo(el, { offset: 0 });
+                    window.history.pushState(null, "", href);
                 }
             }
         };

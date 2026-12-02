@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS, waLink } from "../data/site";
 import { WhatsAppIcon } from "./Icons";
@@ -6,6 +6,10 @@ import { WhatsAppIcon } from "./Icons";
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [open, setOpen] = useState(false);
+    const toggleRef = useRef(null);
+    const closeRef = useRef(null);
+    const menuRef = useRef(null);
+    const wasOpen = useRef(false);
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 24);
@@ -16,19 +20,41 @@ export default function Navbar() {
 
     useEffect(() => {
         document.body.style.overflow = open ? "hidden" : "";
-        const onKey = (e) => e.key === "Escape" && setOpen(false);
+        // Focus moves into the menu on open and back to the toggle on close; Tab stays inside.
+        // (after the menu has become visible: a hidden element cannot take focus)
+        const t = open ? setTimeout(() => closeRef.current?.focus(), 60) : null;
+        if (!open && wasOpen.current) toggleRef.current?.focus();
+        wasOpen.current = open;
+        const onKey = (e) => {
+            if (!open) return;
+            if (e.key === "Escape") setOpen(false);
+            if (e.key === "Tab" && menuRef.current) {
+                const items = menuRef.current.querySelectorAll("a[href], button");
+                const first = items[0];
+                const last = items[items.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        };
         window.addEventListener("keydown", onKey);
         return () => {
+            if (t) clearTimeout(t);
             document.body.style.overflow = "";
             window.removeEventListener("keydown", onKey);
         };
     }, [open]);
 
     return (
+        <>
         <header
             data-testid="navbar"
             className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
-                scrolled ? "bg-sun/95 shadow-[0_10px_30px_-24px_rgba(25,21,12,0.6)] backdrop-blur-sm" : "bg-transparent"
+                scrolled ? "bg-sun shadow-[0_10px_30px_-24px_rgba(25,21,12,0.6)]" : "bg-transparent"
             }`}
         >
             <nav className="wrap flex h-[76px] items-center justify-between gap-6 lg:h-[92px]" aria-label="Navigasi utama">
@@ -42,12 +68,12 @@ export default function Navbar() {
                     />
                 </a>
 
-                <ul className="hidden items-center gap-1 lg:flex">
+                <ul className="hidden items-center gap-1 xl:flex">
                     {NAV_LINKS.map((l) => (
                         <li key={l.href}>
                             <a
                                 href={l.href}
-                                className="rounded-full px-3.5 py-2 text-[1.0625rem] font-medium text-yamet-ink transition-colors duration-200 hover:bg-yamet-ink/[0.07]"
+                                className="whitespace-nowrap rounded-full px-3.5 py-2 text-[1.0625rem] font-medium text-yamet-ink transition-colors duration-200 hover:bg-yamet-ink/[0.07]"
                             >
                                 {l.label}
                             </a>
@@ -61,7 +87,7 @@ export default function Navbar() {
                         target="_blank"
                         rel="noopener noreferrer"
                         data-testid="nav-cta-whatsapp"
-                        className="pill pill-ink h-11 px-4 text-[0.98rem] sm:h-12 sm:px-5"
+                        className="pill pill-ink h-11 whitespace-nowrap px-4 text-[0.98rem] sm:h-12 sm:px-5"
                     >
                         <WhatsAppIcon className="h-5 w-5" />
                         <span className="hidden sm:inline">Chat WhatsApp</span>
@@ -69,8 +95,9 @@ export default function Navbar() {
                     </a>
                     <button
                         type="button"
+                        ref={toggleRef}
                         onClick={() => setOpen(true)}
-                        className="pill h-11 w-11 bg-yamet-ink/[0.08] text-yamet-ink hover:bg-yamet-ink/[0.14] lg:hidden"
+                        className="pill h-11 w-11 bg-yamet-ink/[0.08] text-yamet-ink hover:bg-yamet-ink/[0.14] xl:hidden"
                         aria-label="Buka menu"
                         aria-expanded={open}
                         aria-controls="menu-ponsel"
@@ -80,14 +107,16 @@ export default function Navbar() {
                     </button>
                 </div>
             </nav>
+        </header>
 
-            {/* Mobile menu: the yellow wall, big type */}
+            {/* Mobile menu: the yellow wall, big type. A sibling of the header, so it always covers the screen. */}
             <div
                 id="menu-ponsel"
+                ref={menuRef}
                 role="dialog"
                 aria-modal="true"
                 aria-label="Menu"
-                className={`fixed inset-0 z-[60] flex flex-col bg-sun transition-[opacity,visibility] duration-300 lg:hidden ${
+                className={`fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-sun transition-[opacity,visibility] duration-300 xl:hidden ${
                     open ? "visible opacity-100" : "invisible opacity-0"
                 }`}
             >
@@ -95,6 +124,7 @@ export default function Navbar() {
                     <img src="/logo-yamet.png" alt="" className="h-12 w-auto" />
                     <button
                         type="button"
+                        ref={closeRef}
                         onClick={() => setOpen(false)}
                         className="pill h-11 w-11 bg-yamet-ink text-paper"
                         aria-label="Tutup menu"
@@ -127,6 +157,6 @@ export default function Navbar() {
                     </a>
                 </div>
             </div>
-        </header>
+        </>
     );
 }

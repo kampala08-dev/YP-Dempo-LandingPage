@@ -45,8 +45,8 @@ function SessionBar() {
                         </span>
                     </motion.div>
                     <div className="flex flex-1 items-center justify-center bg-white px-2 text-center text-yamet-ink">
-                        <span className="text-[0.95rem] font-bold leading-tight sm:text-[1.15rem]">
-                            <span className="tabular-nums">10</span> mnt <span className="hidden sm:inline">laporan</span>
+                        <span className="text-[0.78rem] font-bold leading-tight sm:text-[1.15rem]">
+                            <span className="tabular-nums">10</span> mnt <span className="block sm:inline">laporan</span>
                         </span>
                     </div>
                 </div>

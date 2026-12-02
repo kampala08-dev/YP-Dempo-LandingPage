@@ -1,4 +1,6 @@
 import React from "react";
+import { waLink } from "../data/site";
+import { WhatsAppIcon } from "./Icons";
 import {
     Accordion,
     AccordionContent,
@@ -21,10 +23,12 @@ const FAQS = [
     },
     {
         q: "Bagaimana cara mendaftar?",
+        wa: { label: "Daftar lewat WhatsApp", text: "Halo YAMET Palembang Dempo, saya ingin mendaftarkan anak saya untuk observasi." },
         a: "Cukup hubungi WhatsApp kami untuk konsultasi. Tim YAMET akan membantu menjadwalkan observasi & asesmen awal sesuai ketersediaan Anda, lalu menjelaskan langkah-langkah selanjutnya dengan ramah dan jelas.",
     },
     {
         q: "Berapa estimasi biaya dan paketnya?",
+        wa: { label: "Tanya biaya lewat WhatsApp", text: "Halo YAMET Palembang Dempo, saya ingin bertanya soal biaya dan paket terapi." },
         a: "Biaya disesuaikan dengan jenis terapi yang dibutuhkan dan jumlah sesi per bulan, sehingga fleksibel mengikuti kebutuhan dan kondisi setiap anak. Untuk informasi paket dan biaya terbaru, silakan hubungi kami via WhatsApp — tim YAMET akan dengan senang hati membantu.",
     },
 ];
@@ -56,6 +60,17 @@ export default function FAQ() {
                                 className="max-w-[62ch] pb-7 text-[1.1rem] leading-relaxed text-ink-soft"
                             >
                                 {f.a}
+                                {f.wa && (
+                                    <a
+                                        href={waLink(f.wa.text)}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="pill pill-ink mt-4 flex h-12 w-fit px-5 text-[1.02rem]"
+                                    >
+                                        <WhatsAppIcon className="h-5 w-5" />
+                                        {f.wa.label}
+                                    </a>
+                                )}
                             </AccordionContent>
                         </AccordionItem>
                     ))}

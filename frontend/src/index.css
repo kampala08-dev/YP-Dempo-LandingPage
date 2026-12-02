@@ -176,7 +176,6 @@
     scrollbar-width: none;
     -ms-overflow-style: none;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: 1rem;
 }
 .rail::-webkit-scrollbar { display: none; }
 

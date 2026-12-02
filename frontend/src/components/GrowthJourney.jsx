@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { AGE_GROUPS, ageWaMessage } from "../data/ages";
@@ -12,6 +12,15 @@ const EASE = [0.16, 1, 0.3, 1];
 function AgeTabs({ active, onSelect }) {
     const refs = useRef({});
     const ids = AGE_GROUPS.map((g) => g.id);
+    const railRef = useRef(null);
+
+    // Keep the selected tab centred in the rail (it scrolls sideways on phones).
+    useEffect(() => {
+        const tab = refs.current[active];
+        const rail = railRef.current;
+        if (!tab || !rail) return;
+        rail.scrollTo({ left: tab.offsetLeft - (rail.clientWidth - tab.offsetWidth) / 2, behavior: "smooth" });
+    }, [active]);
 
     const onKey = (e) => {
         const i = ids.indexOf(active);
@@ -28,8 +37,8 @@ function AgeTabs({ active, onSelect }) {
     };
 
     return (
-        <div className="relative">
-            <div className="rail -mx-4 overflow-x-auto px-4 pb-5 sm:mx-0 sm:px-0">
+        <div id="pilih-usia" className="relative scroll-mt-24 lg:scroll-mt-28">
+            <div ref={railRef} className="rail -mx-4 -mt-2 scroll-px-4 overflow-x-auto px-4 pb-5 pt-2 sm:-mx-2 sm:px-2">
                 <div role="tablist" aria-label="Usia anak" className="flex min-w-max gap-2.5" onKeyDown={onKey}>
                     {AGE_GROUPS.map((g) => (
                         <button
@@ -106,7 +115,7 @@ export default function GrowthJourney({ activeAge, onSelectAge }) {
                 <div className="grid gap-8 border-t-[3px] border-yamet-ink pt-16 sm:pt-20 lg:grid-cols-12 lg:items-end lg:pt-28">
                     <h2 className="text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.03em] lg:col-span-8">
                         Tahap tumbuh kembang, usia demi usia.{" "}
-                        <span className="tone-muted-sun">Kalau ada yang belum muncul, tanyakan ke terapis kami.</span>
+                        <span className="tone-muted-sun">Kalau ada yang belum muncul, tanyakan ke tim kami.</span>
                     </h2>
                 </div>
 

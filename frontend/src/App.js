@@ -24,12 +24,19 @@ function Landing() {
     const selectAge = useCallback((id, opts = {}) => {
         setAge(id);
         if (opts.scroll) {
-            document.getElementById("tumbuh-kembang")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            document.getElementById("pilih-usia")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            document.getElementById(`tab-${id}`)?.focus({ preventScroll: true });
         }
     }, []);
 
     return (
         <div className="min-h-screen bg-paper text-yamet-ink" data-testid="landing-root">
+            <a
+                href="#tumbuh-kembang"
+                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-yamet-ink focus:px-5 focus:py-3 focus:text-paper"
+            >
+                Lewati ke konten
+            </a>
             <Navbar />
             <main>
                 <Hero activeAge={age} onSelectAge={selectAge} />

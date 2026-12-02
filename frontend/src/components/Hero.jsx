@@ -110,7 +110,6 @@ export default function Hero({ activeAge, onSelectAge }) {
                         className="max-w-[11ch] text-[clamp(3rem,6.3vw,6.1rem)] font-bold leading-[0.98] tracking-[-0.035em] text-yamet-ink"
                     >
                         Si kecil sudah sampai mana?
-                        <span className="sr-only"> YAMET Palembang Dempo, pusat tumbuh kembang dan terapi anak di Palembang.</span>
                     </motion.h1>
 
                     <motion.p
@@ -118,7 +117,7 @@ export default function Hero({ activeAge, onSelectAge }) {
                         data-testid="hero-subheadline"
                         className="mt-6 max-w-[18ch] text-[clamp(1.5rem,2.7vw,2.4rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-brown"
                     >
-                        Kenali tahap tumbuh kembangnya, lalu tanya terapis kami.
+                        Kenali tahap tumbuh kembangnya, lalu tanya tim kami.
                     </motion.p>
 
                     <motion.div {...rise(0.16)} className="mt-9 flex flex-col items-start gap-5">
@@ -146,6 +145,9 @@ export default function Hero({ activeAge, onSelectAge }) {
                                 {GOOGLE_REVIEW_COUNT} ulasan Google
                             </span>
                         </a>
+                        <p className="max-w-[34ch] text-[1.05rem] font-medium leading-snug text-brown" data-testid="hero-identity">
+                            YAMET Child Development Center: pusat tumbuh kembang dan terapi anak di Palembang Dempo.
+                        </p>
                     </motion.div>
                 </div>
 
@@ -169,7 +171,7 @@ export default function Hero({ activeAge, onSelectAge }) {
                         </div>
                     </div>
                     <p className="mt-2 text-right text-[0.95rem] italic text-brown lg:absolute lg:-bottom-6 lg:right-0 lg:mt-0" data-testid="hero-disclaimer">
-                        Panduan edukatif, bukan diagnosis.
+                        Ketuk usia si kecil. Panduan edukatif, bukan diagnosis.
                     </p>
                 </div>
             </div>

@@ -99,7 +99,7 @@ export default function Gallery() {
 
             <ul
                 ref={rail}
-                className="rail mt-12 flex gap-4 overflow-x-auto px-4 pb-2 sm:gap-5 sm:px-6 lg:px-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))]"
+                className="rail mt-10 flex scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 pt-2 sm:scroll-px-6 sm:gap-5 sm:px-6 lg:scroll-px-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))] lg:px-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))]"
                 data-testid="gallery-grid"
                 data-lenis-prevent-wheel
             >
