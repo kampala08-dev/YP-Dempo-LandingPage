@@ -4,6 +4,7 @@ import { Toaster } from "sonner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FAQ, { FAQS } from "@/components/FAQ";
+import Gallery from "@/components/Gallery";
 import LeadForm from "@/components/LeadForm";
 import { WhatsAppIcon } from "@/components/Icons";
 import { ArrowBadge, CloudDivider, Doodle, Sticker } from "@/components/Playful";
@@ -15,6 +16,7 @@ const WA_DAFTAR = "Halo YAMET Palembang Dempo, saya ingin mendaftar observasi un
 const NAV = [
     { label: "Beranda", href: "/" },
     { label: "Dua langkah", href: "#langkah" },
+    { label: "Foto kegiatan", href: "#galeri" },
     { label: "Pertanyaan", href: "#faq" },
     { label: "Form daftar", href: "#form" },
 ];
@@ -192,6 +194,10 @@ export default function Pendaftaran() {
                     </div>
                 </section>
 
+                {/* Real session photos, the same gallery as the home page */}
+                <Gallery />
+
+                <div className="bg-paper pt-16 sm:pt-20" aria-hidden="true" />
                 <FAQ items={FAQ_DAFTAR} />
 
                 {/* Register */}
