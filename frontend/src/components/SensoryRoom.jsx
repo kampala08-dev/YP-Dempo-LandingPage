@@ -47,12 +47,16 @@ function Pin({ label, x, y, side, i }) {
 
 export default function SensoryRoom() {
     return (
-        <section id="ruang-sensori" data-testid="sensory-section" className="relative overflow-hidden bg-ochre">
+        <section id="ruang-sensori" data-testid="sensory-section" className="relative overflow-hidden bg-sun">
+            {/* same wall as the section above: a rule marks the turn on small screens */}
+            <div className="wrap lg:hidden" aria-hidden="true">
+                <div className="border-t-[3px] border-yamet-ink" />
+            </div>
             <div className="wrap grid grid-cols-1 items-center gap-10 py-20 sm:py-24 lg:grid-cols-12 lg:gap-12 lg:py-0">
                 <div className="lg:col-span-5 lg:py-28">
                     <h2 className="text-[clamp(2.4rem,4.8vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.03em]">
                         Ruang sensori lengkap di Palembang.{" "}
-                        <span className="tone-muted-ochre">Program disusun untuk setiap anak.</span>
+                        <span className="tone-muted-sun">Program disusun untuk setiap anak.</span>
                     </h2>
                     <p className="mt-7 max-w-[44ch] text-[1.15rem] leading-relaxed text-yamet-ink">
                         Flying fox, tangga tali, dinding panjat, ayunan papan, ban, dan bola terapi ada di satu ruangan.

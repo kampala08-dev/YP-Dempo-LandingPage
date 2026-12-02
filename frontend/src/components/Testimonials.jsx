@@ -133,7 +133,7 @@ export default function Testimonials() {
                             <blockquote>
                                 <p className="text-[1.2rem] leading-[1.45] text-yamet-ink">{t.quote}</p>
                                 <footer className="mt-4 flex items-center gap-2 text-[1rem] font-semibold text-ink-soft">
-                                    <span className="flex text-ochre-deep" aria-label="5 bintang">
+                                    <span className="flex text-sun-deep" aria-label="5 bintang">
                                         {[0, 1, 2, 3, 4].map((s) => (
                                             <StarIcon key={s} className="h-4 w-4" />
                                         ))}

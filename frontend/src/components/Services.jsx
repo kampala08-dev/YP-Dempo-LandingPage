@@ -7,7 +7,7 @@ import { waLink } from "../data/site";
 const SERVICES = [
     { id: "wicara", title: "Terapi Wicara", dot: "bg-brand-red", points: ["Pemahaman & ekspresi bahasa", "Artikulasi", "Pragmatik", "Oral motor training"] },
     { id: "sensori", title: "Terapi Sensori Integrasi", dot: "bg-brand-blue", points: ["Regulasi sensori", "Fokus & atensi", "Sensory play"] },
-    { id: "okupasi", title: "Terapi Okupasi", dot: "bg-brand-yellow", points: ["Motorik halus & kasar", "Kemandirian (makan, menulis, berpakaian)"] },
+    { id: "okupasi", title: "Terapi Okupasi", dot: "bg-white ring-2 ring-inset ring-yamet-ink", points: ["Motorik halus & kasar", "Kemandirian (makan, menulis, berpakaian)"] },
     { id: "perilaku", title: "Terapi Perilaku", dot: "bg-brand-green", points: ["Manajemen perilaku", "Kepatuhan instruksi", "Pretend play", "Keterampilan sosial"] },
     { id: "pedagogik", title: "Terapi Pedagogik", dot: "bg-brand-red", points: ["Remedial", "Literasi & numerasi", "Strategi belajar", "Fungsi eksekutif"] },
     { id: "fisioterapi", title: "Fisioterapi", dot: "bg-brand-blue", points: ["Kekuatan & kontrol otot", "Postur", "Keseimbangan & koordinasi"] },
@@ -42,11 +42,11 @@ const CONDITIONS = [
 
 export default function Services() {
     return (
-        <section id="layanan" data-testid="services-section" className="bg-paper py-20 sm:py-24 lg:py-32">
+        <section id="layanan" data-testid="services-section" className="bg-sun py-20 sm:py-24 lg:py-32">
             <div className="wrap">
                 <h2 className="max-w-[20ch] text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.03em]">
                     Enam terapi di satu tempat.{" "}
-                    <span className="tone-muted-paper">Dipilih dari hasil asesmen si kecil.</span>
+                    <span className="tone-muted-sun">Dipilih dari hasil asesmen si kecil.</span>
                 </h2>
 
                 <ul className="mt-14 border-t-[3px] border-yamet-ink lg:mt-20">
@@ -56,7 +56,7 @@ export default function Services() {
                                 href={waLink(`Halo YAMET Palembang Dempo, saya ingin bertanya tentang ${s.title} untuk anak saya.`)}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-3 py-6 transition-colors duration-200 hover:bg-ochre/25 sm:gap-x-6 sm:px-3 lg:grid-cols-[auto_minmax(0,1.1fr)_minmax(0,1fr)_auto] lg:py-8"
+                                className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-3 py-6 transition-colors duration-200 hover:bg-white/35 sm:gap-x-6 sm:px-3 lg:grid-cols-[auto_minmax(0,1.1fr)_minmax(0,1fr)_auto] lg:py-8"
                             >
                                 <span aria-hidden="true" className={`h-4 w-4 rounded-full sm:h-5 sm:w-5 ${s.dot}`} />
                                 <h3 className="text-[clamp(1.6rem,3.2vw,2.6rem)] font-bold leading-[1.05] tracking-[-0.025em]">

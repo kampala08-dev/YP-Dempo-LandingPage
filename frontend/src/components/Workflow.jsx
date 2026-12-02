@@ -33,7 +33,7 @@ function SessionBar() {
                 </div>
                 <div className="flex h-20 overflow-hidden rounded-full sm:h-24">
                     <motion.div
-                        className="flex origin-left items-center bg-ochre px-6 text-yamet-ink sm:px-8"
+                        className="flex origin-left items-center bg-sun px-6 text-yamet-ink sm:px-8"
                         style={{ width: `${(50 / 60) * 100}%` }}
                         initial={reduce ? false : { scaleX: 0 }}
                         whileInView={{ scaleX: 1 }}
@@ -75,7 +75,7 @@ export default function Workflow() {
                         <li key={s.title} className="relative pl-14 lg:pl-0 lg:pt-16">
                             <span
                                 aria-hidden="true"
-                                className="absolute left-0 top-0 grid h-9 w-9 place-items-center rounded-full bg-ochre text-[1.05rem] font-bold tabular-nums text-yamet-ink"
+                                className="absolute left-0 top-0 grid h-9 w-9 place-items-center rounded-full bg-sun text-[1.05rem] font-bold tabular-nums text-yamet-ink"
                             >
                                 {i + 1}
                             </span>
@@ -91,7 +91,7 @@ export default function Workflow() {
                     href={waLink("Halo YAMET Palembang Dempo, saya ingin menjadwalkan observasi untuk anak saya.")}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="pill pill-ochre mt-12 h-14 px-7 text-[1.1rem]"
+                    className="pill pill-sun mt-12 h-14 px-7 text-[1.1rem]"
                     data-testid="workflow-cta-whatsapp"
                 >
                     <WhatsAppIcon className="h-6 w-6" />

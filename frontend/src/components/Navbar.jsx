@@ -28,7 +28,7 @@ export default function Navbar() {
         <header
             data-testid="navbar"
             className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
-                scrolled ? "bg-ochre/95 shadow-[0_10px_30px_-24px_rgba(25,21,12,0.6)] backdrop-blur-sm" : "bg-transparent"
+                scrolled ? "bg-sun/95 shadow-[0_10px_30px_-24px_rgba(25,21,12,0.6)] backdrop-blur-sm" : "bg-transparent"
             }`}
         >
             <nav className="wrap flex h-[76px] items-center justify-between gap-6 lg:h-[92px]" aria-label="Navigasi utama">
@@ -81,13 +81,13 @@ export default function Navbar() {
                 </div>
             </nav>
 
-            {/* Mobile menu: the ochre wall, big type */}
+            {/* Mobile menu: the yellow wall, big type */}
             <div
                 id="menu-ponsel"
                 role="dialog"
                 aria-modal="true"
                 aria-label="Menu"
-                className={`fixed inset-0 z-[60] flex flex-col bg-ochre transition-[opacity,visibility] duration-300 lg:hidden ${
+                className={`fixed inset-0 z-[60] flex flex-col bg-sun transition-[opacity,visibility] duration-300 lg:hidden ${
                     open ? "visible opacity-100" : "invisible opacity-0"
                 }`}
             >

@@ -39,7 +39,7 @@ function AgeTabs({ active, onSelect }) {
                             aria-controls={`panel-${g.id}`}
                             tabIndex={g.id === active ? 0 : -1}
                             onClick={() => onSelect(g.id)}
-                            className="age-tag scroll-mx-4 px-5 py-2.5 text-[1.02rem] [&[aria-selected=true]]:bg-ochre"
+                            className="age-tag scroll-mx-4 px-5 py-2.5 text-[1.02rem]"
                             data-testid={`growth-tab-${g.id}`}
                         >
                             {g.label}
@@ -80,7 +80,7 @@ function Stage({ stage }) {
                     <ul className="mt-2.5 space-y-1.5">
                         {stage.stimulasi.map((s) => (
                             <li key={s} className="flex gap-3 text-[1.02rem] leading-snug text-ink-soft">
-                                <span aria-hidden="true" className="mt-[0.55em] h-2 w-2 shrink-0 rounded-full bg-ochre-deep" />
+                                <span aria-hidden="true" className="mt-[0.55em] h-2 w-2 shrink-0 rounded-full bg-yamet-ink" />
                                 {s}
                             </li>
                         ))}
@@ -96,12 +96,12 @@ export default function GrowthJourney({ activeAge, onSelectAge }) {
     const group = AGE_GROUPS.find((g) => g.id === activeAge) || AGE_GROUPS[0];
 
     return (
-        <section id="tumbuh-kembang" data-testid="growth-section" className="bg-paper py-20 sm:py-24 lg:py-32">
+        <section id="tumbuh-kembang" data-testid="growth-section" className="bg-sun pb-20 sm:pb-24 lg:pb-32">
             <div className="wrap">
-                <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+                <div className="grid gap-8 border-t-[3px] border-yamet-ink pt-16 sm:pt-20 lg:grid-cols-12 lg:items-end lg:pt-28">
                     <h2 className="text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.03em] lg:col-span-8">
                         Tahap tumbuh kembang, usia demi usia.{" "}
-                        <span className="tone-muted-paper">Kalau ada yang belum muncul, tanyakan ke terapis kami.</span>
+                        <span className="tone-muted-sun">Kalau ada yang belum muncul, tanyakan ke terapis kami.</span>
                     </h2>
                 </div>
 

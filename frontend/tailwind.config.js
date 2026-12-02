@@ -65,10 +65,10 @@ module.exports = {
                 },
                 whatsapp: "#25D366",
                 /* "Ruang Kuning" world */
-                ochre: { DEFAULT: "#F8C364", deep: "#EEB04A" },
+                sun: { DEFAULT: "#F4C20D", deep: "#E2B000" }, /* the bright wall yellow (logo yellow) */
                 paper: "#FFF7E6",
-                brown: "#7A4416",
-                "ink-soft": "#5C5141",
+                brown: "#6B3B12",
+                "ink-soft": "#4A3F2E",
                 mat: { DEFAULT: "#1E3528", soft: "#C9D6CC" },
                 /* YAMET logo brand primaries (used as accents) */
                 brand: {

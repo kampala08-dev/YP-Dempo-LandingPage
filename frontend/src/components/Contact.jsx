@@ -60,11 +60,11 @@ export default function Contact() {
     };
 
     return (
-        <section id="kontak" data-testid="contact-section" className="bg-brand-yellow py-20 sm:py-24 lg:py-32">
+        <section id="kontak" data-testid="contact-section" className="bg-sun py-20 sm:py-24 lg:py-32">
             <div className="wrap">
                 <h2 className="max-w-[18ch] text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.03em]">
                     Mau tanya dulu?{" "}
-                    <span className="tone-muted-ochre">Chat terapis kami, atau tinggalkan nomor dan kami yang menghubungi.</span>
+                    <span className="tone-muted-sun">Chat terapis kami, atau tinggalkan nomor dan kami yang menghubungi.</span>
                 </h2>
 
                 <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-16">
@@ -160,7 +160,7 @@ export default function Contact() {
                         className="block h-[320px] w-full sm:h-[420px]"
                         data-testid="contact-map"
                     />
-                    <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-4 border-t-[3px] border-yamet-ink px-6 py-4 text-[1.05rem] font-semibold hover:bg-ochre">
+                    <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-4 border-t-[3px] border-yamet-ink px-6 py-4 text-[1.05rem] font-semibold hover:bg-sun">
                         Buka di Google Maps
                         <ArrowUpRight className="h-5 w-5" />
                     </a>

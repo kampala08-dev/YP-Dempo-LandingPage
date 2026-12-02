@@ -193,7 +193,7 @@ export default function Gallery() {
                                 <button type="button" onClick={() => go(1)} aria-label="Foto berikutnya" className="pill absolute right-3 top-1/2 h-12 w-12 -translate-y-1/2 bg-white/10 text-white hover:bg-white/20 sm:right-8">
                                     <ArrowRight className="h-5 w-5" />
                                 </button>
-                                <DialogPrimitive.Close aria-label="Tutup" className="pill absolute right-3 top-3 h-12 w-12 bg-white text-yamet-ink hover:bg-ochre sm:right-8 sm:top-8">
+                                <DialogPrimitive.Close aria-label="Tutup" className="pill absolute right-3 top-3 h-12 w-12 bg-white text-yamet-ink hover:bg-sun sm:right-8 sm:top-8">
                                     <X className="h-5 w-5" />
                                 </DialogPrimitive.Close>
                             </>

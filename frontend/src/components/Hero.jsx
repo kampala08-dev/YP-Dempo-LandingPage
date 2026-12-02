@@ -99,7 +99,7 @@ export default function Hero({ activeAge, onSelectAge }) {
         <section
             id="top"
             data-testid="hero-section"
-            className="relative overflow-hidden bg-ochre pt-[76px] lg:pt-[92px]"
+            className="relative overflow-hidden bg-sun pt-[76px] lg:pt-[92px]"
         >
             <div className="wrap relative pb-12 pt-6 lg:flex lg:min-h-[min(calc(100svh-92px),860px)] lg:items-center lg:py-12">
                 {/* Copy: left half; the headline may reach just past it, as in the comp */}

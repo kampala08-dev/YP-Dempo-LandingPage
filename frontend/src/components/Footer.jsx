@@ -20,11 +20,11 @@ export default function Footer() {
             <div className="wrap grid gap-12 pb-10 pt-20 sm:grid-cols-2 lg:grid-cols-12 lg:pt-28">
                 <div className="lg:col-span-4">
                     <p className="text-[1.45rem] font-bold leading-tight tracking-[-0.02em]">YAMET Child Development Center</p>
-                    <p className="text-[1.45rem] font-bold leading-tight tracking-[-0.02em] text-ochre">Palembang Dempo</p>
+                    <p className="text-[1.45rem] font-bold leading-tight tracking-[-0.02em] text-sun">Palembang Dempo</p>
                     <p className="mt-4 max-w-[34ch] text-[1.02rem] leading-relaxed text-white/70">
                         Pusat tumbuh kembang dan terapi anak usia 0–15 tahun di {ADDRESS_SHORT}.
                     </p>
-                    <a href={waLink()} target="_blank" rel="noopener noreferrer" className="pill pill-ochre mt-7 h-12 px-6 text-[1.02rem]">
+                    <a href={waLink()} target="_blank" rel="noopener noreferrer" className="pill pill-sun mt-7 h-12 px-6 text-[1.02rem]">
                         WhatsApp {WHATSAPP_DISPLAY}
                     </a>
                 </div>
@@ -77,7 +77,7 @@ export default function Footer() {
             {/* The closing wordmark, cropped by the page edge */}
             <p
                 aria-hidden="true"
-                className="pointer-events-none -mb-[0.18em] select-none whitespace-nowrap text-center text-[12.4vw] font-bold leading-[0.82] tracking-[-0.05em] text-ochre"
+                className="pointer-events-none -mb-[0.18em] select-none whitespace-nowrap text-center text-[12.4vw] font-bold leading-[0.82] tracking-[-0.05em] text-sun"
             >
                 Tumbuh bersama
             </p>

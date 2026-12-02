@@ -4,7 +4,7 @@
 
 /* ============================================================
    YAMET Palembang Dempo — "Ruang Kuning" world
-   Ochre ground from the centre's own painted walls, near-black ink,
+   Bright yellow ground from the centre's own painted walls, near-black ink,
    warm paper for reading, mat green from the therapy-room floor.
    One family (Gabarito, variable 400–900), self-hosted.
    ============================================================ */
@@ -12,12 +12,12 @@
 /* @font-face for Gabarito lives in public/index.html so the /fonts path and its preload stay unhashed. */
 
 :root {
-    --ochre: #f8c364;
-    --ochre-deep: #eeb04a;
+    --sun: #f4c20d;        /* bright wall yellow, the dominant field */
+    --sun-deep: #e2b000;
     --ink: #19150c;
-    --brown: #7a4416;
+    --brown: #6b3b12;
     --paper: #fff7e6;
-    --ink-soft: #5c5141;
+    --ink-soft: #4a3f2e;
     --mat: #1e3528;
     --mat-soft: #c9d6cc;
     --line: rgba(25, 21, 12, 0.14);
@@ -35,11 +35,11 @@
         --popover-foreground: 43 35% 7%;
         --primary: 43 35% 7%;
         --primary-foreground: 40 100% 95%;
-        --secondary: 39 92% 68%;            /* ochre */
+        --secondary: 45 91% 50%;            /* sun */
         --secondary-foreground: 43 35% 7%;
         --muted: 39 60% 90%;
         --muted-foreground: 37 17% 31%;
-        --accent: 39 92% 68%;
+        --accent: 45 91% 50%;
         --accent-foreground: 43 35% 7%;
         --destructive: 8 80% 50%;
         --destructive-foreground: 0 0% 100%;
@@ -81,7 +81,7 @@
     /* Browser surfaces carry the palette too */
     ::selection {
         background: var(--ink);
-        color: var(--ochre);
+        color: var(--sun);
     }
     :focus-visible {
         outline: 3px solid var(--ink);
@@ -89,7 +89,7 @@
         border-radius: 999px;
     }
     .on-dark :focus-visible {
-        outline-color: var(--ochre);
+        outline-color: var(--sun);
     }
     a {
         text-underline-offset: 0.2em;
@@ -133,11 +133,11 @@
         background: #ffffff;
         transform: translateY(-1px);
     }
-    .pill-ochre {
-        @apply bg-ochre text-yamet-ink;
+    .pill-sun {
+        @apply bg-sun text-yamet-ink;
     }
-    .pill-ochre:hover {
-        background: var(--ochre-deep);
+    .pill-sun:hover {
+        background: var(--sun-deep);
         transform: translateY(-1px);
     }
     .pill-outline {
@@ -167,7 +167,7 @@
 }
 
 /* Lede: second sentence of a two-tone heading */
-.tone-muted-ochre { color: var(--brown); }
+.tone-muted-sun { color: var(--brown); }
 .tone-muted-paper { color: var(--ink-soft); }
 .tone-muted-mat { color: #9fb5a6; }
 
