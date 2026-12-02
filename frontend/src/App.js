@@ -18,6 +18,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import FloatingWhatsapp from "@/components/FloatingWhatsapp";
 import { DEFAULT_AGE_GROUP } from "@/data/ages";
+import Pendaftaran from "@/pages/Pendaftaran";
 
 function Landing() {
     // The age chosen on the hero ruler drives the milestone section below it.
@@ -71,6 +72,7 @@ function App() {
             <BrowserRouter>
                 <Routes>
                     <Route path="/" element={<Landing />} />
+                    <Route path="/pendaftaran" element={<Pendaftaran />} />
                 </Routes>
             </BrowserRouter>
         </div>

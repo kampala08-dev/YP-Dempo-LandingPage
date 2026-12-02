@@ -1,13 +1,12 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { waLink } from "../data/site";
-import { WhatsAppIcon } from "./Icons";
+import { ArrowBadge } from "./Playful";
 
 const EASE = [0.16, 1, 0.3, 1];
 
 const STEPS = [
-    { title: "Observasi Anak", desc: "Tim terapis mengamati langsung kondisi dan kebutuhan si kecil." },
-    { title: "Asesmen Awal", desc: "Asesmen mendalam oleh terapis dan psikolog sebagai dasar program." },
+    { title: "Observasi Anak", desc: "60–90 menit bersama tim terapis: tumbuh kembang si kecil dicek secara menyeluruh." },
+    { title: "Asesmen Psikolog", desc: "Psikolog menegakkan diagnosis dan memberi saran program terapi." },
     { title: "Program Individual", desc: "Program disusun dari hasil asesmen, bukan satu solusi untuk semua." },
     { title: "Sesi Terapi Rutin", desc: "Pendampingan rutin yang terstruktur dan menyenangkan untuk anak." },
     { title: "Evaluasi & Laporan", desc: "Perkembangan dievaluasi berkala dan dilaporkan ke orang tua." },
@@ -87,15 +86,9 @@ export default function Workflow() {
 
                 <SessionBar />
 
-                <a
-                    href={waLink("Halo YAMET Palembang Dempo, saya ingin menjadwalkan observasi untuk anak saya.")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="pill pill-sun mt-12 h-14 px-7 text-[1.1rem]"
-                    data-testid="workflow-cta-whatsapp"
-                >
-                    <WhatsAppIcon className="h-6 w-6" />
-                    Jadwalkan observasi
+                <a href="/pendaftaran" className="pill pill-sun mt-12 h-14 pl-7 pr-3 text-[1.1rem]" data-testid="workflow-cta-daftar">
+                    Daftar observasi
+                    <ArrowBadge className="bg-yamet-ink text-sun" />
                 </a>
             </div>
         </section>

@@ -3,7 +3,7 @@ import { Menu, X } from "lucide-react";
 import { NAV_LINKS, waLink } from "../data/site";
 import { WhatsAppIcon } from "./Icons";
 
-export default function Navbar() {
+export default function Navbar({ links = NAV_LINKS, homeHref = "#top" }) {
     const [scrolled, setScrolled] = useState(false);
     const [open, setOpen] = useState(false);
     const toggleRef = useRef(null);
@@ -58,7 +58,7 @@ export default function Navbar() {
             }`}
         >
             <nav className="wrap flex h-[76px] items-center justify-between gap-6 lg:h-[92px]" aria-label="Navigasi utama">
-                <a href="#top" className="shrink-0 rounded-xl" aria-label="YAMET Palembang Dempo, ke atas halaman" data-testid="nav-logo">
+                <a href={homeHref} className="shrink-0 rounded-xl" aria-label="YAMET Palembang Dempo, ke atas halaman" data-testid="nav-logo">
                     <img
                         src="/logo-yamet.png"
                         alt="YAMET Child Development Center Palembang Dempo"
@@ -69,7 +69,7 @@ export default function Navbar() {
                 </a>
 
                 <ul className="hidden items-center gap-1 xl:flex">
-                    {NAV_LINKS.map((l) => (
+                    {links.map((l) => (
                         <li key={l.href}>
                             <a
                                 href={l.href}
@@ -133,7 +133,7 @@ export default function Navbar() {
                     </button>
                 </div>
                 <ul className="wrap mt-6 flex flex-col gap-1">
-                    {NAV_LINKS.map((l) => (
+                    {links.map((l) => (
                         <li key={l.href}>
                             <a
                                 href={l.href}

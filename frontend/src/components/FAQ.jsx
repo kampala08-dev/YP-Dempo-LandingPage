@@ -8,7 +8,7 @@ import {
     AccordionTrigger,
 } from "./ui/accordion";
 
-const FAQS = [
+export const FAQS = [
     {
         q: "Usia berapa anak sudah bisa mulai terapi?",
         a: "YAMET melayani anak dari usia 0 hingga 15 tahun. Terapi dapat dimulai sejak dini — bahkan untuk bayi yang terdeteksi mengalami keterlambatan perkembangan. Semakin dini intervensi dilakukan, semakin optimal hasilnya bagi tumbuh kembang si kecil.",
@@ -33,7 +33,7 @@ const FAQS = [
     },
 ];
 
-export default function FAQ() {
+export default function FAQ({ items = FAQS }) {
     return (
         <section id="faq" data-testid="faq-section" className="bg-paper pb-20 sm:pb-24 lg:pb-32">
             <div className="wrap">
@@ -42,7 +42,7 @@ export default function FAQ() {
                     Yang sering ditanyakan.
                 </h2>
                 <Accordion type="single" collapsible className="lg:col-span-8" data-testid="faq-accordion">
-                    {FAQS.map((f, i) => (
+                    {items.map((f, i) => (
                         <AccordionItem
                             key={f.q}
                             value={`item-${i}`}

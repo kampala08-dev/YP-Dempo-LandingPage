@@ -13,7 +13,7 @@ const GUIDES = [
 
 const link = "text-white/80 underline decoration-white/0 decoration-2 underline-offset-4 transition-colors hover:text-white hover:decoration-white/60";
 
-export default function Footer() {
+export default function Footer({ base = "" }) {
     const year = new Date().getFullYear();
     return (
         <footer data-testid="footer" className="on-dark relative overflow-hidden bg-yamet-ink text-white">
@@ -34,9 +34,12 @@ export default function Footer() {
                     <ul className="mt-4 space-y-2.5 text-[1.02rem]">
                         {NAV_LINKS.map((l) => (
                             <li key={l.href}>
-                                <a href={l.href} className={link}>{l.label}</a>
+                                <a href={`${base}${l.href}`} className={link}>{l.label}</a>
                             </li>
                         ))}
+                        <li>
+                            <a href="/pendaftaran" className={link}>Pendaftaran</a>
+                        </li>
                     </ul>
                 </nav>
 
