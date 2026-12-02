@@ -1,6 +1,7 @@
 // Site-wide constants for YAMET Palembang Dempo
 
 export const WHATSAPP_NUMBER = "6281288080896";
+export const WHATSAPP_DISPLAY = "0812-8808-0896";
 
 export const WA_DEFAULT_MESSAGE =
     "Halo YAMET Palembang Dempo, saya ingin berkonsultasi mengenai tumbuh kembang anak saya.";
@@ -9,26 +10,22 @@ export const waLink = (message = WA_DEFAULT_MESSAGE) =>
     `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
 export const NAV_LINKS = [
-    { label: "Layanan Terapi", href: "#layanan" },
-    { label: "Galeri", href: "#galeri" },
     { label: "Tumbuh Kembang", href: "#tumbuh-kembang" },
-    { label: "Tentang", href: "#mengapa-yamet" },
-    { label: "Metode", href: "#alur" },
-    { label: "Testimoni", href: "#testimoni" },
+    { label: "Ruang Sensori", href: "#ruang-sensori" },
+    { label: "Layanan", href: "#layanan" },
+    { label: "Cara Kerja", href: "#alur" },
+    { label: "Ulasan", href: "#testimoni" },
     { label: "Kontak", href: "#kontak" },
 ];
 
 export const ADDRESS =
     "Jl. Dempo Luar No.558, 17 Ilir, Kec. Ilir Tim. I, Kota Palembang, Sumatera Selatan 30125";
+export const ADDRESS_SHORT = "Jl. Dempo Luar No.558, Palembang";
 
 export const OPENING_HOURS = [
-    { day: "Minggu", hours: "Tutup", closed: true },
-    { day: "Senin", hours: "08.00 – 18.00" },
-    { day: "Selasa", hours: "08.00 – 18.00" },
-    { day: "Rabu", hours: "08.00 – 18.00" },
-    { day: "Kamis", hours: "08.00 – 18.00" },
-    { day: "Jumat", hours: "08.00 – 18.00" },
+    { day: "Senin – Jumat", hours: "08.00 – 18.00" },
     { day: "Sabtu", hours: "08.00 – 15.00" },
+    { day: "Minggu", hours: "Tutup", closed: true },
 ];
 
 export const INSTAGRAM_HANDLE = "@yametpalembang";
@@ -41,7 +38,7 @@ export const MAPS_EMBED_URL =
 
 export const MAPS_LINK = "https://maps.app.goo.gl/Dw8MyZpjp7bq1xmG9";
 
-// Google Business / Maps reviews
+// Google Business / Maps reviews (dikonfirmasi pemilik, Des 2026)
 export const GOOGLE_REVIEW_URL = "https://maps.app.goo.gl/Dw8MyZpjp7bq1xmG9";
 export const GOOGLE_RATING = "5,0";
 export const GOOGLE_REVIEW_COUNT = 127;

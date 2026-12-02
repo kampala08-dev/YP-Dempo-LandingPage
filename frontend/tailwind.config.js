@@ -5,9 +5,9 @@ module.exports = {
     theme: {
         extend: {
             fontFamily: {
-                heading: ["Nunito", "system-ui", "sans-serif"],
-                body: ["DM Sans", "system-ui", "sans-serif"],
-                sans: ["DM Sans", "system-ui", "sans-serif"],
+                heading: ["Gabarito", "ui-rounded", "system-ui", "sans-serif"],
+                body: ["Gabarito", "ui-rounded", "system-ui", "sans-serif"],
+                sans: ["Gabarito", "ui-rounded", "system-ui", "sans-serif"],
             },
             borderRadius: {
                 lg: "var(--radius)",
@@ -60,10 +60,16 @@ module.exports = {
                     "peach-50": "#FFE9E3",
                     orange: "#F4A261",
                     cream: "#FDFBF7",
-                    ink: "#1F333E",
-                    "ink-muted": "#5B707B",
+                    ink: "#19150C",
+                    "ink-muted": "#5C5141",
                 },
                 whatsapp: "#25D366",
+                /* "Ruang Kuning" world */
+                ochre: { DEFAULT: "#F8C364", deep: "#EEB04A" },
+                paper: "#FFF7E6",
+                brown: "#7A4416",
+                "ink-soft": "#5C5141",
+                mat: { DEFAULT: "#1E3528", soft: "#C9D6CC" },
                 /* YAMET logo brand primaries (used as accents) */
                 brand: {
                     red: "#E8462A",

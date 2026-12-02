@@ -8,15 +8,16 @@ Landing page interaktif untuk **YAMET Child Development Center — Palembang Dem
 
 ## ✨ Fitur Utama
 
-- **Hero 3D "Ruang Sensori Integrasi"** — visualisasi WebGL (Three.js) berisi ayunan terapi, ball pit, perosotan, panjat tebing, terowongan, dll. + foto anak sebagai fokus. Bisa di-drag (inersia) & parallax mengikuti mouse. Terinspirasi craft situs seperti oryzo.ai, tapi dengan identitas hangat YAMET.
-- **Perjalanan Tumbuh Kembang (0–5 tahun)** — journey milestone berbasis **Denver II**, foto anak yang berganti per usia, plus **panel "Stimulasi Ayah & Bunda"** (saran yang bisa dilakukan orang tua di tiap tahap). Desktop = pinned scroll, mobile = stacked.
-- **6 Layanan Terapi** — Wicara, Sensori Integrasi, Okupasi, Perilaku, Pedagogik, dan Fisioterapi (masing-masing dengan daftar fokus terapi).
-- **Galeri Kegiatan** — 12 foto kegiatan terapi (grid masonry + lightbox), tepat di bawah Hero.
-- **Kondisi yang Ditangani** — speech delay, autisme/ASD, gangguan artikulasi, keterlambatan tumbuh kembang, kesulitan motorik, fokus & perilaku (dengan penjelasan mendalam).
-- **Alur Layanan 5 langkah** — Observasi Anak → Asesmen → Program Individual → Sesi Terapi → Evaluasi.
-- **Testimoni asli** dari Google Maps + badge rating **5,0 · 127 ulasan** dengan tautan langsung.
-- **WhatsApp-first** — semua CTA mengarah ke WhatsApp, plus form lead yang tersimpan ke backend.
-- **Mobile-first & cepat** — gambar WebP teroptimasi, `three.js` di-*code-split* (tidak diunduh di HP), smooth scroll (Lenis) khusus desktop, hormati `prefers-reduced-motion`.
+Desain "Ruang Kuning" (Des 2026): warna kuning oker dari dinding ruang terapi YAMET, tinta hampir hitam, hijau matras, dan satu keluarga huruf (Gabarito, di-host sendiri). Gaya terinspirasi playfolly.com.
+
+- **Hero "Si kecil sudah sampai mana?"**: foto asli anak yang digandeng terapis (latar dibuang) di samping penggaris usia 0–5 tahun. Setiap label usia membawa orang tua ke tahap tumbuh kembang usia itu.
+- **Tahap Tumbuh Kembang (0–5 tahun)**: 6 kelompok usia, milestone berbasis **Denver II**, saran stimulasi di rumah, dan tombol WhatsApp dengan pesan sesuai usia.
+- **Ruang Sensori**: foto asli ruang sensori dengan label alat (cincin gantung, tangga tali, dinding panjat, palang dinding, bola terapi).
+- **Galeri Kegiatan**: 12 foto asli kegiatan terapi dalam deretan yang bisa digeser + lightbox.
+- **6 Layanan Terapi** + daftar kondisi yang sering ditangani.
+- **Cara Kerja 5 langkah** + diagram satu sesi (50 menit terapi, 10 menit laporan).
+- **Ulasan asli** Google Maps (5,0 · 127 ulasan), FAQ, kontak, form lead ke backend, dan peta.
+- **WhatsApp-first** dan **mobile-first**; menghormati `prefers-reduced-motion`.
 
 ## 🛠️ Teknologi
 
@@ -24,7 +25,6 @@ Landing page interaktif untuk **YAMET Child Development Center — Palembang Dem
 - React 19 · Create React App + [CRACO](https://craco.js.org/)
 - Tailwind CSS · shadcn/ui (Radix UI)
 - Framer Motion (animasi) · Lenis (smooth scroll)
-- Three.js (`three`) — scene 3D
 - lucide-react (ikon) · sonner (toast)
 
 **Backend**
@@ -41,8 +41,8 @@ YP-Dempo-LandingPage/
 │   ├── public/               # index.html, logo, foto anak (WebP)
 │   ├── src/
 │   │   ├── App.js            # root + smooth scroll (Lenis)
-│   │   ├── components/       # Hero, SensoryRoom3D, GrowthJourney, Services, dll.
-│   │   ├── data/             # site.js (kontak/link), growth.js (milestone)
+│   │   ├── components/       # Hero, GrowthJourney, SensoryRoom, Gallery, Services, dll.
+│   │   ├── data/             # site.js (kontak/link), growth.js + ages.js (milestone)
 │   │   ├── hooks/            # useLenis.js
 │   │   └── index.css         # tema (Tailwind + CSS variables)
 │   ├── craco.config.js

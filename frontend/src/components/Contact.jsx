@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { motion } from "framer-motion";
-import { MapPin, Clock, Phone, Instagram, Loader2, CheckCircle2, MessageCircle, Send } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import {
     ADDRESS,
@@ -10,282 +9,161 @@ import {
     INSTAGRAM_URL,
     MAPS_EMBED_URL,
     MAPS_LINK,
-    WHATSAPP_NUMBER,
+    WHATSAPP_DISPLAY,
     waLink,
 } from "../data/site";
+import { WhatsAppIcon } from "./Icons";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
+const field =
+    "mt-2 block w-full rounded-2xl border-2 border-yamet-ink/20 bg-paper px-4 py-3.5 text-[1.05rem] text-yamet-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-ink-soft/70 focus:border-yamet-ink focus:shadow-[0_0_0_4px_rgba(25,21,12,0.12)] aria-[invalid=true]:border-[#b3261e]";
+const label = "text-[1rem] font-semibold text-yamet-ink";
+
 export default function Contact() {
     const [form, setForm] = useState({ parent_name: "", whatsapp: "", child_age: "", concern: "" });
+    const [errors, setErrors] = useState({});
     const [submitting, setSubmitting] = useState(false);
     const [done, setDone] = useState(false);
 
-    const handle = (k) => (e) => setForm((s) => ({ ...s, [k]: e.target.value }));
+    const handle = (k) => (e) => {
+        setForm((s) => ({ ...s, [k]: e.target.value }));
+        if (errors[k]) setErrors((s) => ({ ...s, [k]: undefined }));
+    };
 
     const submit = async (e) => {
         e.preventDefault();
         if (submitting) return;
-        if (!form.parent_name.trim() || !form.whatsapp.trim() || !form.concern.trim()) {
-            toast.error("Mohon lengkapi nama, nomor WhatsApp, dan kebutuhan Anda.");
+        const next = {};
+        if (!form.parent_name.trim()) next.parent_name = "Tulis nama Ayah atau Bunda.";
+        if (!form.whatsapp.trim()) next.whatsapp = "Tulis nomor WhatsApp yang bisa kami hubungi.";
+        if (!form.concern.trim()) next.concern = "Ceritakan singkat kebutuhan si kecil.";
+        setErrors(next);
+        if (Object.keys(next).length) {
+            toast.error("Lengkapi nama, nomor WhatsApp, dan kebutuhan si kecil.");
             return;
         }
         setSubmitting(true);
         try {
             await axios.post(`${API}/leads`, form);
             setDone(true);
-            toast.success("Terima kasih! Tim YAMET akan menghubungi Anda segera.");
+            toast.success("Terima kasih! Tim YAMET akan menghubungi Anda lewat WhatsApp.");
             setForm({ parent_name: "", whatsapp: "", child_age: "", concern: "" });
         } catch (err) {
-            const msg = err?.response?.data?.detail || "Gagal mengirim. Mohon coba lagi atau hubungi via WhatsApp.";
-            toast.error(typeof msg === "string" ? msg : "Gagal mengirim. Mohon coba lagi.");
+            const msg = err?.response?.data?.detail;
+            toast.error(
+                typeof msg === "string" ? msg : "Pesan belum terkirim. Coba lagi, atau langsung chat kami di WhatsApp."
+            );
         } finally {
             setSubmitting(false);
         }
     };
 
     return (
-        <section
-            id="kontak"
-            data-testid="contact-section"
-            className="relative py-20 sm:py-24 lg:py-28"
-        >
-            <div className="mx-auto max-w-7xl px-5 lg:px-8">
-                <motion.div
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                    className="mx-auto max-w-2xl text-center"
-                >
-                    <div className="inline-flex items-center gap-2 rounded-full border border-yamet-teal/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-yamet-teal shadow-sm">
-                        Kontak & Lokasi
-                    </div>
-                    <h2 className="mt-6 font-heading text-4xl font-black leading-[1.08] tracking-tight text-yamet-ink sm:text-5xl">
-                        Mari{" "}
-                        <span className="text-yamet-teal">bertemu</span> & berbagi cerita.
-                    </h2>
-                </motion.div>
+        <section id="kontak" data-testid="contact-section" className="bg-brand-yellow py-20 sm:py-24 lg:py-32">
+            <div className="wrap">
+                <h2 className="max-w-[18ch] text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.03em]">
+                    Mau tanya dulu?{" "}
+                    <span className="tone-muted-ochre">Chat terapis kami, atau tinggalkan nomor dan kami yang menghubungi.</span>
+                </h2>
 
-                <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12">
-                    {/* Form */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                        className="lg:col-span-7"
-                    >
-                        <form
-                            onSubmit={submit}
-                            noValidate
-                            data-testid="contact-form"
-                            className="rounded-[28px] bg-white p-6 border border-yamet-ink/10 shadow-soft sm:p-8"
+                <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-16">
+                    {/* Direct line + facts */}
+                    <div className="lg:col-span-5">
+                        <a
+                            href={waLink()}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="pill pill-ink h-16 w-full px-8 text-[1.25rem] sm:w-auto"
+                            data-testid="contact-whatsapp"
                         >
-                            <h3 className="font-heading text-xl font-extrabold text-yamet-ink sm:text-2xl">
-                                Konsultasi — Tinggalkan Pesan
-                            </h3>
-                            <p className="mt-1.5 text-sm text-yamet-ink-muted">
-                                Isi singkat, tim kami akan menghubungi Anda lewat WhatsApp.
-                            </p>
+                            <WhatsAppIcon className="h-7 w-7" />
+                            Chat {WHATSAPP_DISPLAY}
+                        </a>
 
-                            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                <div>
-                                    <label className="text-xs font-bold uppercase tracking-wider text-yamet-ink-muted" htmlFor="parent_name">
-                                        Nama Orang Tua *
-                                    </label>
-                                    <input
-                                        id="parent_name"
-                                        type="text"
-                                        required
-                                        value={form.parent_name}
-                                        onChange={handle("parent_name")}
-                                        data-testid="form-parent-name"
-                                        placeholder="Misal: Ibu Siti"
-                                        className="mt-1.5 block w-full rounded-2xl border border-yamet-teal/15 bg-yamet-cream/50 px-4 py-3 text-sm font-medium text-yamet-ink placeholder-yamet-ink-muted/60 outline-none transition-all focus:border-yamet-teal focus:bg-white focus:ring-2 focus:ring-yamet-teal/20"
-                                    />
-                                </div>
-                                <div>
-                                    <label className="text-xs font-bold uppercase tracking-wider text-yamet-ink-muted" htmlFor="whatsapp">
-                                        Nomor WhatsApp *
-                                    </label>
-                                    <input
-                                        id="whatsapp"
-                                        type="tel"
-                                        required
-                                        value={form.whatsapp}
-                                        onChange={handle("whatsapp")}
-                                        data-testid="form-whatsapp"
-                                        placeholder="08xxxxxxxxxx"
-                                        className="mt-1.5 block w-full rounded-2xl border border-yamet-teal/15 bg-yamet-cream/50 px-4 py-3 text-sm font-medium text-yamet-ink placeholder-yamet-ink-muted/60 outline-none transition-all focus:border-yamet-teal focus:bg-white focus:ring-2 focus:ring-yamet-teal/20"
-                                    />
-                                </div>
-                                <div className="sm:col-span-2">
-                                    <label className="text-xs font-bold uppercase tracking-wider text-yamet-ink-muted" htmlFor="child_age">
-                                        Usia Anak (opsional)
-                                    </label>
-                                    <input
-                                        id="child_age"
-                                        type="text"
-                                        value={form.child_age}
-                                        onChange={handle("child_age")}
-                                        data-testid="form-child-age"
-                                        placeholder="Misal: 2 tahun 6 bulan"
-                                        className="mt-1.5 block w-full rounded-2xl border border-yamet-teal/15 bg-yamet-cream/50 px-4 py-3 text-sm font-medium text-yamet-ink placeholder-yamet-ink-muted/60 outline-none transition-all focus:border-yamet-teal focus:bg-white focus:ring-2 focus:ring-yamet-teal/20"
-                                    />
-                                </div>
-                                <div className="sm:col-span-2">
-                                    <label className="text-xs font-bold uppercase tracking-wider text-yamet-ink-muted" htmlFor="concern">
-                                        Keluhan / Kebutuhan *
-                                    </label>
-                                    <textarea
-                                        id="concern"
-                                        required
-                                        rows={4}
-                                        value={form.concern}
-                                        onChange={handle("concern")}
-                                        data-testid="form-concern"
-                                        placeholder="Ceritakan singkat kondisi anak atau kebutuhan terapinya..."
-                                        className="mt-1.5 block w-full resize-none rounded-2xl border border-yamet-teal/15 bg-yamet-cream/50 px-4 py-3 text-sm font-medium text-yamet-ink placeholder-yamet-ink-muted/60 outline-none transition-all focus:border-yamet-teal focus:bg-white focus:ring-2 focus:ring-yamet-teal/20"
-                                    />
-                                </div>
-                            </div>
-
-                            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-                                <button
-                                    type="submit"
-                                    disabled={submitting}
-                                    data-testid="form-submit"
-                                    className="inline-flex items-center justify-center gap-2 rounded-full bg-yamet-teal px-7 py-3.5 text-sm font-extrabold text-white shadow-glow transition-all hover:-translate-y-0.5 hover:bg-yamet-teal-700 disabled:opacity-70"
-                                >
-                                    {submitting ? (
-                                        <Loader2 className="h-4 w-4 animate-spin" />
-                                    ) : done ? (
-                                        <CheckCircle2 className="h-4 w-4" />
-                                    ) : (
-                                        <Send className="h-4 w-4" />
-                                    )}
-                                    {done ? "Pesan Terkirim" : "Kirim Pesan"}
-                                </button>
-                                <a
-                                    href={waLink()}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    data-testid="form-whatsapp-alt"
-                                    className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-yamet-teal/20 bg-white px-6 py-3 text-sm font-bold text-yamet-teal hover:border-yamet-teal hover:shadow-soft"
-                                >
-                                    <MessageCircle className="h-4 w-4" />
-                                    Atau Chat WhatsApp
-                                </a>
-                            </div>
-                            <p className="mt-4 text-xs text-yamet-ink-muted">
-                                Dengan mengirim pesan ini, Anda setuju dihubungi oleh tim YAMET
-                                untuk keperluan konsultasi.
-                            </p>
-                        </form>
-                    </motion.div>
-
-                    {/* Contact info + map */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                        className="space-y-6 lg:col-span-5"
-                    >
-                        <div className="rounded-[28px] bg-white p-6 border border-yamet-ink/10 shadow-soft sm:p-8">
-                            <h3 className="font-heading text-lg font-extrabold text-yamet-ink">
-                                YAMET Palembang Dempo
-                            </h3>
-                            <ul className="mt-5 space-y-4 text-sm">
-                                <li className="flex items-start gap-3">
-                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-yamet-teal-50 text-yamet-teal">
-                                        <MapPin className="h-4 w-4" />
-                                    </span>
-                                    <a
-                                        href={MAPS_LINK}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        data-testid="contact-address"
-                                        className="leading-relaxed text-yamet-ink hover:text-yamet-teal"
-                                    >
+                        <dl className="mt-10 divide-y divide-yamet-ink/15 border-y border-yamet-ink/15 text-[1.08rem]">
+                            <div className="grid grid-cols-[7rem_1fr] gap-4 py-5">
+                                <dt className="font-semibold">Alamat</dt>
+                                <dd>
+                                    <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="underline decoration-yamet-ink/30 decoration-2 underline-offset-4 hover:decoration-yamet-ink" data-testid="contact-address">
                                         {ADDRESS}
                                     </a>
-                                </li>
-                                <li className="flex items-start gap-3">
-                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-yamet-teal-50 text-yamet-teal">
-                                        <Phone className="h-4 w-4" />
-                                    </span>
-                                    <a
-                                        href={waLink()}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        data-testid="contact-whatsapp"
-                                        className="font-semibold text-yamet-ink hover:text-yamet-teal"
-                                    >
-                                        +{WHATSAPP_NUMBER} (WhatsApp)
-                                    </a>
-                                </li>
-                                <li className="flex items-start gap-3">
-                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-yamet-teal-50 text-yamet-teal">
-                                        <Instagram className="h-4 w-4" />
-                                    </span>
-                                    <a
-                                        href={INSTAGRAM_URL}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        data-testid="contact-instagram"
-                                        className="font-semibold text-yamet-ink hover:text-yamet-teal"
-                                    >
+                                </dd>
+                            </div>
+                            <div className="grid grid-cols-[7rem_1fr] gap-4 py-5">
+                                <dt className="font-semibold">Jam buka</dt>
+                                <dd>
+                                    <ul className="space-y-1" data-testid="contact-hours">
+                                        {OPENING_HOURS.map((h) => (
+                                            <li key={h.day} className="flex justify-between gap-4">
+                                                <span>{h.day}</span>
+                                                <span className={`tabular-nums ${h.closed ? "text-brown" : ""}`}>{h.hours}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </dd>
+                            </div>
+                            <div className="grid grid-cols-[7rem_1fr] gap-4 py-5">
+                                <dt className="font-semibold">Instagram</dt>
+                                <dd>
+                                    <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="underline decoration-yamet-ink/30 decoration-2 underline-offset-4 hover:decoration-yamet-ink">
                                         {INSTAGRAM_HANDLE}
                                     </a>
-                                </li>
-                                <li className="flex items-start gap-3">
-                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-yamet-teal-50 text-yamet-teal">
-                                        <Clock className="h-4 w-4" />
-                                    </span>
-                                    <div className="flex-1">
-                                        <div className="mb-1.5 text-xs font-bold uppercase tracking-wider text-yamet-ink-muted">
-                                            Jam Operasional
-                                        </div>
-                                        <ul className="space-y-1">
-                                            {OPENING_HOURS.map((h) => (
-                                                <li
-                                                    key={h.day}
-                                                    className="flex items-center justify-between gap-2"
-                                                >
-                                                    <span className="text-yamet-ink-muted">{h.day}</span>
-                                                    <span
-                                                        className={`text-xs font-bold ${
-                                                            h.closed ? "text-yamet-ink-muted/70" : "text-yamet-ink"
-                                                        }`}
-                                                    >
-                                                        {h.hours}
-                                                    </span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
 
-                        <div
-                            className="overflow-hidden rounded-[28px] bg-white border border-yamet-ink/10 shadow-soft"
-                            data-testid="contact-map"
-                        >
-                            <iframe
-                                src={MAPS_EMBED_URL}
-                                title="Peta YAMET Palembang Dempo"
-                                width="100%"
-                                height="280"
-                                style={{ border: 0 }}
-                                allowFullScreen=""
-                                loading="lazy"
-                                referrerPolicy="no-referrer-when-downgrade"
-                            />
+                    {/* Lead form → backend */}
+                    <form onSubmit={submit} noValidate data-testid="contact-form" className="lg:col-span-7">
+                        <div className="grid gap-5 sm:grid-cols-2">
+                            <div>
+                                <label className={label} htmlFor="parent_name">Nama Ayah / Bunda</label>
+                                <input id="parent_name" type="text" autoComplete="name" value={form.parent_name} onChange={handle("parent_name")} aria-invalid={!!errors.parent_name} aria-describedby={errors.parent_name ? "err-name" : undefined} data-testid="form-parent-name" placeholder="Misal: Bunda Siti" className={field} />
+                                {errors.parent_name && <p id="err-name" className="mt-1.5 text-[0.95rem] font-medium text-[#8a1c14]">{errors.parent_name}</p>}
+                            </div>
+                            <div>
+                                <label className={label} htmlFor="whatsapp">Nomor WhatsApp</label>
+                                <input id="whatsapp" type="tel" inputMode="tel" autoComplete="tel" value={form.whatsapp} onChange={handle("whatsapp")} aria-invalid={!!errors.whatsapp} aria-describedby={errors.whatsapp ? "err-wa" : undefined} data-testid="form-whatsapp" placeholder="08xxxxxxxxxx" className={field} />
+                                {errors.whatsapp && <p id="err-wa" className="mt-1.5 text-[0.95rem] font-medium text-[#8a1c14]">{errors.whatsapp}</p>}
+                            </div>
+                            <div className="sm:col-span-2">
+                                <label className={label} htmlFor="child_age">
+                                    Usia anak <span className="font-normal text-brown">(boleh dikosongkan)</span>
+                                </label>
+                                <input id="child_age" type="text" value={form.child_age} onChange={handle("child_age")} data-testid="form-child-age" placeholder="Misal: 2 tahun 6 bulan" className={field} />
+                            </div>
+                            <div className="sm:col-span-2">
+                                <label className={label} htmlFor="concern">Apa yang ingin ditanyakan?</label>
+                                <textarea id="concern" rows={4} value={form.concern} onChange={handle("concern")} aria-invalid={!!errors.concern} aria-describedby={errors.concern ? "err-concern" : undefined} data-testid="form-concern" placeholder="Misal: anak 2 tahun belum bisa menyebut kata, apakah perlu terapi wicara?" className={`${field} resize-none`} />
+                                {errors.concern && <p id="err-concern" className="mt-1.5 text-[0.95rem] font-medium text-[#8a1c14]">{errors.concern}</p>}
+                            </div>
                         </div>
-                    </motion.div>
+                        <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center">
+                            <button type="submit" disabled={submitting} data-testid="form-submit" className="pill pill-ink h-14 px-7 text-[1.1rem] disabled:cursor-wait disabled:opacity-75">
+                                {submitting ? <Loader2 className="h-5 w-5 animate-spin" /> : done ? <CheckCircle2 className="h-5 w-5" /> : <ArrowRight className="h-5 w-5" />}
+                                {submitting ? "Mengirim…" : done ? "Terkirim, kami segera menghubungi" : "Kirim, minta dihubungi"}
+                            </button>
+                        </div>
+                        <p className="mt-4 max-w-[52ch] text-[0.95rem] text-yamet-ink/80">
+                            Dengan mengirim, Anda setuju dihubungi tim YAMET lewat WhatsApp untuk keperluan konsultasi.
+                        </p>
+                    </form>
+                </div>
+
+                <div className="mt-16 overflow-hidden rounded-[28px] border-[3px] border-yamet-ink bg-paper lg:mt-20">
+                    <iframe
+                        title="Peta lokasi YAMET Palembang Dempo"
+                        src={MAPS_EMBED_URL}
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        className="block h-[320px] w-full sm:h-[420px]"
+                        data-testid="contact-map"
+                    />
+                    <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-4 border-t-[3px] border-yamet-ink px-6 py-4 text-[1.05rem] font-semibold hover:bg-ochre">
+                        Buka di Google Maps
+                        <ArrowUpRight className="h-5 w-5" />
+                    </a>
                 </div>
             </div>
         </section>

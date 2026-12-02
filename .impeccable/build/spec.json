@@ -1,0 +1,677 @@
+{
+  "tool": "comp-spec",
+  "version": 1,
+  "createdAt": "2026-12-02T05:04:23.068Z",
+  "comp": ".impeccable/mocks/comp-7-age-ruler.png",
+  "warnings": [
+    "region age-ruler: \"codeDrawn\": true set in the regions file (the painted-material refusal is overridden: code draws this region)"
+  ],
+  "uncoveredInkCells": [],
+  "compSize": {
+    "width": 2688,
+    "height": 1520
+  },
+  "aspect": 1.7684,
+  "orientation": "landscape",
+  "palette": [
+    {
+      "hex": "#f8c364",
+      "coverage": 0.7831
+    },
+    {
+      "hex": "#19150c",
+      "coverage": 0.1685
+    },
+    {
+      "hex": "#f7f7f7",
+      "coverage": 0.0191
+    },
+    {
+      "hex": "#203416",
+      "coverage": 0.0158
+    },
+    {
+      "hex": "#814919",
+      "coverage": 0.0136
+    }
+  ],
+  "bands": [
+    {
+      "y": 0.0556,
+      "strength": 0.3269
+    },
+    {
+      "y": 0.0972,
+      "strength": 0.2734
+    },
+    {
+      "y": 0.2778,
+      "strength": 0.4651
+    },
+    {
+      "y": 0.3472,
+      "strength": 0.5879
+    },
+    {
+      "y": 0.4028,
+      "strength": 0.8
+    },
+    {
+      "y": 0.4444,
+      "strength": 0.3172
+    },
+    {
+      "y": 0.4722,
+      "strength": 0.788
+    },
+    {
+      "y": 0.5694,
+      "strength": 0.2264
+    },
+    {
+      "y": 0.6389,
+      "strength": 0.2646
+    },
+    {
+      "y": 0.6667,
+      "strength": 0.2546
+    },
+    {
+      "y": 0.75,
+      "strength": 0.5228
+    },
+    {
+      "y": 0.7917,
+      "strength": 0.2105
+    },
+    {
+      "y": 0.8194,
+      "strength": 0.2713
+    },
+    {
+      "y": 0.8472,
+      "strength": 0.6439
+    },
+    {
+      "y": 0.9167,
+      "strength": 0.2715
+    },
+    {
+      "y": 0.9444,
+      "strength": 0.3614
+    }
+  ],
+  "regions": [
+    {
+      "id": "logo",
+      "kind": "image",
+      "note": "existing YAMET logo asset frontend/public/logo-yamet.png plus the 'Palembang Dempo' label beside it",
+      "grid": null,
+      "box": {
+        "x": 0.0205,
+        "y": 0.0197,
+        "w": 0.372,
+        "h": 0.1316
+      },
+      "px": {
+        "x": 55,
+        "y": 30,
+        "w": 1000,
+        "h": 200
+      },
+      "aspect": 5,
+      "palette": [
+        {
+          "hex": "#f8c365",
+          "coverage": 0.7548
+        },
+        {
+          "hex": "#f6f6f6",
+          "coverage": 0.1589
+        },
+        {
+          "hex": "#f8c518",
+          "coverage": 0.0397
+        },
+        {
+          "hex": "#16130b",
+          "coverage": 0.0244
+        },
+        {
+          "hex": "#c9130f",
+          "coverage": 0.0223
+        }
+      ],
+      "detail": {
+        "energy": 42.1835
+      },
+      "medium": "raster",
+      "plate": "assets/plates/logo.png",
+      "text": null
+    },
+    {
+      "id": "nav",
+      "kind": "chrome",
+      "note": "nav links + WhatsApp pill",
+      "grid": null,
+      "box": {
+        "x": 0.3906,
+        "y": 0.0434,
+        "w": 0.599,
+        "h": 0.0684
+      },
+      "px": {
+        "x": 1050,
+        "y": 66,
+        "w": 1610,
+        "h": 104
+      },
+      "aspect": 15.4808,
+      "palette": [
+        {
+          "hex": "#f8c365",
+          "coverage": 0.7547
+        },
+        {
+          "hex": "#18170b",
+          "coverage": 0.2072
+        },
+        {
+          "hex": "#f7f7f7",
+          "coverage": 0.0192
+        },
+        {
+          "hex": "#5c4727",
+          "coverage": 0.0127
+        },
+        {
+          "hex": "#936e3b",
+          "coverage": 0.0062
+        }
+      ],
+      "detail": {
+        "energy": 46.0587
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "headline",
+      "kind": "text",
+      "note": "Si kecil sudah sampai mana?",
+      "grid": null,
+      "box": {
+        "x": 0.0372,
+        "y": 0.227,
+        "w": 0.4967,
+        "h": 0.2711
+      },
+      "px": {
+        "x": 100,
+        "y": 345,
+        "w": 1335,
+        "h": 412
+      },
+      "aspect": 3.2403,
+      "palette": [
+        {
+          "hex": "#f8c363",
+          "coverage": 0.649
+        },
+        {
+          "hex": "#171308",
+          "coverage": 0.3389
+        },
+        {
+          "hex": "#4c391e",
+          "coverage": 0.0064
+        },
+        {
+          "hex": "#886835",
+          "coverage": 0.0035
+        },
+        {
+          "hex": "#c2924c",
+          "coverage": 0.0022
+        }
+      ],
+      "detail": {
+        "energy": 52.4887
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 22,
+          "capHeightPx": 156.3,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6558,
+          "advTall": 0.4437,
+          "advX": 0.701,
+          "gap": 0.0704,
+          "xRatio": 0.6883,
+          "stemW": 0.2203,
+          "contrast": 1.0617,
+          "serif": 0.9881,
+          "densTall": 0.6165,
+          "densX": 0.7055,
+          "weight": 0.6165
+        },
+        "widthClass": "normal",
+        "weightClass": "bold",
+        "chosen": {
+          "family": "Gabarito",
+          "weight": 700,
+          "fontSizePx": 219,
+          "source": "index",
+          "fp": {
+            "lines": 1,
+            "glyphs": 11,
+            "capHeightPx": 156.3,
+            "inkIsDark": true,
+            "allCaps": false,
+            "advance": 0.6333,
+            "advTall": 0.6333,
+            "advX": 0.6269,
+            "gap": 0.1056,
+            "xRatio": 0.6909,
+            "stemW": 0.2044,
+            "contrast": 1.07,
+            "serif": null,
+            "densTall": 0.6143,
+            "densX": 0.6784,
+            "weight": 0.6143
+          },
+          "stamp": "83cf9f0c0d04"
+        }
+      }
+    },
+    {
+      "id": "subhead",
+      "kind": "text",
+      "note": "muted brown supporting line",
+      "grid": null,
+      "box": {
+        "x": 0.0372,
+        "y": 0.5132,
+        "w": 0.3739,
+        "h": 0.1908
+      },
+      "px": {
+        "x": 100,
+        "y": 780,
+        "w": 1005,
+        "h": 290
+      },
+      "aspect": 3.4655,
+      "palette": [
+        {
+          "hex": "#f8c363",
+          "coverage": 0.7822
+        },
+        {
+          "hex": "#824917",
+          "coverage": 0.1893
+        },
+        {
+          "hex": "#d39746",
+          "coverage": 0.0161
+        },
+        {
+          "hex": "#ab712d",
+          "coverage": 0.0123
+        }
+      ],
+      "detail": {
+        "energy": 41.7476
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 3,
+          "glyphs": 46,
+          "capHeightPx": 65.4,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6404,
+          "advTall": 0.5034,
+          "advX": 0.6407,
+          "gap": 0.1372,
+          "xRatio": 0.6958,
+          "stemW": 0.182,
+          "contrast": 1.1681,
+          "serif": 0.9971,
+          "densTall": 0.5327,
+          "densX": 0.6212,
+          "weight": 0.5327
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "cta",
+      "kind": "control",
+      "note": "black pill Tanya via WhatsApp",
+      "grid": null,
+      "box": {
+        "x": 0.0335,
+        "y": 0.7401,
+        "w": 0.3478,
+        "h": 0.1184
+      },
+      "px": {
+        "x": 90,
+        "y": 1125,
+        "w": 935,
+        "h": 180
+      },
+      "aspect": 5.1944,
+      "palette": [
+        {
+          "hex": "#181709",
+          "coverage": 0.6555
+        },
+        {
+          "hex": "#f8c160",
+          "coverage": 0.2412
+        },
+        {
+          "hex": "#f7f7f6",
+          "coverage": 0.0938
+        },
+        {
+          "hex": "#6e582b",
+          "coverage": 0.0048
+        },
+        {
+          "hex": "#514f4d",
+          "coverage": 0.0046
+        }
+      ],
+      "detail": {
+        "energy": 60.2997
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": null,
+        "measuredAt": "2026-12-02T05:04:27.970Z",
+        "note": "no separable lettering in the crop; size by the region box"
+      }
+    },
+    {
+      "id": "rating",
+      "kind": "text",
+      "note": "star 5,0 · 127 ulasan Google",
+      "grid": null,
+      "box": {
+        "x": 0.0372,
+        "y": 0.8651,
+        "w": 0.2976,
+        "h": 0.1184
+      },
+      "px": {
+        "x": 100,
+        "y": 1315,
+        "w": 800,
+        "h": 180
+      },
+      "aspect": 4.4444,
+      "palette": [
+        {
+          "hex": "#f8c464",
+          "coverage": 0.9272
+        },
+        {
+          "hex": "#1c1810",
+          "coverage": 0.0642
+        },
+        {
+          "hex": "#7a5d31",
+          "coverage": 0.0032
+        },
+        {
+          "hex": "#574222",
+          "coverage": 0.003
+        },
+        {
+          "hex": "#c69151",
+          "coverage": 0.0025
+        }
+      ],
+      "detail": {
+        "energy": 25.5202
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 19,
+          "capHeightPx": 46.2,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5622,
+          "advTall": 0.1622,
+          "advX": 0.5622,
+          "gap": 0.1406,
+          "xRatio": 0.6324,
+          "stemW": 0.1666,
+          "contrast": 1.1636,
+          "serif": 0.9948,
+          "densTall": 0.9605,
+          "densX": 0.6054,
+          "weight": 0.9605
+        },
+        "widthClass": "condensed",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "child-plate",
+      "kind": "plate",
+      "note": "real photo cut-out: child stepping on green tyre (source frontend/public/galeri/dsc00250)",
+      "grid": null,
+      "box": {
+        "x": 0.4929,
+        "y": 0.1776,
+        "w": 0.253,
+        "h": 0.7829
+      },
+      "px": {
+        "x": 1325,
+        "y": 270,
+        "w": 680,
+        "h": 1190
+      },
+      "aspect": 0.5714,
+      "palette": [
+        {
+          "hex": "#f8c364",
+          "coverage": 0.5584
+        },
+        {
+          "hex": "#1c1612",
+          "coverage": 0.2966
+        },
+        {
+          "hex": "#223418",
+          "coverage": 0.0929
+        },
+        {
+          "hex": "#46322a",
+          "coverage": 0.0277
+        },
+        {
+          "hex": "#aa6a49",
+          "coverage": 0.0244
+        }
+      ],
+      "detail": {
+        "energy": 17.3163
+      },
+      "medium": "raster",
+      "plate": "assets/plates/child-plate.png",
+      "text": null
+    },
+    {
+      "id": "age-ruler",
+      "kind": "control",
+      "note": "age ruler: vertical rule with tick marks, a double-headed arrow, connector dots and six age-range pill tags (one active), countable elements drawn in code",
+      "grid": null,
+      "codeDrawn": true,
+      "box": {
+        "x": 0.692,
+        "y": 0.1612,
+        "w": 0.2827,
+        "h": 0.7566
+      },
+      "px": {
+        "x": 1860,
+        "y": 245,
+        "w": 760,
+        "h": 1150
+      },
+      "aspect": 0.6609,
+      "palette": [
+        {
+          "hex": "#f8c566",
+          "coverage": 0.8231
+        },
+        {
+          "hex": "#17150b",
+          "coverage": 0.1285
+        },
+        {
+          "hex": "#f7f7f7",
+          "coverage": 0.0341
+        },
+        {
+          "hex": "#38331a",
+          "coverage": 0.0096
+        },
+        {
+          "hex": "#795f32",
+          "coverage": 0.0047
+        }
+      ],
+      "detail": {
+        "energy": 23.9126
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "disclaimer",
+      "kind": "text",
+      "note": "Panduan edukatif, bukan diagnosis.",
+      "grid": null,
+      "box": {
+        "x": 0.731,
+        "y": 0.9211,
+        "w": 0.2269,
+        "h": 0.0395
+      },
+      "px": {
+        "x": 1965,
+        "y": 1400,
+        "w": 610,
+        "h": 60
+      },
+      "aspect": 10.1667,
+      "palette": [
+        {
+          "hex": "#f8c162",
+          "coverage": 0.8643
+        },
+        {
+          "hex": "#17160c",
+          "coverage": 0.0705
+        },
+        {
+          "hex": "#c2914d",
+          "coverage": 0.0246
+        },
+        {
+          "hex": "#3d2f17",
+          "coverage": 0.0221
+        },
+        {
+          "hex": "#906c3a",
+          "coverage": 0.0186
+        }
+      ],
+      "detail": {
+        "energy": 57.4171
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 24,
+          "capHeightPx": 25.8,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6975,
+          "advTall": 0.775,
+          "advX": 0.6782,
+          "gap": 0.0775,
+          "xRatio": 0.7094,
+          "stemW": 0.1358,
+          "contrast": 1.0319,
+          "serif": 0.7372,
+          "densTall": 0.3869,
+          "densX": 0.4458,
+          "weight": 0.3869
+        },
+        "widthClass": "normal",
+        "weightClass": "regular"
+      }
+    }
+  ],
+  "compSha256": "323072719164d5d06fa99962c9f575cf3b2da9b3ea8382cb33712701eef28251",
+  "regionsSource": {
+    "path": ".impeccable/build/regions.json",
+    "sha256": "fe2c15a6698650a43dfbf7c8ab28e69702c27278f28b8ab00b126ca77afa48b0"
+  }
+}

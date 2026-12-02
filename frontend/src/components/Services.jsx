@@ -1,95 +1,101 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { MessageSquare, Activity, HandHelping, Blocks, Star, BookOpen, Check, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { waLink } from "../data/site";
 
 // Daftar layanan terapi resmi YAMET Dempo (dari pemilik klinik, 8 Okt 2026).
-// "points" = fokus tiap terapi, ditampilkan sebagai daftar bercentang di kartu.
+// "points" = fokus tiap terapi.
 const SERVICES = [
+    { id: "wicara", title: "Terapi Wicara", dot: "bg-brand-red", points: ["Pemahaman & ekspresi bahasa", "Artikulasi", "Pragmatik", "Oral motor training"] },
+    { id: "sensori", title: "Terapi Sensori Integrasi", dot: "bg-brand-blue", points: ["Regulasi sensori", "Fokus & atensi", "Sensory play"] },
+    { id: "okupasi", title: "Terapi Okupasi", dot: "bg-brand-yellow", points: ["Motorik halus & kasar", "Kemandirian (makan, menulis, berpakaian)"] },
+    { id: "perilaku", title: "Terapi Perilaku", dot: "bg-brand-green", points: ["Manajemen perilaku", "Kepatuhan instruksi", "Pretend play", "Keterampilan sosial"] },
+    { id: "pedagogik", title: "Terapi Pedagogik", dot: "bg-brand-red", points: ["Remedial", "Literasi & numerasi", "Strategi belajar", "Fungsi eksekutif"] },
+    { id: "fisioterapi", title: "Fisioterapi", dot: "bg-brand-blue", points: ["Kekuatan & kontrol otot", "Postur", "Keseimbangan & koordinasi"] },
+];
+
+const CONDITIONS = [
     {
-        id: "wicara", n: "01", icon: MessageSquare, title: "Terapi Wicara", color: "red",
-        points: ["Pemahaman / ekspresi bahasa", "Artikulasi", "Pragmatik", "Oral motor training"],
+        title: "Speech delay",
+        desc: "Anak belum mengeluarkan kata atau kalimat sesuai usianya: belum mengoceh, kosakata terbatas, atau sulit merangkai kalimat. Terapi wicara membantu memancing kemampuan bicara, bahasa, dan komunikasinya.",
     },
     {
-        id: "sensori", n: "02", icon: Blocks, title: "Terapi Sensori Integrasi", color: "blue",
-        points: ["Regulasi sensori", "Fokus / atensi", "Sensory play"],
+        title: "Autisme / ASD",
+        desc: "Kondisi perkembangan yang memengaruhi cara anak berkomunikasi, berinteraksi, dan berperilaku, misalnya kontak mata terbatas, perilaku berulang, atau sensitif terhadap rangsangan. Intervensi dini lewat terapi perilaku dan sensori integrasi sangat membantu.",
     },
     {
-        id: "okupasi", n: "03", icon: HandHelping, title: "Terapi Okupasi", color: "yellow",
-        points: ["Motorik halus / kasar", "Kemandirian atau ADL (makan, menulis, berpakaian)"],
+        title: "Gangguan artikulasi",
+        desc: "Anak kesulitan melafalkan bunyi atau huruf tertentu sehingga ucapannya sulit dimengerti orang lain. Melalui latihan terarah, ia dibimbing mengucapkan bunyi dengan lebih jelas dan percaya diri.",
     },
     {
-        id: "perilaku", n: "04", icon: Star, title: "Terapi Perilaku", color: "green",
-        points: ["Manajemen perilaku", "Kepatuhan instruksi", "Pretend play", "Keterampilan sosial"],
+        title: "Keterlambatan tumbuh kembang",
+        desc: "Pencapaian perkembangan seperti duduk, berjalan, bicara, atau bermain belum muncul sesuai tahapan usianya. Observasi dan asesmen membantu menemukan area yang perlu lebih dulu distimulasi.",
     },
     {
-        id: "pedagogik", n: "05", icon: BookOpen, title: "Terapi Pedagogik", color: "red",
-        points: ["Remedial", "Literasi / numerasi", "Strategi belajar", "Fungsi eksekutif"],
+        title: "Kesulitan motorik",
+        desc: "Anak kesulitan pada gerakan besar (berjalan, melompat, keseimbangan) maupun gerakan halus (menggenggam, menulis, menggunting). Fisioterapi dan terapi okupasi melatih kekuatan, koordinasi, serta kemandiriannya.",
     },
     {
-        id: "fisioterapi", n: "06", icon: Activity, title: "Fisioterapi", color: "blue",
-        points: ["Kekuatan & kontrol otot", "Postur", "Keseimbangan & koordinasi"],
+        title: "Kesulitan fokus & perilaku",
+        desc: "Anak sulit memusatkan perhatian, mudah teralihkan, atau menunjukkan emosi yang sulit dikendalikan. Pendekatan perilaku dan dukungan psikologis membantunya menjadi lebih fokus, tenang, dan adaptif.",
     },
 ];
 
-const C = {
-    blue: { icon: "bg-brand-blue text-white", num: "text-brand-blue/10", link: "text-brand-blue", hover: "hover:border-brand-blue/40", check: "text-brand-blue" },
-    green: { icon: "bg-brand-green text-white", num: "text-brand-green/10", link: "text-brand-green", hover: "hover:border-brand-green/40", check: "text-brand-green" },
-    red: { icon: "bg-brand-red text-white", num: "text-brand-red/10", link: "text-brand-red", hover: "hover:border-brand-red/40", check: "text-brand-red" },
-    yellow: { icon: "bg-brand-yellow text-yamet-ink", num: "text-brand-yellow/25", link: "text-yamet-ink", hover: "hover:border-brand-yellow/50", check: "text-yamet-teal" },
-};
-
 export default function Services() {
     return (
-        <section id="layanan" data-testid="services-section" className="relative py-20 sm:py-24 lg:py-28">
-            <div className="mx-auto max-w-7xl px-5 lg:px-8">
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-                    <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="lg:col-span-7">
-                        <div className="inline-flex items-center gap-2 rounded-full border border-yamet-teal/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-yamet-teal shadow-sm">
-                            Layanan Kami
-                        </div>
-                        <h2 className="mt-6 font-heading text-4xl font-black leading-[1.05] tracking-tight text-yamet-ink sm:text-5xl lg:text-6xl">
-                            Layanan Terapi
-                            <span className="block text-yamet-teal">untuk si kecil.</span>
-                        </h2>
-                    </motion.div>
-                    <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.1 }} className="lg:col-span-5 lg:pb-2">
-                        <p className="text-base leading-relaxed text-yamet-ink-muted sm:text-lg">
-                            Rangkaian layanan terapi YAMET yang bekerja bersama untuk mendukung perkembangan si kecil secara utuh — disusun individual sesuai kebutuhan tiap anak.
-                        </p>
-                        <a href={waLink("Halo YAMET, saya ingin konsultasi soal tumbuh kembang anak.")} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-yamet-teal px-5 py-3 text-sm font-bold text-white shadow-soft transition-all duration-300 hover:gap-3 hover:bg-yamet-ink">
-                            Konsultasi
-                            <ArrowUpRight className="h-4 w-4" />
-                        </a>
-                    </motion.div>
-                </div>
+        <section id="layanan" data-testid="services-section" className="bg-paper py-20 sm:py-24 lg:py-32">
+            <div className="wrap">
+                <h2 className="max-w-[20ch] text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.03em]">
+                    Enam terapi di satu tempat.{" "}
+                    <span className="tone-muted-paper">Dipilih dari hasil asesmen si kecil.</span>
+                </h2>
 
-                <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    {SERVICES.map((s, i) => {
-                        const Icon = s.icon;
-                        const c = C[s.color];
-                        return (
-                            <motion.div key={s.id} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-50px" }} transition={{ duration: 0.5, delay: i * 0.07, ease: "easeOut" }} data-testid={`service-card-${s.id}`} className={`group relative flex flex-col rounded-2xl border border-yamet-ink/10 bg-white p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-soft ${c.hover}`}>
-                                <span className={`pointer-events-none absolute right-5 top-3 font-heading text-5xl font-black leading-none ${c.num}`}>{s.n}</span>
-                                <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${c.icon}`}>
-                                    <Icon className="h-6 w-6" />
-                                </div>
-                                <h3 className="mt-5 font-heading text-lg font-extrabold text-yamet-ink">{s.title}</h3>
-                                <ul className="mt-3 flex-1 space-y-2">
-                                    {s.points.map((pt) => (
-                                        <li key={pt} className="flex items-start gap-2 text-sm leading-relaxed text-yamet-ink-muted">
-                                            <Check className={`mt-0.5 h-4 w-4 shrink-0 ${c.check}`} strokeWidth={3} aria-hidden="true" />
-                                            <span>{pt}</span>
+                <ul className="mt-14 border-t-[3px] border-yamet-ink lg:mt-20">
+                    {SERVICES.map((s) => (
+                        <li key={s.id} className="border-b border-yamet-ink/[0.14]" data-testid={`service-${s.id}`}>
+                            <a
+                                href={waLink(`Halo YAMET Palembang Dempo, saya ingin bertanya tentang ${s.title} untuk anak saya.`)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-3 py-6 transition-colors duration-200 hover:bg-ochre/25 sm:gap-x-6 sm:px-3 lg:grid-cols-[auto_minmax(0,1.1fr)_minmax(0,1fr)_auto] lg:py-8"
+                            >
+                                <span aria-hidden="true" className={`h-4 w-4 rounded-full sm:h-5 sm:w-5 ${s.dot}`} />
+                                <h3 className="text-[clamp(1.6rem,3.2vw,2.6rem)] font-bold leading-[1.05] tracking-[-0.025em]">
+                                    {s.title}
+                                </h3>
+                                <ul className="col-span-3 col-start-1 flex flex-wrap gap-2 sm:col-span-2 sm:col-start-2 lg:col-span-1 lg:col-start-3 lg:row-start-1">
+                                    {s.points.map((p) => (
+                                        <li
+                                            key={p}
+                                            className="rounded-full border border-yamet-ink/25 px-3 py-1 text-[0.95rem] font-medium text-ink-soft"
+                                        >
+                                            {p}
                                         </li>
                                     ))}
                                 </ul>
-                                <a href={waLink(`Halo YAMET, saya ingin tahu lebih lanjut soal ${s.title}.`)} target="_blank" rel="noopener noreferrer" data-testid={`service-card-${s.id}-link`} className={`mt-6 inline-flex items-center gap-1.5 border-t border-yamet-ink/10 pt-4 text-sm font-bold ${c.link} transition-all duration-300 group-hover:gap-2.5`}>
-                                    Selengkapnya
-                                    <ArrowUpRight className="h-4 w-4" />
-                                </a>
-                            </motion.div>
-                        );
-                    })}
+                                <span className="col-start-3 row-start-1 inline-flex items-center gap-1.5 rounded-full text-[1rem] font-semibold lg:col-start-4">
+                                    <span className="hidden sm:inline">Tanya</span>
+                                    <ArrowUpRight className="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                                </span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+
+                <div className="mt-20 grid gap-10 lg:mt-28 lg:grid-cols-12">
+                    <h3 className="text-[clamp(1.9rem,3.4vw,2.75rem)] font-bold leading-[1.05] tracking-[-0.025em] lg:col-span-4">
+                        Kondisi yang sering kami tangani
+                    </h3>
+                    <div className="grid gap-x-10 md:grid-cols-2 lg:col-span-8" data-testid="conditions-list">
+                        {CONDITIONS.map((c) => (
+                            <details key={c.title} className="group border-b border-yamet-ink/[0.14] py-1 [&_summary::-webkit-details-marker]:hidden">
+                                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-4 text-[1.25rem] font-semibold">
+                                    {c.title}
+                                    <Plus className="h-5 w-5 shrink-0 transition-transform duration-200 group-open:rotate-45" aria-hidden="true" />
+                                </summary>
+                                <p className="pb-5 text-[1.05rem] leading-relaxed text-ink-soft">{c.desc}</p>
+                            </details>
+                        ))}
+                    </div>
                 </div>
             </div>
         </section>

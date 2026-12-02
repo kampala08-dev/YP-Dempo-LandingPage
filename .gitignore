@@ -86,3 +86,6 @@ android-sdk/
 credentials.json
 *.key
 .credentials
+
+# Impeccable plate working copies (real assets live in frontend/public)
+/assets/plates/

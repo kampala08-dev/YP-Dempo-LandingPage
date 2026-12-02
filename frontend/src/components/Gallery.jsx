@@ -1,26 +1,25 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { Camera, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { GALLERY, gallerySrc } from "../data/gallery";
 import { pauseSmoothScroll, resumeSmoothScroll } from "../hooks/useLenis";
 
 const SWIPE_MIN_PX = 50;
 
+// Real session photos on the therapy-room mat green: a horizontal rail of
+// tall cards, each with its caption set under the photo.
 export default function Gallery() {
     const [index, setIndex] = useState(null);
-    const [loadedId, setLoadedId] = useState(null); // foto besar yang sudah selesai dimuat
-    const touchStart = useRef(null); // titik awal geser satu jari
-    const opener = useRef(null); // tombol foto yang membuka lightbox, untuk mengembalikan fokus
+    const [loadedId, setLoadedId] = useState(null);
+    const [edge, setEdge] = useState({ start: true, end: false });
+    const touchStart = useRef(null);
+    const opener = useRef(null);
+    const rail = useRef(null);
     const open = index !== null;
     const count = GALLERY.length;
 
-    const go = useCallback(
-        (step) => setIndex((i) => (i === null ? i : (i + step + count) % count)),
-        [count]
-    );
+    const go = useCallback((step) => setIndex((i) => (i === null ? i : (i + step + count) % count)), [count]);
 
-    // Lightbox: panah kiri/kanan untuk pindah foto, smooth scroll dijeda selama terbuka
     useEffect(() => {
         if (!open) return undefined;
         pauseSmoothScroll();
@@ -35,7 +34,6 @@ export default function Gallery() {
         };
     }, [open, go]);
 
-    // Setelah foto aktif tampil, muat lebih dulu foto sebelum & sesudahnya agar perpindahan terasa instan
     useEffect(() => {
         if (!open || loadedId !== GALLERY[index].id) return;
         [index - 1, index + 1].forEach((i) => {
@@ -44,11 +42,29 @@ export default function Gallery() {
         });
     }, [open, index, count, loadedId]);
 
-    // Geser satu jari = pindah foto. Cubit-zoom (dua jari), geser saat foto diperbesar,
-    // atau geser yang lebih vertikal diabaikan.
+    // Rail arrows reflect whether there is more to scroll in each direction
+    useEffect(() => {
+        const el = rail.current;
+        if (!el) return undefined;
+        const update = () =>
+            setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 8 });
+        update();
+        el.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+        return () => {
+            el.removeEventListener("scroll", update);
+            window.removeEventListener("resize", update);
+        };
+    }, []);
+
+    const scrollRail = (dir) => {
+        const el = rail.current;
+        if (!el) return;
+        el.scrollBy({ left: dir * Math.max(el.clientWidth * 0.8, 320), behavior: "smooth" });
+    };
+
     const onTouchStart = (e) => {
-        touchStart.current =
-            e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+        touchStart.current = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
     };
     const onTouchEnd = (e) => {
         const start = touchStart.current;
@@ -61,45 +77,36 @@ export default function Gallery() {
     };
 
     const active = open ? GALLERY[index] : null;
+    const arrow =
+        "pill h-12 w-12 bg-white/10 text-white hover:bg-white/20 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-white/10";
 
     return (
-        <section
-            id="galeri"
-            data-testid="gallery-section"
-            className="relative py-20 sm:py-24 lg:py-28"
-        >
-            <div className="mx-auto max-w-7xl px-5 lg:px-8">
-                <motion.div
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                    className="mx-auto max-w-2xl text-center"
-                >
-                    <div className="inline-flex items-center gap-2 rounded-full border border-yamet-teal/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-yamet-teal shadow-sm">
-                        <Camera className="h-3.5 w-3.5" aria-hidden="true" />
-                        Galeri Kegiatan
-                    </div>
-                    <h2 className="mt-6 font-heading text-4xl font-black leading-[1.08] tracking-tight text-yamet-ink sm:text-5xl">
-                        Belajar, bergerak, dan{" "}
-                        <span className="text-yamet-teal">tumbuh bersama.</span>
-                    </h2>
-                    <p className="mt-5 text-base leading-relaxed text-yamet-ink-muted sm:text-lg">
-                        Sekilas suasana sesi terapi di YAMET Palembang Dempo — ruang yang aman,
-                        alat yang lengkap, dan terapis yang mendampingi setiap langkah si kecil.
-                    </p>
-                </motion.div>
+        <section id="galeri" data-testid="gallery-section" className="on-dark relative bg-mat py-20 text-white sm:py-24 lg:py-28">
+            <div className="wrap flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+                <h2 className="max-w-[22ch] text-[clamp(2.4rem,4.8vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.03em]">
+                    Begini suasana sesi di YAMET.{" "}
+                    <span className="tone-muted-mat">Foto asli kegiatan terapi kami.</span>
+                </h2>
+                <div className="flex shrink-0 gap-2.5">
+                    <button type="button" onClick={() => scrollRail(-1)} disabled={edge.start} aria-label="Geser ke foto sebelumnya" className={arrow}>
+                        <ArrowLeft className="h-5 w-5" />
+                    </button>
+                    <button type="button" onClick={() => scrollRail(1)} disabled={edge.end} aria-label="Geser ke foto berikutnya" className={arrow}>
+                        <ArrowRight className="h-5 w-5" />
+                    </button>
+                </div>
+            </div>
 
-                <ul className="mt-14 columns-2 gap-3 sm:gap-4 lg:columns-3" data-testid="gallery-grid">
-                    {GALLERY.map((item, i) => (
-                        <motion.li
-                            key={item.id}
-                            initial={{ opacity: 0, y: 24 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: "-40px" }}
-                            transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
-                            className="mb-3 break-inside-avoid sm:mb-4"
-                        >
+            <ul
+                ref={rail}
+                className="rail mt-12 flex gap-4 overflow-x-auto px-4 pb-2 sm:gap-5 sm:px-6 lg:px-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))]"
+                data-testid="gallery-grid"
+                data-lenis-prevent-wheel
+            >
+                {GALLERY.map((item, i) => {
+                    const portrait = item.h > item.w;
+                    return (
+                        <li key={item.id} className="shrink-0 snap-start">
                             <button
                                 type="button"
                                 onClick={(e) => {
@@ -108,34 +115,39 @@ export default function Gallery() {
                                 }}
                                 aria-label={`Perbesar foto: ${item.caption}`}
                                 data-testid={`gallery-item-${i}`}
-                                className="group relative block w-full overflow-hidden rounded-2xl bg-yamet-teal-50 shadow-soft ring-1 ring-yamet-ink/5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-yamet-teal focus-visible:ring-offset-2 focus-visible:ring-offset-yamet-cream"
+                                className="group block text-left focus-visible:rounded-[22px]"
                             >
-                                <img
-                                    src={gallerySrc(item, 800)}
-                                    srcSet={`${gallerySrc(item, 480)} 480w, ${gallerySrc(item, 800)} 800w`}
-                                    sizes="(min-width: 1024px) 400px, 50vw"
-                                    width={item.w}
-                                    height={item.h}
-                                    alt={item.alt}
-                                    loading="lazy"
-                                    decoding="async"
-                                    className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                                />
                                 <span
-                                    aria-hidden="true"
-                                    className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-3 pb-3 pt-10 text-left text-xs font-bold leading-snug text-white sm:px-4 sm:pb-4 sm:text-sm"
+                                    className={`block overflow-hidden rounded-[20px] bg-white/5 ${
+                                        portrait
+                                            ? "h-[340px] w-[255px] sm:h-[440px] sm:w-[330px]"
+                                            : "h-[340px] w-[300px] sm:h-[440px] sm:w-[620px]"
+                                    }`}
                                 >
+                                    <img
+                                        src={gallerySrc(item, 800)}
+                                        srcSet={`${gallerySrc(item, 480)} 480w, ${gallerySrc(item, 800)} 800w`}
+                                        sizes="(min-width: 640px) 620px, 300px"
+                                        width={item.w}
+                                        height={item.h}
+                                        alt={item.alt}
+                                        loading="lazy"
+                                        decoding="async"
+                                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                                    />
+                                </span>
+                                <span className="mt-3.5 block max-w-[30ch] text-[1.02rem] font-semibold leading-snug text-white">
                                     {item.caption}
                                 </span>
                             </button>
-                        </motion.li>
-                    ))}
-                </ul>
-            </div>
+                        </li>
+                    );
+                })}
+            </ul>
 
             <DialogPrimitive.Root open={open} onOpenChange={(v) => !v && setIndex(null)}>
                 <DialogPrimitive.Portal>
-                    <DialogPrimitive.Overlay className="fixed inset-0 z-[60] bg-black/90 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+                    <DialogPrimitive.Overlay className="fixed inset-0 z-[70] bg-[#0d1711]/95 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
                     <DialogPrimitive.Content
                         data-lenis-prevent
                         data-testid="gallery-lightbox"
@@ -146,11 +158,10 @@ export default function Gallery() {
                             touchStart.current = null;
                         }}
                         onCloseAutoFocus={(e) => {
-                            // Radix hanya mengembalikan fokus ke <Dialog.Trigger>; galeri dibuka lewat state
                             e.preventDefault();
                             opener.current?.focus({ preventScroll: true });
                         }}
-                        className="fixed inset-0 z-[60] flex flex-col items-center justify-center px-4 py-14 focus:outline-none sm:px-20"
+                        className="on-dark fixed inset-0 z-[70] flex flex-col items-center justify-center px-4 py-16 focus:outline-none sm:px-24"
                     >
                         {active && (
                             <>
@@ -164,45 +175,26 @@ export default function Gallery() {
                                     height={active.h}
                                     fetchPriority="high"
                                     onLoad={() => setLoadedId(active.id)}
-                                    // lebar dihitung dari rasio agar kotak foto sudah dipesan sebelum file selesai dimuat
-                                    style={{ width: `min(100%, calc(78vh * ${active.w} / ${active.h}))` }}
-                                    className="h-auto max-h-[78vh] max-w-full rounded-xl object-contain shadow-2xl"
+                                    style={{ width: `min(100%, calc(76vh * ${active.w} / ${active.h}))` }}
+                                    className="h-auto max-h-[76vh] max-w-full rounded-2xl object-contain"
                                 />
-                                <p
-                                    className="mt-4 flex items-center gap-3 text-sm text-white/90"
-                                    aria-live="polite"
-                                    aria-atomic="true"
-                                >
-                                    <span className="font-bold">{active.caption}</span>
-                                    <span className="text-white/50" aria-hidden="true" data-testid="gallery-counter">
+                                <p className="mt-5 flex items-center gap-3 text-[1.05rem] text-white" aria-live="polite" aria-atomic="true">
+                                    <span className="font-semibold">{active.caption}</span>
+                                    <span className="tabular-nums text-white/55" aria-hidden="true" data-testid="gallery-counter">
                                         {index + 1} / {count}
                                     </span>
                                     <span className="sr-only">
                                         Foto {index + 1} dari {count}
                                     </span>
                                 </p>
-
-                                <button
-                                    type="button"
-                                    onClick={() => go(-1)}
-                                    aria-label="Foto sebelumnya"
-                                    className="absolute left-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition hover:bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:left-6"
-                                >
-                                    <ChevronLeft className="h-6 w-6" />
+                                <button type="button" onClick={() => go(-1)} aria-label="Foto sebelumnya" className="pill absolute left-3 top-1/2 h-12 w-12 -translate-y-1/2 bg-white/10 text-white hover:bg-white/20 sm:left-8">
+                                    <ArrowLeft className="h-5 w-5" />
                                 </button>
-                                <button
-                                    type="button"
-                                    onClick={() => go(1)}
-                                    aria-label="Foto berikutnya"
-                                    className="absolute right-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition hover:bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:right-6"
-                                >
-                                    <ChevronRight className="h-6 w-6" />
+                                <button type="button" onClick={() => go(1)} aria-label="Foto berikutnya" className="pill absolute right-3 top-1/2 h-12 w-12 -translate-y-1/2 bg-white/10 text-white hover:bg-white/20 sm:right-8">
+                                    <ArrowRight className="h-5 w-5" />
                                 </button>
-                                <DialogPrimitive.Close
-                                    aria-label="Tutup"
-                                    className="absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition hover:bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:right-6 sm:top-6"
-                                >
-                                    <X className="h-6 w-6" />
+                                <DialogPrimitive.Close aria-label="Tutup" className="pill absolute right-3 top-3 h-12 w-12 bg-white text-yamet-ink hover:bg-ochre sm:right-8 sm:top-8">
+                                    <X className="h-5 w-5" />
                                 </DialogPrimitive.Close>
                             </>
                         )}

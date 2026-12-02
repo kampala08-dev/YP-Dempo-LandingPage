@@ -1,104 +1,102 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { Eye, ClipboardCheck, FileText, HeartHandshake, LineChart } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { waLink } from "../data/site";
+import { WhatsAppIcon } from "./Icons";
+
+const EASE = [0.16, 1, 0.3, 1];
 
 const STEPS = [
-    {
-        n: "01",
-        icon: Eye,
-        title: "Observasi Anak",
-        desc: "Anak diobservasi langsung oleh tim terapis untuk memahami kondisi dan kebutuhannya.",
-    },
-    {
-        n: "02",
-        icon: ClipboardCheck,
-        title: "Asesmen Awal",
-        desc: "Asesmen mendalam oleh terapis & psikolog sebagai dasar penyusunan program.",
-    },
-    {
-        n: "03",
-        icon: FileText,
-        title: "Program Individual",
-        desc: "Program terapi disusun khusus berdasarkan hasil asesmen — bukan satu solusi untuk semua.",
-    },
-    {
-        n: "04",
-        icon: HeartHandshake,
-        title: "Sesi Terapi Rutin",
-        desc: "Pendampingan rutin yang hangat, terstruktur, dan menyenangkan untuk anak.",
-    },
-    {
-        n: "05",
-        icon: LineChart,
-        title: "Evaluasi & Laporan",
-        desc: "Update berkala untuk orang tua — transparan, terukur, dan komunikatif.",
-    },
+    { title: "Observasi Anak", desc: "Tim terapis mengamati langsung kondisi dan kebutuhan si kecil." },
+    { title: "Asesmen Awal", desc: "Asesmen mendalam oleh terapis dan psikolog sebagai dasar program." },
+    { title: "Program Individual", desc: "Program disusun dari hasil asesmen, bukan satu solusi untuk semua." },
+    { title: "Sesi Terapi Rutin", desc: "Pendampingan rutin yang terstruktur dan menyenangkan untuk anak." },
+    { title: "Evaluasi & Laporan", desc: "Perkembangan dievaluasi berkala dan dilaporkan ke orang tua." },
 ];
+
+// One session measured like a dimension drawing: 50 minutes therapy + 10 minutes report.
+function SessionBar() {
+    const reduce = useReducedMotion();
+    return (
+        <figure className="mt-20 lg:mt-28" data-testid="session-bar">
+            <figcaption className="text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-tight tracking-[-0.025em]">
+                Satu sesi, 60 menit.
+            </figcaption>
+            <div className="mt-8">
+                {/* overall dimension */}
+                <div aria-hidden="true" className="relative mb-3 h-6">
+                    <span className="absolute inset-y-0 left-0 w-[2px] bg-white/60" />
+                    <span className="absolute inset-y-0 right-0 w-[2px] bg-white/60" />
+                    <span className="absolute left-0 right-0 top-1/2 h-[2px] -translate-y-1/2 bg-white/60" />
+                    <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-yamet-ink px-3 text-[0.95rem] font-semibold tabular-nums text-white/80">
+                        60 menit
+                    </span>
+                </div>
+                <div className="flex h-20 overflow-hidden rounded-full sm:h-24">
+                    <motion.div
+                        className="flex origin-left items-center bg-ochre px-6 text-yamet-ink sm:px-8"
+                        style={{ width: `${(50 / 60) * 100}%` }}
+                        initial={reduce ? false : { scaleX: 0 }}
+                        whileInView={{ scaleX: 1 }}
+                        viewport={{ once: true, margin: "-20% 0px" }}
+                        transition={{ duration: 1, ease: EASE }}
+                    >
+                        <span className="text-[1.1rem] font-bold sm:text-[1.35rem]">
+                            <span className="tabular-nums">50</span> menit terapi bersama anak
+                        </span>
+                    </motion.div>
+                    <div className="flex flex-1 items-center justify-center bg-white px-2 text-center text-yamet-ink">
+                        <span className="text-[0.95rem] font-bold leading-tight sm:text-[1.15rem]">
+                            <span className="tabular-nums">10</span> mnt <span className="hidden sm:inline">laporan</span>
+                        </span>
+                    </div>
+                </div>
+                <p className="mt-5 max-w-[60ch] text-[1.1rem] leading-relaxed text-white/75">
+                    Di setiap akhir sesi, terapis menjelaskan apa yang dilatih hari itu dan bagaimana perkembangannya,
+                    supaya Ayah &amp; Bunda bisa melanjutkan stimulasinya di rumah.
+                </p>
+            </div>
+        </figure>
+    );
+}
 
 export default function Workflow() {
     return (
-        <section
-            id="alur"
-            data-testid="workflow-section"
-            className="relative bg-gradient-to-b from-yamet-teal-50/30 to-transparent py-20 sm:py-24 lg:py-28"
-        >
-            <div className="mx-auto max-w-7xl px-5 lg:px-8">
-                <motion.div
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                    className="mx-auto max-w-2xl text-center"
-                >
-                    <div className="inline-flex items-center gap-2 rounded-full border border-yamet-teal/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-yamet-teal shadow-sm">
-                        Alur Layanan
-                    </div>
-                    <h2 className="mt-6 font-heading text-4xl font-black leading-[1.08] tracking-tight text-yamet-ink sm:text-5xl">
-                        Lima langkah,{" "}
-                        <span className="text-yamet-teal">satu tujuan</span>.
-                    </h2>
-                    <p className="mt-4 text-base leading-relaxed text-yamet-ink-muted sm:text-lg">
-                        Proses sederhana yang dirancang agar Anda dan si kecil merasa didampingi
-                        dari awal hingga progres terlihat.
-                    </p>
-                </motion.div>
+        <section id="alur" data-testid="workflow-section" className="on-dark bg-yamet-ink py-20 text-white sm:py-24 lg:py-32">
+            <div className="wrap">
+                <h2 className="max-w-[20ch] text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.03em]">
+                    Dari observasi sampai laporan.{" "}
+                    <span className="text-white/55">Tanpa rujukan dokter pun bisa mulai.</span>
+                </h2>
 
-                <div className="relative mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
-                    {/* Connecting line (desktop) */}
-                    <div className="absolute left-0 right-0 top-14 hidden h-0.5 lg:block" aria-hidden="true">
-                        <div className="mx-12 h-full rounded-full border-t-2 border-dashed border-yamet-teal/30" />
-                    </div>
-
-                    {STEPS.map((s, i) => {
-                        const Icon = s.icon;
-                        return (
-                            <motion.div
-                                key={s.n}
-                                initial={{ opacity: 0, y: 24 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, margin: "-60px" }}
-                                transition={{ duration: 0.55, delay: i * 0.1 }}
-                                data-testid={`workflow-step-${i + 1}`}
-                                className="relative rounded-2xl border border-yamet-ink/10 bg-white p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-yamet-teal/40 hover:shadow-soft"
+                {/* The process as stops on one line */}
+                <ol className="relative mt-16 grid gap-10 lg:mt-20 lg:grid-cols-5 lg:gap-6">
+                    <span aria-hidden="true" className="absolute bottom-4 left-[17px] top-4 w-[2px] bg-white/25 lg:bottom-auto lg:left-0 lg:right-0 lg:top-[17px] lg:h-[2px] lg:w-auto" />
+                    {STEPS.map((s, i) => (
+                        <li key={s.title} className="relative pl-14 lg:pl-0 lg:pt-16">
+                            <span
+                                aria-hidden="true"
+                                className="absolute left-0 top-0 grid h-9 w-9 place-items-center rounded-full bg-ochre text-[1.05rem] font-bold tabular-nums text-yamet-ink"
                             >
-                                <div className="flex items-center gap-3">
-                                    <div className="relative flex h-14 w-14 items-center justify-center rounded-xl bg-yamet-teal text-white">
-                                        <Icon className="h-6 w-6" />
-                                        <div className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-yamet-peach text-[10px] font-extrabold text-yamet-ink ring-2 ring-white">
-                                            {s.n}
-                                        </div>
-                                    </div>
-                                </div>
-                                <h3 className="mt-5 font-heading text-base font-extrabold text-yamet-ink sm:text-lg">
-                                    {s.title}
-                                </h3>
-                                <p className="mt-2 text-sm leading-relaxed text-yamet-ink-muted">
-                                    {s.desc}
-                                </p>
-                            </motion.div>
-                        );
-                    })}
-                </div>
+                                {i + 1}
+                            </span>
+                            <h3 className="pt-1 text-[1.45rem] font-bold leading-tight tracking-[-0.02em] lg:pt-0">{s.title}</h3>
+                            <p className="mt-2 max-w-[30ch] text-[1.02rem] leading-snug text-white/70">{s.desc}</p>
+                        </li>
+                    ))}
+                </ol>
+
+                <SessionBar />
+
+                <a
+                    href={waLink("Halo YAMET Palembang Dempo, saya ingin menjadwalkan observasi untuk anak saya.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pill pill-ochre mt-12 h-14 px-7 text-[1.1rem]"
+                    data-testid="workflow-cta-whatsapp"
+                >
+                    <WhatsAppIcon className="h-6 w-6" />
+                    Jadwalkan observasi
+                </a>
             </div>
         </section>
     );

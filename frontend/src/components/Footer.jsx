@@ -1,109 +1,86 @@
 import React from "react";
-import { Instagram, MapPin, Phone } from "lucide-react";
-import Logo from "./Logo";
-import {
-    NAV_LINKS,
-    ADDRESS,
-    INSTAGRAM_HANDLE,
-    INSTAGRAM_URL,
-    WHATSAPP_NUMBER,
-    waLink,
-} from "../data/site";
+import { ADDRESS_SHORT, INSTAGRAM_HANDLE, INSTAGRAM_URL, NAV_LINKS, OPENING_HOURS, WHATSAPP_DISPLAY, waLink } from "../data/site";
+
+const GUIDES = [
+    { label: "Klinik tumbuh kembang anak di Palembang", href: "/klinik-tumbuh-kembang-anak-palembang/" },
+    { label: "Terapi wicara untuk speech delay", href: "/terapi-wicara-speech-delay-palembang/" },
+    { label: "Terapi untuk anak autisme (ASD)", href: "/terapi-autisme-asd-palembang/" },
+    { label: "Terapi untuk anak ADHD", href: "/terapi-adhd-anak-palembang/" },
+    { label: "Terapi sensori integrasi", href: "/terapi-sensori-integrasi-palembang/" },
+    { label: "Tanda tumbuh kembang per usia", href: "/tahapan-tumbuh-kembang-anak-per-usia/" },
+    { label: "Kapan anak perlu ke dokter dulu?", href: "/kapan-anak-perlu-ke-dokter/" },
+];
+
+const link = "text-white/80 underline decoration-white/0 decoration-2 underline-offset-4 transition-colors hover:text-white hover:decoration-white/60";
 
 export default function Footer() {
     const year = new Date().getFullYear();
     return (
-        <footer data-testid="site-footer" className="relative border-t border-yamet-teal/10 bg-white pt-14 pb-8">
-            <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 lg:grid-cols-12 lg:gap-8 lg:px-8">
-                <div className="lg:col-span-5">
-                    <Logo className="h-14" />
-                    <p className="mt-4 max-w-sm text-sm leading-relaxed text-yamet-ink-muted">
-                        Pusat tumbuh kembang anak yang hangat dan terpercaya di Palembang. Kami
-                        mendampingi anak Anda mencapai potensi terbaiknya melalui intervensi dini.
+        <footer data-testid="footer" className="on-dark relative overflow-hidden bg-yamet-ink text-white">
+            <div className="wrap grid gap-12 pb-10 pt-20 sm:grid-cols-2 lg:grid-cols-12 lg:pt-28">
+                <div className="lg:col-span-4">
+                    <p className="text-[1.45rem] font-bold leading-tight tracking-[-0.02em]">YAMET Child Development Center</p>
+                    <p className="text-[1.45rem] font-bold leading-tight tracking-[-0.02em] text-ochre">Palembang Dempo</p>
+                    <p className="mt-4 max-w-[34ch] text-[1.02rem] leading-relaxed text-white/70">
+                        Pusat tumbuh kembang dan terapi anak usia 0–15 tahun di {ADDRESS_SHORT}.
                     </p>
-                    <div className="mt-5 flex items-center gap-2">
-                        <a
-                            href={INSTAGRAM_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            data-testid="footer-instagram"
-                            aria-label="Instagram YAMET Palembang"
-                            className="flex h-10 w-10 items-center justify-center rounded-xl bg-yamet-teal-50 text-yamet-teal transition-all hover:-translate-y-0.5 hover:bg-yamet-teal hover:text-white"
-                        >
-                            <Instagram className="h-4 w-4" />
-                        </a>
-                        <a
-                            href={waLink()}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            data-testid="footer-whatsapp"
-                            aria-label="WhatsApp YAMET Palembang"
-                            className="flex h-10 w-10 items-center justify-center rounded-xl bg-yamet-teal-50 text-yamet-teal transition-all hover:-translate-y-0.5 hover:bg-whatsapp hover:text-white"
-                        >
-                            <Phone className="h-4 w-4" />
-                        </a>
-                    </div>
+                    <a href={waLink()} target="_blank" rel="noopener noreferrer" className="pill pill-ochre mt-7 h-12 px-6 text-[1.02rem]">
+                        WhatsApp {WHATSAPP_DISPLAY}
+                    </a>
                 </div>
 
-                <div className="lg:col-span-3">
-                    <h4 className="font-heading text-sm font-extrabold uppercase tracking-wider text-yamet-ink">
-                        Tautan Cepat
-                    </h4>
-                    <ul className="mt-4 space-y-2.5 text-sm">
+                <nav aria-label="Bagian halaman" className="lg:col-span-2">
+                    <h2 className="text-[1rem] font-semibold text-white/55">Halaman</h2>
+                    <ul className="mt-4 space-y-2.5 text-[1.02rem]">
                         {NAV_LINKS.map((l) => (
                             <li key={l.href}>
-                                <a
-                                    href={l.href}
-                                    data-testid={`footer-link-${l.href.replace("#", "")}`}
-                                    className="text-yamet-ink-muted hover:text-yamet-teal"
-                                >
-                                    {l.label}
-                                </a>
+                                <a href={l.href} className={link}>{l.label}</a>
                             </li>
                         ))}
                     </ul>
-                </div>
+                </nav>
 
-                <div className="lg:col-span-4">
-                    <h4 className="font-heading text-sm font-extrabold uppercase tracking-wider text-yamet-ink">
-                        Hubungi Kami
-                    </h4>
-                    <ul className="mt-4 space-y-3 text-sm">
-                        <li className="flex items-start gap-2.5 text-yamet-ink-muted">
-                            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-yamet-teal" />
-                            <span>{ADDRESS}</span>
-                        </li>
-                        <li className="flex items-start gap-2.5 text-yamet-ink-muted">
-                            <Phone className="mt-0.5 h-4 w-4 shrink-0 text-yamet-teal" />
-                            <a
-                                href={waLink()}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hover:text-yamet-teal"
-                            >
-                                +{WHATSAPP_NUMBER}
-                            </a>
-                        </li>
-                        <li className="flex items-start gap-2.5 text-yamet-ink-muted">
-                            <Instagram className="mt-0.5 h-4 w-4 shrink-0 text-yamet-teal" />
-                            <a
-                                href={INSTAGRAM_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hover:text-yamet-teal"
-                            >
-                                {INSTAGRAM_HANDLE}
-                            </a>
-                        </li>
+                <nav aria-label="Panduan orang tua" className="lg:col-span-3">
+                    <h2 className="text-[1rem] font-semibold text-white/55">Panduan orang tua</h2>
+                    <ul className="mt-4 space-y-2.5 text-[1.02rem]">
+                        {GUIDES.map((g) => (
+                            <li key={g.href}>
+                                <a href={g.href} className={link}>{g.label}</a>
+                            </li>
+                        ))}
                     </ul>
+                </nav>
+
+                <div className="lg:col-span-3">
+                    <h2 className="text-[1rem] font-semibold text-white/55">Jam buka</h2>
+                    <ul className="mt-4 space-y-2 text-[1.02rem]">
+                        {OPENING_HOURS.map((h) => (
+                            <li key={h.day} className="flex justify-between gap-4 text-white/80">
+                                <span>{h.day}</span>
+                                <span className="tabular-nums">{h.hours}</span>
+                            </li>
+                        ))}
+                    </ul>
+                    <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={`mt-6 inline-block text-[1.02rem] ${link}`}>
+                        Instagram {INSTAGRAM_HANDLE}
+                    </a>
                 </div>
             </div>
 
-            <div className="mx-auto mt-12 max-w-7xl border-t border-yamet-teal/10 px-5 pt-6 lg:px-8">
-                <p className="text-center text-xs text-yamet-ink-muted">
-                    © {year} YAMET Palembang Dempo. Semua hak dilindungi.
-                </p>
+            <div className="wrap">
+                <div className="flex flex-col gap-2 border-t border-white/15 py-6 text-[0.95rem] text-white/55 sm:flex-row sm:justify-between">
+                    <p>© {year} YAMET Palembang Dempo</p>
+                    <p>Informasi di situs ini bersifat edukatif, bukan pengganti pemeriksaan dokter.</p>
+                </div>
             </div>
+
+            {/* The closing wordmark, cropped by the page edge */}
+            <p
+                aria-hidden="true"
+                className="pointer-events-none -mb-[0.18em] select-none whitespace-nowrap text-center text-[12.4vw] font-bold leading-[0.82] tracking-[-0.05em] text-ochre"
+            >
+                Tumbuh bersama
+            </p>
         </footer>
     );
 }

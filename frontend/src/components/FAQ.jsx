@@ -1,5 +1,4 @@
 import React from "react";
-import { motion } from "framer-motion";
 import {
     Accordion,
     AccordionContent,
@@ -32,59 +31,36 @@ const FAQS = [
 
 export default function FAQ() {
     return (
-        <section
-            id="faq"
-            data-testid="faq-section"
-            className="relative bg-yamet-teal-50/30 py-20 sm:py-24 lg:py-28"
-        >
-            <div className="mx-auto max-w-4xl px-5 lg:px-8">
-                <motion.div
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                    className="mx-auto max-w-2xl text-center"
-                >
-                    <div className="inline-flex items-center gap-2 rounded-full border border-yamet-teal/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-yamet-teal shadow-sm">
-                        Pertanyaan Umum
-                    </div>
-                    <h2 className="mt-6 font-heading text-4xl font-black leading-[1.08] tracking-tight text-yamet-ink sm:text-5xl">
-                        Hal yang sering{" "}
-                        <span className="text-yamet-teal">ditanyakan orang tua.</span>
-                    </h2>
-                </motion.div>
-
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: 0.1 }}
-                    className="mt-12 rounded-2xl border border-yamet-ink/10 bg-white p-3 shadow-soft sm:p-5"
-                >
-                    <Accordion type="single" collapsible className="w-full" data-testid="faq-accordion">
-                        {FAQS.map((f, i) => (
-                            <AccordionItem
-                                key={i}
-                                value={`item-${i}`}
-                                className="border-b border-yamet-ink/10 last:border-0"
-                                data-testid={`faq-item-${i}`}
+        <section id="faq" data-testid="faq-section" className="bg-paper pb-20 sm:pb-24 lg:pb-32">
+            <div className="wrap">
+                <div className="grid gap-10 border-t-[3px] border-yamet-ink pt-16 lg:grid-cols-12 lg:pt-24">
+                <h2 className="text-[clamp(2.2rem,4.4vw,3.6rem)] font-bold leading-[1.02] tracking-[-0.03em] lg:col-span-4">
+                    Yang sering ditanyakan.
+                </h2>
+                <Accordion type="single" collapsible className="lg:col-span-8" data-testid="faq-accordion">
+                    {FAQS.map((f, i) => (
+                        <AccordionItem
+                            key={f.q}
+                            value={`item-${i}`}
+                            className="border-b border-yamet-ink/[0.16]"
+                            data-testid={`faq-item-${i}`}
+                        >
+                            <AccordionTrigger
+                                data-testid={`faq-trigger-${i}`}
+                                className="gap-6 py-6 text-left text-[1.3rem] font-semibold leading-snug text-yamet-ink hover:no-underline sm:text-[1.45rem]"
                             >
-                                <AccordionTrigger
-                                    data-testid={`faq-trigger-${i}`}
-                                    className="px-3 py-5 text-left font-heading text-base font-extrabold text-yamet-ink hover:no-underline sm:px-4 sm:text-lg"
-                                >
-                                    {f.q}
-                                </AccordionTrigger>
-                                <AccordionContent
-                                    data-testid={`faq-content-${i}`}
-                                    className="px-3 pb-5 text-sm leading-relaxed text-yamet-ink-muted sm:px-4 sm:text-base"
-                                >
-                                    {f.a}
-                                </AccordionContent>
-                            </AccordionItem>
-                        ))}
-                    </Accordion>
-                </motion.div>
+                                {f.q}
+                            </AccordionTrigger>
+                            <AccordionContent
+                                data-testid={`faq-content-${i}`}
+                                className="max-w-[62ch] pb-7 text-[1.1rem] leading-relaxed text-ink-soft"
+                            >
+                                {f.a}
+                            </AccordionContent>
+                        </AccordionItem>
+                    ))}
+                </Accordion>
+                </div>
             </div>
         </section>
     );

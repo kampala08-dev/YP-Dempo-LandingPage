@@ -1,0 +1,104 @@
+{
+  "regions": [
+    {
+      "id": "logo",
+      "kind": "image",
+      "pixelBox": {
+        "x": 55,
+        "y": 30,
+        "w": 1000,
+        "h": 200
+      },
+      "note": "existing YAMET logo asset frontend/public/logo-yamet.png plus the 'Palembang Dempo' label beside it"
+    },
+    {
+      "id": "nav",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 1050,
+        "y": 66,
+        "w": 1610,
+        "h": 104
+      },
+      "note": "nav links + WhatsApp pill"
+    },
+    {
+      "id": "headline",
+      "kind": "text",
+      "pixelBox": {
+        "x": 100,
+        "y": 345,
+        "w": 1335,
+        "h": 412
+      },
+      "note": "Si kecil sudah sampai mana?"
+    },
+    {
+      "id": "subhead",
+      "kind": "text",
+      "pixelBox": {
+        "x": 100,
+        "y": 780,
+        "w": 1005,
+        "h": 290
+      },
+      "note": "muted brown supporting line"
+    },
+    {
+      "id": "cta",
+      "kind": "control",
+      "pixelBox": {
+        "x": 90,
+        "y": 1125,
+        "w": 935,
+        "h": 180
+      },
+      "note": "black pill Tanya via WhatsApp"
+    },
+    {
+      "id": "rating",
+      "kind": "text",
+      "pixelBox": {
+        "x": 100,
+        "y": 1315,
+        "w": 800,
+        "h": 180
+      },
+      "note": "star 5,0 \u00b7 127 ulasan Google"
+    },
+    {
+      "id": "child-plate",
+      "kind": "plate",
+      "pixelBox": {
+        "x": 1325,
+        "y": 270,
+        "w": 680,
+        "h": 1190
+      },
+      "note": "real photo cut-out: child stepping on green tyre (source frontend/public/galeri/dsc00250)"
+    },
+    {
+      "id": "age-ruler",
+      "kind": "control",
+      "pixelBox": {
+        "x": 1860,
+        "y": 245,
+        "w": 760,
+        "h": 1150
+      },
+      "note": "age ruler: vertical rule with tick marks, a double-headed arrow, connector dots and six age-range pill tags (one active), countable elements drawn in code",
+      "codeDrawn": true
+    },
+    {
+      "id": "disclaimer",
+      "kind": "text",
+      "pixelBox": {
+        "x": 1965,
+        "y": 1400,
+        "w": 610,
+        "h": 60
+      },
+      "note": "Panduan edukatif, bukan diagnosis."
+    }
+  ]
+}

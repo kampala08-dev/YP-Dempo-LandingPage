@@ -2,143 +2,196 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================
+   YAMET Palembang Dempo — "Ruang Kuning" world
+   Ochre ground from the centre's own painted walls, near-black ink,
+   warm paper for reading, mat green from the therapy-room floor.
+   One family (Gabarito, variable 400–900), self-hosted.
+   ============================================================ */
+
+/* @font-face for Gabarito lives in public/index.html so the /fonts path and its preload stay unhashed. */
+
 :root {
-    --font-heading: "Nunito", system-ui, -apple-system, sans-serif;
-    --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
-}
-
-body {
-    margin: 0;
-    font-family: var(--font-body);
-    background: #FDFBF7;
-    color: #1F333E;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
-
-h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
-    letter-spacing: -0.01em;
-}
-
-html {
-    scroll-behavior: smooth;
+    --ochre: #f8c364;
+    --ochre-deep: #eeb04a;
+    --ink: #19150c;
+    --brown: #7a4416;
+    --paper: #fff7e6;
+    --ink-soft: #5c5141;
+    --mat: #1e3528;
+    --mat-soft: #c9d6cc;
+    --line: rgba(25, 21, 12, 0.14);
+    --font: "Gabarito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 @layer base {
     :root {
-        /* YAMET light theme — soft teal & peach */
-        --background: 36 50% 98%;            /* #FDFBF7 */
-        --foreground: 205 33% 18%;           /* #1F333E */
-        --card: 0 0% 100%;
-        --card-foreground: 205 33% 18%;
+        /* shadcn tokens mapped onto the world */
+        --background: 40 100% 95%;          /* paper */
+        --foreground: 43 35% 7%;            /* ink */
+        --card: 40 100% 95%;
+        --card-foreground: 43 35% 7%;
         --popover: 0 0% 100%;
-        --popover-foreground: 205 33% 18%;
-        --primary: 188 41% 39%;              /* #3A868F teal */
-        --primary-foreground: 0 0% 100%;
-        --secondary: 192 53% 92%;            /* #E3F2F6 */
-        --secondary-foreground: 188 41% 25%;
-        --muted: 200 20% 96%;
-        --muted-foreground: 200 14% 42%;     /* #5B707B */
-        --accent: 12 100% 83%;               /* #FFB5A7 peach */
-        --accent-foreground: 205 33% 18%;
-        --destructive: 0 70% 55%;
+        --popover-foreground: 43 35% 7%;
+        --primary: 43 35% 7%;
+        --primary-foreground: 40 100% 95%;
+        --secondary: 39 92% 68%;            /* ochre */
+        --secondary-foreground: 43 35% 7%;
+        --muted: 39 60% 90%;
+        --muted-foreground: 37 17% 31%;
+        --accent: 39 92% 68%;
+        --accent-foreground: 43 35% 7%;
+        --destructive: 8 80% 50%;
         --destructive-foreground: 0 0% 100%;
-        --border: 200 18% 92%;               /* #E5EBEF */
-        --input: 200 18% 92%;
-        --ring: 188 41% 39%;
-        --radius: 1rem;
+        --border: 43 35% 7% / 0.14;
+        --input: 43 35% 7% / 0.2;
+        --ring: 43 35% 7%;
+        --radius: 1.25rem;
     }
-}
 
-@layer base {
     * {
         @apply border-border;
     }
+
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
+
     body {
-        @apply bg-background text-foreground;
+        margin: 0;
+        font-family: var(--font);
+        background: var(--paper);
+        color: var(--ink);
+        font-size: 1.0625rem;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-feature-settings: "ss01";
+    }
+
+    h1, h2, h3, h4 {
+        font-family: var(--font);
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+    }
+
+    p { text-wrap: pretty; }
+
+    /* Browser surfaces carry the palette too */
+    ::selection {
+        background: var(--ink);
+        color: var(--ochre);
+    }
+    :focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
+        border-radius: 999px;
+    }
+    .on-dark :focus-visible {
+        outline-color: var(--ochre);
+    }
+    a {
+        text-underline-offset: 0.2em;
+        text-decoration-thickness: 0.08em;
+    }
+    input, textarea, select {
+        caret-color: var(--ink);
+    }
+    html {
+        scrollbar-color: rgba(25, 21, 12, 0.45) var(--paper);
+    }
+
+    section[id] {
+        scroll-margin-top: 84px;
     }
 }
 
-@layer base {
-    [data-debug-wrapper="true"] {
-        display: contents !important;
+@layer components {
+    /* Pill controls: the one button family on the page */
+    .pill {
+        @apply inline-flex items-center justify-center gap-2.5 rounded-full font-semibold transition-[transform,background-color,color,box-shadow] duration-200;
+        transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
-    [data-debug-wrapper="true"] > * {
-        margin-left: inherit;
-        margin-right: inherit;
-        margin-top: inherit;
-        margin-bottom: inherit;
-        padding-left: inherit;
-        padding-right: inherit;
-        padding-top: inherit;
-        padding-bottom: inherit;
-        column-gap: inherit;
-        row-gap: inherit;
-        gap: inherit;
-        border-left-width: inherit;
-        border-right-width: inherit;
-        border-top-width: inherit;
-        border-bottom-width: inherit;
-        border-left-style: inherit;
-        border-right-style: inherit;
-        border-top-style: inherit;
-        border-bottom-style: inherit;
-        border-left-color: inherit;
-        border-right-color: inherit;
-        border-top-color: inherit;
-        border-bottom-color: inherit;
+    .pill:active {
+        transform: translateY(1px) scale(0.99);
+    }
+    .pill-ink {
+        @apply bg-yamet-ink text-paper;
+        box-shadow: 0 10px 24px -14px rgba(25, 21, 12, 0.7);
+    }
+    .pill-ink:hover {
+        background: #2b2516;
+        transform: translateY(-1px);
+        box-shadow: 0 16px 30px -16px rgba(25, 21, 12, 0.75);
+    }
+    .pill-paper {
+        @apply bg-paper text-yamet-ink;
+        box-shadow: 0 10px 24px -16px rgba(25, 21, 12, 0.55);
+    }
+    .pill-paper:hover {
+        background: #ffffff;
+        transform: translateY(-1px);
+    }
+    .pill-ochre {
+        @apply bg-ochre text-yamet-ink;
+    }
+    .pill-ochre:hover {
+        background: var(--ochre-deep);
+        transform: translateY(-1px);
+    }
+    .pill-outline {
+        @apply border-2 border-yamet-ink/80 text-yamet-ink;
+    }
+    .pill-outline:hover {
+        @apply bg-yamet-ink text-paper;
+    }
+
+    /* Age tags on the ruler */
+    .age-tag {
+        @apply relative inline-flex items-center whitespace-nowrap rounded-full bg-yamet-ink px-4 py-2 text-[0.95rem] font-semibold tabular-nums text-paper transition-[background-color,color,transform,box-shadow] duration-200;
+        transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .age-tag:hover {
+        transform: translateX(-2px);
+    }
+    .age-tag[aria-pressed="true"],
+    .age-tag[aria-selected="true"] {
+        @apply bg-white text-yamet-ink;
+        box-shadow: 0 10px 24px -14px rgba(25, 21, 12, 0.6);
+    }
+
+    .wrap {
+        @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10;
     }
 }
 
-/* ============== Animations ============== */
-@keyframes floaty {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-14px); }
+/* Lede: second sentence of a two-tone heading */
+.tone-muted-ochre { color: var(--brown); }
+.tone-muted-paper { color: var(--ink-soft); }
+.tone-muted-mat { color: #9fb5a6; }
+
+/* Horizontal rails: hide the bar, keep the scroll */
+.rail {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
 }
-@keyframes floatySlow {
-    0%, 100% { transform: translateY(0) rotate(-1deg); }
-    50% { transform: translateY(-10px) rotate(1deg); }
-}
+.rail::-webkit-scrollbar { display: none; }
+
 @keyframes pulseRing {
-    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
-    70% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(25, 21, 12, 0.35); }
+    70% { box-shadow: 0 0 0 14px rgba(25, 21, 12, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(25, 21, 12, 0); }
 }
-@keyframes blob {
-    0%, 100% { border-radius: 42% 58% 70% 30% / 45% 30% 70% 55%; }
-    50% { border-radius: 60% 40% 35% 65% / 55% 60% 40% 45%; }
+.animate-pulse-ring { animation: pulseRing 2.4s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
-
-.animate-floaty { animation: floaty 6s ease-in-out infinite; }
-.animate-floaty-slow { animation: floatySlow 9s ease-in-out infinite; }
-.animate-pulse-ring { animation: pulseRing 2.2s infinite; }
-.animate-blob { animation: blob 14s ease-in-out infinite; }
-
-/* Decorative dotted/grain texture */
-.grain-bg {
-    background-image:
-        radial-gradient(circle at 1px 1px, rgba(31, 51, 62, 0.06) 1px, transparent 0);
-    background-size: 22px 22px;
-}
-
-/* Sticky timeline rail draw */
-.timeline-rail {
-    background: linear-gradient(180deg, #3A868F 0%, #5BA9B3 50%, #FFB5A7 100%);
-}
-
-/* Smooth focus rings (accessibility) */
-*:focus-visible {
-    outline: 2px solid #3A868F;
-    outline-offset: 3px;
-    border-radius: 6px;
-}
-
-/* Selection */
-::selection {
-    background: #FFB5A7;
-    color: #1F333E;
-}
-
-/* Consistent anchor offset for fixed navbar */
-section[id] { scroll-margin-top: 88px; }

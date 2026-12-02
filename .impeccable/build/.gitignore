@@ -1,2 +1,5 @@
 # Written by Impeccable: local runtime state, never committed.
 state.json
+# Large working images and font proofs stay local.
+*.png
+font-match/
