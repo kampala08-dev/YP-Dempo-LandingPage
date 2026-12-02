@@ -32,6 +32,8 @@ The differentiators parents confirmed, in this order:
 - Session format: 60 minutes per session, made up of 50 minutes of therapy with the child and 10 minutes of reporting to the parent.
 - Flow: Observasi Anak → Asesmen Awal → Program Individual → Sesi Terapi Rutin → Evaluasi & Laporan.
 - No doctor's referral is required. An existing referral or diagnosis is used as extra input.
+- The initial assessment is done by therapists together with a psychologist (confirmed by the owner, Dec 2026).
+- WhatsApp messages are answered by the admin team, not by therapists (confirmed by the owner, Dec 2026). Copy says "tanya tim kami", not "tanya terapis kami".
 - Registration and pricing questions go through WhatsApp. Prices depend on the therapy type and the number of sessions per month, and are not published.
 - Parents wait in a comfortable waiting room with CCTV so they can watch their child's session (mentioned repeatedly in Google reviews).
 
