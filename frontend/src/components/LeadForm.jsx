@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { waLink } from "../data/site";
+import { waLinkWith } from "../data/site";
 import { WhatsAppIcon } from "./Icons";
 
 // REACT_APP_BACKEND_URL is set but empty in production: the API is on the same origin (/api, proxied by nginx).
@@ -85,7 +85,7 @@ export default function LeadForm({ variant = "kontak", className = "" }) {
         }
         setFailed(false);
         if (!API) {
-            window.open(waLink(message(form)), "_blank", "noopener,noreferrer");
+            window.open(waLinkWith(message(form)), "_blank", "noopener,noreferrer");
             return;
         }
         setSubmitting(true);
@@ -143,7 +143,7 @@ export default function LeadForm({ variant = "kontak", className = "" }) {
                 <div role="alert" className="mt-5 rounded-2xl border-2 border-[#8a1c14] bg-white p-4" data-testid="form-failed">
                     <p className="text-[1.02rem] font-semibold text-[#8a1c14]">Pesan belum terkirim.</p>
                     <p className="mt-1 text-[1rem] text-ink-soft">Isian Anda tidak hilang. Coba kirim lagi, atau kirim isinya langsung lewat WhatsApp.</p>
-                    <a href={waLink(message(form))} target="_blank" rel="noopener noreferrer" className="pill pill-ink mt-3 h-12 px-5 text-[1.02rem]" data-testid="form-failed-whatsapp">
+                    <a href={waLinkWith(message(form))} target="_blank" rel="noopener noreferrer" className="pill pill-ink mt-3 h-12 px-5 text-[1.02rem]" data-testid="form-failed-whatsapp">
                         <WhatsAppIcon className="h-5 w-5" />
                         Kirim lewat WhatsApp
                     </a>

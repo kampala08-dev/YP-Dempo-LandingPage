@@ -3,11 +3,12 @@
 export const WHATSAPP_NUMBER = "6281288080896";
 export const WHATSAPP_DISPLAY = "0812-8808-0896";
 
-export const WA_DEFAULT_MESSAGE =
-    "Halo YAMET Palembang Dempo, saya ingin berkonsultasi mengenai tumbuh kembang anak saya.";
+// Semua tombol WhatsApp membuka form pendaftaran dari pemilik (WA_DAFTAR_MESSAGE, di bawah).
+// Argumen `message` diabaikan dengan sengaja: pemilik meminta satu pesan yang sama untuk semua tombol.
+export const waLink = () => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WA_DAFTAR_MESSAGE)}`;
 
-export const waLink = (message = WA_DEFAULT_MESSAGE) =>
-    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+// Hanya untuk form di situs: membawa isian orang tua ke WhatsApp.
+export const waLinkWith = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
 export const NAV_LINKS = [
     { label: "Tumbuh Kembang", href: "#tumbuh-kembang" },
