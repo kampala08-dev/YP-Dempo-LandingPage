@@ -44,7 +44,7 @@ export default function Hero({ activeAge, onSelectAge }) {
         reduce ? {} : { initial: from, animate: { opacity: 1, y: 0, scale: 1, rotate: 0 }, transition: { duration: 0.8, ease: EASE, delay } };
 
     return (
-        <section id="top" data-testid="hero-section" className="relative overflow-hidden bg-sun pt-[76px] lg:pt-[92px]">
+        <section id="top" data-testid="hero-section" className="relative isolate overflow-hidden bg-sun pt-[76px] lg:pt-[92px]">
             <div className="wrap relative pb-24 sm:pb-32 lg:h-[min(calc(100svh-92px),820px)] lg:min-h-[700px] lg:pb-0">
                 {/* The name, big and tilted, behind everything */}
                 <div aria-hidden="true" className="relative select-none pt-7 lg:absolute lg:inset-x-0 lg:top-[5%] lg:pt-0">
@@ -63,17 +63,28 @@ export default function Hero({ activeAge, onSelectAge }) {
                 </div>
 
                 {/* Real photo, standing in front of the name */}
-                <div className="relative z-10 -mt-[9vw] flex justify-center lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-[52%] xl:h-[64%]">
-                    <motion.img
-                        {...enter(0.15, { opacity: 0, y: 36 })}
-                        src="/hero/anak-terapis.webp"
-                        alt="Terapis YAMET memperlihatkan mainan menara cincin warna-warni kepada seorang anak yang duduk di papan goyang."
-                        width="1153"
-                        height="1000"
-                        fetchPriority="high"
-                        draggable="false"
-                        className="block h-auto w-full max-w-[400px] select-none sm:max-w-[500px] lg:h-full lg:w-auto lg:max-w-none"
-                    />
+                <div className="relative -mt-[9vw] flex justify-center lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-[52%] xl:h-[64%]">
+                    <div className="relative aspect-[1153/1000] w-full max-w-[400px] sm:max-w-[500px] lg:h-full lg:w-auto lg:max-w-none">
+                        {/* The same photo with its room, faint, behind the name (-z-10; the section is `isolate`).
+                            Position = where the cut-out sits in the full frame (grading-tools/latar_hero.py prints it) */}
+                        <motion.div
+                            {...enter(0.15, { opacity: 0, y: 36 })}
+                            aria-hidden="true"
+                            className="pointer-events-none absolute left-[-21.77%] top-[-30%] -z-10 w-[136.24%] select-none"
+                        >
+                            <img src="/hero/latar-ruang.webp" alt="" width="938" height="776" decoding="async" draggable="false" className="block w-full opacity-20" />
+                        </motion.div>
+                        <motion.img
+                            {...enter(0.15, { opacity: 0, y: 36 })}
+                            src="/hero/anak-terapis.webp"
+                            alt="Terapis YAMET memperlihatkan mainan menara cincin warna-warni kepada seorang anak yang duduk di papan goyang."
+                            width="1153"
+                            height="1000"
+                            fetchPriority="high"
+                            draggable="false"
+                            className="relative z-10 block h-full w-full select-none"
+                        />
+                    </div>
                 </div>
 
                 {/* What this is and what to do */}
