@@ -133,6 +133,7 @@ export default function Gallery() {
                                         alt={item.alt}
                                         loading="lazy"
                                         decoding="async"
+                                        style={{ objectPosition: item.pos }}
                                         className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                                     />
                                 </span>

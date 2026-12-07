@@ -1,6 +1,7 @@
 // Foto kegiatan terapi untuk bagian "Galeri Kegiatan" (urutan = urutan tampil).
 // Berkas ada di public/galeri/<id>-480.webp, <id>-800.webp (grid) dan <id>-1800.webp (lightbox).
 // w & h = ukuran asli foto, dipakai untuk rasio agar tata letak tidak bergeser saat foto dimuat.
+// pos (opsional) = object-position kartu di rel, bila potongan tengah membuang subjek (kartu HP hanya memuat separuh lebar foto 16:9).
 // Jangan cantumkan nama, usia, atau diagnosis anak di caption/alt.
 
 export const GALLERY = [
@@ -82,11 +83,33 @@ export const GALLERY = [
         alt: "Seorang anak melompati deretan rintangan kecil berwarna kuning di ruang terapi beralas matras hijau, dengan bola terapi dan bantal besar di latar.",
     },
     {
+        id: "kelas-puzzle",
+        w: 1280,
+        h: 720,
+        pos: "75% 50%",
+        caption: "Belajar di kelas dengan puzzle kayu",
+        alt: "Terapis berhijab cokelat dan berseragam kuning duduk berhadapan dengan seorang anak di meja biru; di antara mereka ada papan puzzle kayu dan kepingannya.",
+    },
+    {
+        id: "kelas-kartu",
+        w: 1280,
+        h: 720,
+        caption: "Belajar satu-satu dengan terapis di kelas",
+        alt: "Terapis berhijab hitam dan berkacamata, berseragam kuning YAMET CDC, berbicara dengan seorang anak yang duduk membelakangi kamera di meja kuning; di meja ada kartu bergambar sendok.",
+    },
+    {
         id: "dsc00402",
         w: 7008,
         h: 4672,
         caption: "Sesi pelatihan tim",
         alt: "Seorang pemateri duduk di atas bola terapi sambil menunjuk papan tulis kecil, di hadapan anggota tim yang duduk di atas matras.",
+    },
+    {
+        id: "dsc00365",
+        w: 7028,
+        h: 4688,
+        caption: "Tim terapis mengikuti pelatihan",
+        alt: "Seorang pemateri berdiri menulis di depan ruangan, sementara anggota tim berseragam kuning duduk di atas matras memperhatikannya.",
     },
 ];
 
