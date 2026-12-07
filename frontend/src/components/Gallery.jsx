@@ -7,7 +7,7 @@ import { pauseSmoothScroll, resumeSmoothScroll } from "../hooks/useLenis";
 const SWIPE_MIN_PX = 50;
 
 // Real session photos on the therapy-room mat green: a horizontal rail of
-// tall cards, each with its caption set under the photo.
+// tall cards. No visible captions: the caption only names the photo for screen readers.
 export default function Gallery() {
     const [index, setIndex] = useState(null);
     const [loadedId, setLoadedId] = useState(null);
@@ -137,9 +137,6 @@ export default function Gallery() {
                                         className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                                     />
                                 </span>
-                                <span className="mt-3.5 block max-w-[30ch] text-[1.02rem] font-semibold leading-snug text-white">
-                                    {item.caption}
-                                </span>
                             </button>
                         </li>
                     );
@@ -180,7 +177,7 @@ export default function Gallery() {
                                     className="h-auto max-h-[76vh] max-w-full rounded-2xl object-contain"
                                 />
                                 <p className="mt-5 flex items-center gap-3 text-[1.05rem] text-white" aria-live="polite" aria-atomic="true">
-                                    <span className="font-semibold">{active.caption}</span>
+                                    <span className="sr-only">{active.caption}</span>
                                     <span className="tabular-nums text-white/55" aria-hidden="true" data-testid="gallery-counter">
                                         {index + 1} / {count}
                                     </span>

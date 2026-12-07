@@ -2,6 +2,7 @@
 // Berkas ada di public/galeri/<id>-480.webp, <id>-800.webp (grid) dan <id>-1800.webp (lightbox).
 // w & h = ukuran asli foto, dipakai untuk rasio agar tata letak tidak bergeser saat foto dimuat.
 // pos (opsional) = object-position kartu di rel, bila potongan tengah membuang subjek (kartu HP hanya memuat separuh lebar foto 16:9).
+// caption tidak tampil di layar; hanya dibacakan pembaca layar (nama tombol dan judul saat foto diperbesar).
 // Jangan cantumkan nama, usia, atau diagnosis anak di caption/alt.
 
 export const GALLERY = [
