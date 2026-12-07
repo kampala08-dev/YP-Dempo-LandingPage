@@ -63,7 +63,7 @@ export default function Hero({ activeAge, onSelectAge }) {
                 </div>
 
                 {/* Real photo, standing in front of the name */}
-                <div className="relative z-10 -mt-[9vw] flex justify-center lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-[52%] xl:h-[72%]">
+                <div className="relative z-10 -mt-[9vw] flex justify-center lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-[52%] xl:h-[64%]">
                     <motion.img
                         {...enter(0.15, { opacity: 0, y: 36 })}
                         src="/hero/anak-terapis.webp"
