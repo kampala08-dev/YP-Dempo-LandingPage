@@ -59,20 +59,20 @@ export default function Hero({ activeAge, onSelectAge }) {
                     </div>
                     <Sticker domain="komunikasi" className="absolute left-[6%] top-[-6%] h-[17vw] w-[17vw] -rotate-12 lg:left-[14%] lg:top-[-12%] lg:h-28 lg:w-28" />
                     <Sticker domain="kasar" className="absolute right-[3%] top-[2%] h-[15vw] w-[15vw] rotate-12 lg:right-[11%] lg:top-[-4%] lg:h-24 lg:w-24" />
-                    <Sticker domain="sosial" className="absolute left-[60%] top-[78%] z-20 h-[14vw] w-[14vw] rotate-6 lg:left-[61%] lg:top-[70%] lg:h-[5.5rem] lg:w-[5.5rem]" />
+                    <Sticker domain="sosial" className="absolute left-[82%] top-[78%] z-20 h-[14vw] w-[14vw] rotate-6 lg:left-[72%] lg:top-[70%] lg:h-[5.5rem] lg:w-[5.5rem]" />
                 </div>
 
                 {/* Real photo, standing in front of the name */}
-                <div className="relative z-10 -mt-[9vw] flex justify-center lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-[72%]">
+                <div className="relative z-10 -mt-[9vw] flex justify-center lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-[52%] xl:h-[64%]">
                     <motion.img
                         {...enter(0.15, { opacity: 0, y: 36 })}
                         src="/hero/anak-terapis.webp"
-                        alt="Seorang anak melompat di atas ban sambil digandeng terapis YAMET di ruang terapi."
-                        width="690"
-                        height="850"
+                        alt="Terapis YAMET memperlihatkan mainan menara cincin warna-warni kepada seorang anak yang duduk di papan goyang."
+                        width="1153"
+                        height="1000"
                         fetchPriority="high"
                         draggable="false"
-                        className="block h-[320px] w-auto select-none sm:h-[420px] lg:h-full"
+                        className="block h-auto w-full max-w-[400px] select-none sm:max-w-[500px] lg:h-full lg:w-auto lg:max-w-none"
                     />
                 </div>
 
@@ -117,7 +117,7 @@ export default function Hero({ activeAge, onSelectAge }) {
 
                 {/* Choose the age */}
                 <motion.div {...enter(0.35)} className="relative z-30 mt-10 lg:absolute lg:bottom-[19%] lg:right-10 lg:mt-0 lg:w-[270px]">
-                    <Doodle kind="swoop" className="absolute -left-[8.5rem] top-0 hidden h-12 w-32 text-yamet-ink lg:block" />
+                    <Doodle kind="swoop" className="absolute -left-[8.5rem] top-0 hidden h-12 w-32 text-yamet-ink xl:block" />
                     <AgePicker active={activeAge} onSelect={onSelectAge} />
                 </motion.div>
             </div>
