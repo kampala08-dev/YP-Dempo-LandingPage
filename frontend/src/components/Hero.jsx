@@ -72,7 +72,7 @@ export default function Hero({ activeAge, onSelectAge }) {
                             aria-hidden="true"
                             className="pointer-events-none absolute left-[-21.77%] top-[-30%] -z-10 w-[136.24%] select-none"
                         >
-                            <img src="/hero/latar-ruang.webp" alt="" width="938" height="776" decoding="async" draggable="false" className="block w-full opacity-20" />
+                            <img src="/hero/latar-ruang.webp" alt="" width="938" height="776" decoding="async" draggable="false" className="block w-full opacity-30" />
                         </motion.div>
                         <motion.img
                             {...enter(0.15, { opacity: 0, y: 36 })}
