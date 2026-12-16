@@ -162,7 +162,8 @@ def post_lead(lead: dict) -> None:
         data=json.dumps(lead, default=str).encode(),
         headers={'Content-Type': 'application/json'},
     )
-    urllib.request.urlopen(request, timeout=40).close()
+    # Generous: giving up while n8n is still working would announce the lead twice.
+    urllib.request.urlopen(request, timeout=120).close()
 
 
 async def send_pending_leads() -> bool:
