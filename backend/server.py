@@ -2,9 +2,13 @@ from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
+import asyncio
+import json
 import os
 import logging
 import re
+import urllib.error
+import urllib.request
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict, field_validator
 from typing import List, Optional
@@ -143,6 +147,52 @@ async def list_leads(limit: int = 200):
     return items
 
 
+# ============================================================
+# Lead notifications (n8n webhook -> Google Sheet + Telegram)
+# ============================================================
+# Secret: whoever knows this URL can post fake leads. Set it on the server, never in this repo.
+LEAD_WEBHOOK_URL = os.environ.get('LEAD_WEBHOOK_URL')
+CHECK_SECONDS = 60
+RETRY_SECONDS = 600
+
+
+def post_lead(lead: dict) -> None:
+    request = urllib.request.Request(
+        LEAD_WEBHOOK_URL,
+        data=json.dumps(lead, default=str).encode(),
+        headers={'Content-Type': 'application/json'},
+    )
+    urllib.request.urlopen(request, timeout=40).close()
+
+
+async def send_pending_leads() -> bool:
+    """Send every lead without notified_at, oldest first. False if any of them was refused."""
+    all_sent = True
+    async for lead in db.leads.find({"notified_at": None}, {"_id": 0}).sort("created_at", 1):
+        try:
+            await asyncio.to_thread(post_lead, lead)
+        except urllib.error.HTTPError as e:
+            # One refused lead must not block the ones after it.
+            logger.error("Lead %s not notified: HTTP %s", lead["id"], e.code)
+            all_sent = False
+            continue
+        await db.leads.update_one(
+            {"id": lead["id"]},
+            {"$set": {"notified_at": datetime.now(timezone.utc).isoformat()}},
+        )
+    return all_sent
+
+
+async def notify_loop() -> None:
+    while True:
+        try:
+            all_sent = await send_pending_leads()
+        except Exception as e:
+            logger.error("Lead notification failed, will retry: %s", e)
+            all_sent = False
+        await asyncio.sleep(CHECK_SECONDS if all_sent else RETRY_SECONDS)
+
+
 # Include the router in the main app
 app.include_router(api_router)
 
@@ -153,6 +203,14 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.on_event("startup")
+async def start_notify_loop():
+    if not LEAD_WEBHOOK_URL:
+        logger.warning("LEAD_WEBHOOK_URL is not set: leads are stored but nobody is notified")
+        return
+    app.state.notify_task = asyncio.create_task(notify_loop())
 
 
 @app.on_event("shutdown")

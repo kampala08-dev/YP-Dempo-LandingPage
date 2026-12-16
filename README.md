@@ -80,6 +80,8 @@ Buat file `backend/.env`:
 MONGO_URL=mongodb://localhost:27017
 DB_NAME=yamet
 CORS_ORIGINS=http://localhost:3000
+# Opsional: webhook n8n untuk notifikasi pendaftar. Rahasia, jangan di-commit.
+# LEAD_WEBHOOK_URL=
 ```
 
 > 💡 Pengguna Windows bisa langsung memakai **`START-LANDING-PAGE.bat`** atau ikuti **`RUN_LOCAL_WINDOWS.md`**.
