@@ -1,4 +1,4 @@
-# robots.txt — yametpalembang.io
+# robots.txt — yametpalembang.com
 # Semua mesin pencari dan crawler AI diizinkan membaca seluruh situs.
 
 User-agent: *
@@ -51,4 +51,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://yametpalembang.io/sitemap.xml
+Sitemap: https://yametpalembang.com/sitemap.xml
