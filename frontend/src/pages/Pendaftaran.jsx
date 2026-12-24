@@ -9,6 +9,7 @@ import LeadForm from "@/components/LeadForm";
 import MapCard from "@/components/MapCard";
 import { WhatsAppIcon } from "@/components/Icons";
 import { ArrowBadge, CloudDivider, Doodle, Sticker } from "@/components/Playful";
+import Promo from "@/components/Promo";
 import { ADDRESS, MAPS_LINK, OPENING_HOURS, WA_DAFTAR_MESSAGE, WHATSAPP_DISPLAY, waLink } from "@/data/site";
 
 const EASE = [0.16, 1, 0.3, 1];
@@ -108,6 +109,7 @@ export default function Pendaftaran() {
                                     Isi form pendaftaran
                                 </a>
                             </div>
+                            <Promo />
                         </motion.div>
                     </div>
                     <CloudDivider className="pointer-events-none absolute inset-x-0 bottom-[-1px] z-20 h-[64px] sm:h-[96px] lg:h-[118px]" />
