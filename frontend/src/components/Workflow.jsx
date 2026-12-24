@@ -86,7 +86,7 @@ export default function Workflow() {
 
                 <SessionBar />
 
-                <a href="/pendaftaran" className="pill pill-sun mt-12 h-14 pl-7 pr-3 text-[1.1rem]" data-testid="workflow-cta-daftar">
+                <a href="/pendaftaran/" className="pill pill-sun mt-12 h-14 pl-7 pr-3 text-[1.1rem]" data-testid="workflow-cta-daftar">
                     Daftar observasi
                     <ArrowBadge className="bg-yamet-ink text-sun" />
                 </a>
