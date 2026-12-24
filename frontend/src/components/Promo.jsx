@@ -35,7 +35,7 @@ export default function Promo() {
         return () => clearInterval(timer);
     }, []);
 
-    const left = Math.floor((PROMO_ENDS_AT - now) / 1000);
+    const left = Math.ceil((PROMO_ENDS_AT - now) / 1000);
     const showPromo = left > 0;
     const showAssessment = now < ASSESSMENT_ENDS_AT;
     if (!showPromo && !showAssessment) return null;
