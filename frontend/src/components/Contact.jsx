@@ -1,17 +1,16 @@
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
 import {
     ADDRESS,
     OPENING_HOURS,
     INSTAGRAM_HANDLE,
     INSTAGRAM_URL,
-    MAPS_EMBED_URL,
     MAPS_LINK,
     WHATSAPP_DISPLAY,
     waLink,
 } from "../data/site";
 import { WhatsAppIcon } from "./Icons";
 import LeadForm from "./LeadForm";
+import MapCard from "./MapCard";
 
 export default function Contact() {
     return (
@@ -73,20 +72,7 @@ export default function Contact() {
                     <LeadForm className="lg:col-span-7" />
                 </div>
 
-                <div className="mt-16 overflow-hidden rounded-[28px] border-[3px] border-yamet-ink bg-paper lg:mt-20">
-                    <iframe
-                        title="Peta lokasi YAMET Palembang Dempo"
-                        src={MAPS_EMBED_URL}
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                        className="block h-[320px] w-full sm:h-[420px]"
-                        data-testid="contact-map"
-                    />
-                    <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-4 border-t-[3px] border-yamet-ink px-6 py-4 text-[1.05rem] font-semibold hover:bg-sun">
-                        Buka di Google Maps
-                        <ArrowUpRight className="h-5 w-5" />
-                    </a>
-                </div>
+                <MapCard />
             </div>
         </section>
     );

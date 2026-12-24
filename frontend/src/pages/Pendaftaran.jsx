@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import FAQ, { FAQS } from "@/components/FAQ";
 import Gallery from "@/components/Gallery";
 import LeadForm from "@/components/LeadForm";
+import MapCard from "@/components/MapCard";
 import { WhatsAppIcon } from "@/components/Icons";
 import { ArrowBadge, CloudDivider, Doodle, Sticker } from "@/components/Playful";
 import { ADDRESS, MAPS_LINK, OPENING_HOURS, WA_DAFTAR_MESSAGE, WHATSAPP_DISPLAY, waLink } from "@/data/site";
@@ -244,6 +245,8 @@ export default function Pendaftaran() {
 
                             <LeadForm variant="daftar" className="lg:col-span-7" />
                         </div>
+
+                        <MapCard />
                     </div>
                 </section>
             </main>
