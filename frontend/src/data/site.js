@@ -32,10 +32,10 @@ export const OPENING_HOURS = [
 export const INSTAGRAM_HANDLE = "@yametpalembang";
 export const INSTAGRAM_URL = "https://instagram.com/yametpalembang";
 
-// Direct ke tempat YAMET (bukan query alamat teks). Embed pakai nama bisnis
-// + koordinat asli; tautan pakai short-link resmi Google Maps.
+// Direct ke tempat YAMET Dempo: embed pakai id tempat yang sama dengan short-link resmi di bawah.
+// Jangan pakai pencarian nama: hasilnya dua cabang, dan peta jatuh di tengah keduanya tanpa penanda.
 export const MAPS_EMBED_URL =
-    "https://www.google.com/maps?q=YAMET+Child+Development+Center+Palembang&center=-2.9812891,104.7591358&z=16&output=embed";
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3984.4!2d104.7591358!3d-2.9812891!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e3b77a1e21397d9%3A0xfcb96b7237915846!2sYAMET%20Child%20Development%20Center%20Palembang!5e0!3m2!1sid!2sid!4v1798131600000!5m2!1sid!2sid";
 
 export const MAPS_LINK = "https://maps.app.goo.gl/Dw8MyZpjp7bq1xmG9";
 

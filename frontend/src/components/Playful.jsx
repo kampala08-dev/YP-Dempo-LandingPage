@@ -17,15 +17,15 @@ const scallop = (() => {
 const ICONS = { komunikasi: MessageCircle, halus: Hand, kasar: Activity, sosial: Smile };
 const FILLS = { komunikasi: "#C9341A", halus: "#24761F", kasar: "#1F6BB3", sosial: "#6E44B5" };
 
-/** A scalloped sticker in a development-domain colour, with that domain's icon. Decorative. */
-export function Sticker({ domain, className = "", style }) {
+/** A scalloped sticker in a development-domain colour. Decorative with that domain's icon; with children (a number, say) it is content. */
+export function Sticker({ domain, className = "", style, children }) {
     const Icon = ICONS[domain];
     return (
-        <span aria-hidden="true" className={`pointer-events-none inline-grid place-items-center ${/\babsolute\b/.test(className) ? "" : "relative"} ${className}`} style={style}>
-            <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full">
+        <span aria-hidden={children == null ? "true" : undefined} className={`pointer-events-none inline-grid place-items-center ${/\babsolute\b/.test(className) ? "" : "relative"} ${className}`} style={style}>
+            <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 h-full w-full">
                 <path d={scallop} fill={FILLS[domain]} />
             </svg>
-            <Icon className="relative h-[46%] w-[46%] text-white" strokeWidth={2.4} />
+            {children == null ? <Icon className="relative h-[46%] w-[46%] text-white" strokeWidth={2.4} /> : <span className="relative">{children}</span>}
         </span>
     );
 }
