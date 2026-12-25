@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi import FastAPI, APIRouter, Header, HTTPException, Response
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -9,11 +9,12 @@ import logging
 import re
 import urllib.error
 import urllib.request
+from collections import Counter
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict, field_validator
-from typing import List, Optional
+from typing import Dict, List, Literal, Optional
 import uuid
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 
 ROOT_DIR = Path(__file__).parent
@@ -97,6 +98,88 @@ class Lead(BaseModel):
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
+class TrackEvent(BaseModel):
+    event: Literal["visit", "wa_click"]
+    source: str = Field(default="", max_length=100)  # utm_source or the referring host name, sent with a visit
+
+
+# ============================================================
+# Stats: one document per day (WIB) in `stats`,
+# e.g. {_id: "2026-12-24", visit: 31, wa_click: 9, lead: 2, source: {instagram: 20, other: 11}}
+# Counts only, no cookies, IPs or visitor ids. "visit" is one per browser tab session.
+# ============================================================
+WIB = timezone(timedelta(hours=7))  # no daylight saving here, and ZoneInfo would need tzdata on the server
+# Crawlers and link-preview fetchers that happen to run JavaScript must not inflate the numbers. (Cubot makes phones.)
+BOT_UA = re.compile(r"(?<!cu)bot|crawl|spider|headless|preview|monitor|google(other|-)", re.IGNORECASE)
+STATS = (("visit", "kunjungan"), ("wa_click", "klik WhatsApp"), ("lead", "form"))
+# key: (label, pattern). The first match wins; "other" is what is left.
+SOURCES = {
+    "instagram": ("Instagram", r"instagram|^ig$"),
+    "facebook": ("Facebook", r"facebook|^(fb|msg|an)$|\bFB(AN|AV)/"),
+    "tiktok": ("TikTok", r"tiktok|musical_ly|bytedance"),
+    "whatsapp": ("WhatsApp", r"whatsapp|^wa$"),
+    "ai": ("ChatGPT/AI lain", r"chatgpt|openai|perplexity|claude\.ai|gemini\.google|copilot\.microsoft"),
+    "google": ("Google", r"google"),
+    "other": ("Langsung/lain", None),
+}
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des")
+
+
+def today_wib() -> date:
+    return datetime.now(WIB).date()
+
+
+def visit_source(source: str, user_agent: str) -> str:
+    """The SOURCES key for a visit. When the source says nothing we know, an in-app browser still names its app."""
+    for text in (source, user_agent):
+        for key, (_, pattern) in SOURCES.items():
+            if pattern and re.search(pattern, text, re.IGNORECASE):
+                return key
+    return "other"
+
+
+async def count_event(*fields: str) -> None:
+    """Best effort: a failed counter must never break the page or the form."""
+    try:
+        await db.stats.update_one({"_id": today_wib().isoformat()}, {"$inc": {f: 1 for f in fields}}, upsert=True)
+    except Exception:
+        logger.exception("Failed to count %s", fields)
+
+
+def day_month(d: date) -> str:
+    return f"{d.day} {MONTHS[d.month - 1]}"
+
+
+def _recap_block(title: str, rows: Dict[str, dict], today: date, first_ago: int, last_ago: int) -> str:
+    """The sums for the days between `last_ago` and `first_ago` days back (inclusive)."""
+    keys = {(today - timedelta(days=n)).isoformat() for n in range(last_ago, first_ago + 1)}
+    docs = [doc for key, doc in rows.items() if key in keys]
+    return f"<b>{title}</b>\n" + ", ".join(f"{sum(d.get(k, 0) for d in docs)} {label}" for k, label in STATS)
+
+
+def _sources_block(rows: Dict[str, dict], today: date) -> str:
+    counts = Counter()
+    for n in range(7):
+        counts.update(rows.get((today - timedelta(days=n)).isoformat(), {}).get("source", {}))
+    lines = [f"{SOURCES[key][0]}: {count}" for key, count in counts.most_common()]
+    return "\n".join(["<b>Asal pengunjung, 7 hari terakhir</b>", *lines]) if lines else ""
+
+
+def format_recap(rows: Dict[str, dict], today: date) -> str:
+    if not rows:
+        return "Belum ada data. Hitungan mulai dari kunjungan pertama setelah penghitung dipasang."
+    first = date.fromisoformat(min(rows))
+    blocks = (
+        f"📊 <b>Rekap website</b>\nYAMET Palembang Dempo, {day_month(today)} {today.year}",
+        _recap_block("Hari ini", rows, today, 0, 0),
+        _recap_block("Kemarin", rows, today, 1, 1),
+        _recap_block("7 hari terakhir", rows, today, 6, 0),
+        _recap_block(f"Total sejak {day_month(first)} {first.year}", rows, today, (today - first).days, 0),
+        _sources_block(rows, today),
+    )
+    return "\n\n".join(block for block in blocks if block)
+
+
 # ============================================================
 # Routes
 # ============================================================
@@ -133,6 +216,7 @@ async def create_lead(payload: LeadCreate):
     except Exception as e:
         logger.exception("Failed to insert lead: %s", e)
         raise HTTPException(status_code=500, detail="Gagal menyimpan data. Coba lagi nanti.")
+    await count_event("lead")
     return lead
 
 
@@ -145,6 +229,21 @@ async def list_leads(limit: int = 200):
         if isinstance(it.get('created_at'), str):
             it['created_at'] = datetime.fromisoformat(it['created_at'])
     return items
+
+
+@api_router.post("/track", status_code=204)
+async def track(payload: TrackEvent, user_agent: str = Header(default="")):
+    if not BOT_UA.search(user_agent):
+        source = [f"source.{visit_source(payload.source, user_agent)}"] if payload.event == "visit" else []
+        await count_event(payload.event, *source)
+    return Response(status_code=204)
+
+
+@api_router.get("/report")
+async def report():
+    """The recap as Telegram HTML, fetched by n8n for the report bot. No login here, so counts only: never add leads to it."""
+    rows = {doc["_id"]: doc async for doc in db.stats.find({})}
+    return {"text": format_recap(rows, today_wib())}
 
 
 # ============================================================

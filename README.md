@@ -29,6 +29,8 @@ Desain "Ruang Kuning" (Des 2026): warna kuning oker dari dinding ruang terapi YA
 
 **Backend**
 - FastAPI + MongoDB — penyimpanan lead (`POST` / `GET` `/api/leads`)
+- Penghitung kunjungan dan klik WhatsApp tanpa cookie (`POST /api/track`, dikirim `public/hitung.js`), rekap angkanya di `GET /api/report`
+- ⚠️ Belum ada login: di server publik, tutup `GET /api/leads` dan `/api/report` dari luar
 
 **Tooling**
 - Yarn · sharp (optimasi gambar)
