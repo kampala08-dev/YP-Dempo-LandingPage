@@ -4,7 +4,7 @@ import { Sticker } from "./Playful";
 // Owner's announcements (25 Dec 2026). Real deadlines in WIB; each card removes itself once its date has passed.
 const PROMO_ENDS_AT = Date.parse("2027-01-02T00:00:00+07:00"); // "sebelum tanggal 2 Januari": 1 January is the last day
 const ASSESSMENT_ENDS_AT = Date.parse("2027-01-09T00:00:00+07:00"); // through 8 January 2027
-const ASSESSMENT_SEATS_LEFT = 7; // counted by the clinic, not by the site: update by hand
+const ASSESSMENT_SEATS_LEFT = 4; // counted by the clinic, not by the site: update by hand
 
 const CARD = "relative rounded-[28px] border-[3px] border-yamet-ink p-5 lg:flex lg:items-center lg:justify-between lg:px-7";
 const TITLE = "text-[1.9rem] font-bold leading-[1.02] tracking-[-0.03em]";
