@@ -82,13 +82,13 @@ export default function Pendaftaran() {
                 <section className="relative overflow-hidden bg-sun pt-[76px] lg:pt-[92px]" data-testid="daftar-hero">
                     <div className="wrap relative pb-28 sm:pb-36 lg:pb-44">
                         <div aria-hidden="true" className="relative select-none pt-7 lg:pt-10">
-                            <div className="-rotate-[5deg]">
+                            <div className="drift -rotate-[5deg] [--drift:13vh]">
                                 <motion.p {...enter(0)} className="text-center text-[27vw] font-black leading-[0.82] tracking-[-0.045em] text-white lg:text-[min(21vw,19rem)]">
                                     Daftar
                                 </motion.p>
                             </div>
-                            <Sticker domain="komunikasi" className="absolute left-[4%] top-[-4%] h-[17vw] w-[17vw] -rotate-12 lg:left-[12%] lg:top-[4%] lg:h-28 lg:w-28" />
-                            <Sticker domain="sosial" className="absolute right-[3%] top-[6%] h-[15vw] w-[15vw] rotate-12 lg:right-[12%] lg:top-[10%] lg:h-24 lg:w-24" />
+                            <Sticker domain="komunikasi" className="drift absolute left-[4%] top-[-4%] h-[17vw] w-[17vw] -rotate-12 [--drift:20vh] [--spin:-70deg] lg:left-[12%] lg:top-[4%] lg:h-28 lg:w-28" />
+                            <Sticker domain="sosial" className="drift absolute right-[3%] top-[6%] h-[15vw] w-[15vw] rotate-12 [--drift:7vh] [--spin:80deg] lg:right-[12%] lg:top-[10%] lg:h-24 lg:w-24" />
                         </div>
 
                         <motion.div {...enter(0.15)} className="relative z-10 mx-auto mt-8 max-w-[760px] text-center lg:mt-10">
@@ -112,7 +112,7 @@ export default function Pendaftaran() {
                             <Promo />
                         </motion.div>
                     </div>
-                    <CloudDivider className="pointer-events-none absolute inset-x-0 bottom-[-1px] z-20 h-[64px] sm:h-[96px] lg:h-[118px]" />
+                    <CloudDivider />
                 </section>
 
                 {/* Two steps */}

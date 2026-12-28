@@ -16,8 +16,8 @@ const PHOTOS = [
 
 export default function SensoryRoom() {
     return (
-        <section id="ruang-sensori" data-testid="sensory-section" className="relative overflow-hidden bg-sun">
-            <div className="wrap grid grid-cols-1 items-center gap-10 py-20 sm:py-24 lg:grid-cols-12 lg:gap-12 lg:py-0">
+        <section id="ruang-sensori" data-testid="sensory-section" className="relative overflow-clip bg-sun">
+            <div className="lag wrap grid grid-cols-1 items-center gap-10 py-20 sm:py-24 lg:grid-cols-12 lg:gap-12 lg:py-0">
                 <div className="lg:col-span-5 lg:py-28">
                     <h2 className="text-[clamp(2.4rem,4.8vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.03em]">
                         Ruang sensori lengkap di Palembang.{" "}
@@ -42,7 +42,7 @@ export default function SensoryRoom() {
 
                 <ul
                     aria-label="Suasana ruang sensori YAMET Dempo"
-                    className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:col-span-7 lg:py-20"
+                    className="tossed grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:col-span-7 lg:py-20"
                 >
                     {PHOTOS.map((p) => (
                         <li key={p.id} className="aspect-[2/3] overflow-hidden rounded-[16px] bg-yamet-ink/5 sm:rounded-[20px]">

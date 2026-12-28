@@ -5,6 +5,7 @@ import { AGE_GROUPS, ageWaMessage } from "../data/ages";
 import { DOMAINS, DOMAIN_ORDER } from "../data/domains";
 import { waLink } from "../data/site";
 import { WhatsAppIcon } from "./Icons";
+import { CloudDivider } from "./Playful";
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -110,7 +111,7 @@ export default function GrowthJourney({ activeAge, onSelectAge }) {
     const group = AGE_GROUPS.find((g) => g.id === activeAge) || AGE_GROUPS[0];
 
     return (
-        <section id="tumbuh-kembang" data-testid="growth-section" className="bg-paper pb-20 sm:pb-24 lg:pb-32">
+        <section id="tumbuh-kembang" data-testid="growth-section" className="relative bg-paper pb-28 sm:pb-36 lg:pb-48">
             <div className="wrap">
                 <div className="grid gap-8 pt-10 sm:pt-12 lg:grid-cols-12 lg:items-end lg:pt-14">
                     <h2 className="text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.03em] lg:col-span-8">
@@ -181,6 +182,7 @@ export default function GrowthJourney({ activeAge, onSelectAge }) {
                 </div>
                 </div>
             </div>
+            <CloudDivider fill="#F4C20D" puff />
         </section>
     );
 }
