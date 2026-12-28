@@ -6,7 +6,7 @@ import { Sticker } from "./Playful";
 const PROMO_ENDS_AT = Date.parse("2027-01-02T00:00:00+07:00"); // "sebelum tanggal 2 Januari": 1 January is the last day
 const ASSESSMENT_ENDS_AT = Date.parse("2027-01-09T00:00:00+07:00"); // through 8 January 2027
 // The live number comes from the clinic's sheet through /api/quota. This one shows only when that gives no number.
-const ASSESSMENT_SEATS_FALLBACK = 7;
+const ASSESSMENT_SEATS_FALLBACK = 4;
 
 const CARD = "relative rounded-[28px] border-[3px] border-yamet-ink p-5 lg:flex lg:items-center lg:justify-between lg:px-7";
 const TITLE = "text-[1.9rem] font-bold leading-[1.02] tracking-[-0.03em]";
