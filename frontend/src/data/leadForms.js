@@ -70,7 +70,7 @@ export const LEAD_FORMS = {
             },
             {
                 legend: "Keluhan",
-                note: "tuliskan minimal 3",
+                note: "tuliskan minimal 3, masing-masing maks. 200 karakter",
                 fields: [
                     { name: "concern_a", label: "Keluhan pertama", placeholder: "Misal: usia 2 tahun belum bicara", rows: 2, wide: true, maxLength: 200, error: "Tulis keluhan pertama." },
                     { name: "concern_b", label: "Keluhan kedua", placeholder: "Misal: sulit fokus, mudah teralihkan", rows: 2, wide: true, maxLength: 200, error: "Tulis keluhan kedua." },
