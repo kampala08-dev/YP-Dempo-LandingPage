@@ -38,7 +38,7 @@ function ThankYou({ whatsapp, icon }) {
 
     return (
         <div className="mx-auto max-w-[760px] text-center" data-testid="terima-kasih">
-            <Send className="take-off pointer-events-none invisible fixed -ml-10 -mt-10 h-20 w-20 fill-paper stroke-yamet-ink" strokeWidth={1.2} style={icon} />
+            <Send className="take-off pointer-events-none invisible fixed z-[70] -ml-10 -mt-10 h-20 w-20 fill-paper stroke-yamet-ink" strokeWidth={1.2} style={icon} />
             <Sticker
                 domain="sosial"
                 className="mx-auto h-36 w-36 -rotate-6 animate-in zoom-in-50 spin-in-[-40deg] delay-300 duration-700 [animation-timing-function:cubic-bezier(0.34,1.56,0.64,1)] fill-mode-backwards motion-reduce:animate-none lg:h-44 lg:w-44"
