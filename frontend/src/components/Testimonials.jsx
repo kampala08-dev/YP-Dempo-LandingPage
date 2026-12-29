@@ -184,7 +184,7 @@ export default function Testimonials() {
                                 height="960"
                                 aria-label={v.label}
                                 onPlay={pauseOthers}
-                                className="block aspect-[2/3] h-auto w-full rounded-[24px] border-[3px] border-yamet-ink bg-yamet-ink object-cover object-bottom focus-visible:rounded-[24px] [&:fullscreen]:rounded-none [&:fullscreen]:border-0 [&:fullscreen]:object-contain"
+                                className="block aspect-[2/3] h-auto w-full rounded-[24px] border-[3px] border-yamet-ink bg-yamet-ink object-cover object-bottom focus-visible:rounded-[24px] [&:fullscreen]:rounded-none [&:fullscreen]:border-0 [&:fullscreen]:object-contain [&:fullscreen]:object-center"
                             />
                         </li>
                     ))}
