@@ -65,16 +65,17 @@ export default function Privasi() {
                             Usaha yang sudah dicoba dan kendalanya boleh dikosongkan.
                         </p>
                         <p>
-                            Waktu pengirimannya ikut tercatat. Undang-undang melindungi data anak secara khusus, jadi kedua formulir ini
-                            hanya untuk orang tua atau wali.
+                            Waktu pengirimannya ikut tercatat. Data anak dan keterangan kesehatannya dilindungi khusus oleh undang-undang,
+                            dan hanya boleh kami simpan dengan persetujuan orang tua atau wali.
                         </p>
                     </Answer>
 
                     <Answer to="Untuk apa data itu dipakai?">
                         <p>
-                            Untuk menjawab pertanyaan Anda, mengatur jadwal observasi si kecil, dan menghubungi Anda lewat WhatsApp.
-                            Kami memakainya atas dasar persetujuan yang Anda berikan saat mengirim formulir.
+                            Nomor WhatsApp dipakai untuk menghubungi Anda. Pertanyaan dan usia anak dipakai untuk menyiapkan jawabannya,
+                            sedangkan data di formulir pendaftaran untuk mengatur observasi si kecil.
                         </p>
+                        <p>Dasarnya adalah persetujuan yang Anda berikan saat mengirim formulir.</p>
                     </Answer>
 
                     <Answer to="Siapa yang membacanya?">
@@ -83,26 +84,27 @@ export default function Privasi() {
 
                     <Answer to="Di mana data itu disimpan?">
                         <p>
-                            Di server situs ini. Salinannya masuk ke Google Sheet milik klinik dan ke pesan Telegram untuk pengelola.
+                            Di server situs ini. Salinannya masuk ke Google Sheet milik klinik dan dikirim ke pengelola lewat Telegram.
+                            Kalau Anda memilih mengirimnya lewat WhatsApp, isinya tersimpan di percakapan Anda dengan admin kami.
                         </p>
                         <p>
-                            Google dan Telegram adalah layanan perusahaan lain. Server mereka, begitu juga server yang kami sewa, bisa
-                            berada di luar Indonesia.
+                            Google, Telegram, dan WhatsApp adalah layanan perusahaan lain. Server mereka, begitu juga server yang kami
+                            sewa dan cadangannya, bisa berada di luar Indonesia.
                         </p>
                     </Answer>
 
                     <Answer to="Berapa lama disimpan?">
                         <p>Sampai Anda meminta kami menghapusnya.</p>
                         <p>
-                            Server kami dicadangkan setiap minggu. Data yang sudah dihapus masih ada di cadangan lama sampai cadangan itu
-                            digantikan yang baru.
+                            Data yang sudah dihapus masih tersisa di cadangan mingguan server sampai cadangan itu digantikan yang baru, dan
+                            di riwayat perubahan Google Sheet.
                         </p>
                     </Answer>
 
                     <Answer to="Bagaimana cara melihat, memperbaiki, atau menghapusnya?">
                         <p>
-                            Kirim pesan ke admin kami lewat WhatsApp, dari nomor yang Anda tulis di formulir, supaya kami tahu data itu
-                            milik Anda. Dengan cara yang sama, Anda boleh menarik persetujuan kapan saja.
+                            Kirim pesan ke admin kami lewat WhatsApp, sebaiknya dari nomor yang Anda tulis di formulir supaya kami yakin
+                            data itu milik Anda. Dengan cara yang sama, Anda boleh menarik persetujuan kapan saja.
                         </p>
                         <a
                             href={waLinkWith("Halo YAMET Palembang Dempo, saya mau bertanya tentang data yang saya kirim lewat formulir di yametpalembang.com.")}
@@ -124,12 +126,12 @@ export default function Privasi() {
                             Supaya satu kunjungan tidak terhitung dua kali, peramban Anda menyimpan penanda yang hilang saat tab ditutup.
                         </p>
                         <p>
-                            Seperti server situs pada umumnya, server kami mencatat alamat IP, waktu, halaman yang dibuka, dan jenis
-                            peramban. Catatan lama terhapus sendiri.
+                            Seperti server situs pada umumnya, server kami mencatat alamat IP, waktu, halaman yang dibuka, halaman
+                            asalnya, dan jenis peramban. Catatan lama terhapus sendiri.
                         </p>
                         <p>
-                            Peta di beranda dan halaman pendaftaran dimuat dari Google. Saat peta itu tampil, Google menerima alamat IP
-                            Anda dan mengolahnya menurut{" "}
+                            Peta di beranda dan halaman pendaftaran dimuat dari Google. Saat peta itu tampil, Google menerima alamat IP,
+                            jenis peramban, dan alamat halaman yang Anda buka, lalu mengolahnya menurut{" "}
                             <a
                                 href="https://policies.google.com/privacy?hl=id"
                                 target="_blank"
@@ -138,7 +140,7 @@ export default function Privasi() {
                             >
                                 kebijakan privasi Google
                             </a>
-                            . WhatsApp dan Instagram juga punya kebijakan sendiri.
+                            . Kalau Anda membuka WhatsApp atau Instagram dari situs ini, yang berlaku kebijakan mereka.
                         </p>
                     </Answer>
 

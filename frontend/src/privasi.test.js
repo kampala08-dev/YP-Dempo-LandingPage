@@ -16,5 +16,6 @@ test.each(Object.keys(LEAD_FORMS))("the %s form links to the privacy page withou
     global.IS_REACT_ACT_ENVIRONMENT = true;
     const page = document.createElement("div");
     await act(async () => createRoot(page).render(<LeadForm variant={variant} />));
-    expect(page.querySelector('a[href="/privasi/"]').target).toBe("_blank");
+    const link = page.querySelector('a[href="/privasi/"]');
+    expect([link.target, link.rel]).toEqual(["_blank", "opener"]);
 });
