@@ -50,7 +50,7 @@ export default function Promo() {
     return (
         <div className="mx-auto mt-14 flex max-w-[440px] flex-col gap-4 text-left lg:max-w-none" data-testid="promo">
             {showPromo && (
-                <div className={`${CARD} bg-yamet-ink text-paper`} data-testid="promo-diskon">
+                <div className={`${CARD} on-dark bg-yamet-ink text-paper`} data-testid="promo-diskon">
                     <div>
                         <h2 className={TITLE}>
                             Diskon <span className="block">uang pangkal</span>{" "}
@@ -72,16 +72,21 @@ export default function Promo() {
                             untuk pendaftar sebelum tanggal <span className="whitespace-nowrap">2 Januari 2027</span>
                         </p>
                     </div>
-                    {/* The date above says the same thing, so screen readers skip the ticking digits. */}
-                    <div aria-hidden="true" className="mt-6 grid grid-cols-4 gap-2.5 text-center lg:mt-0 lg:w-[19rem]" data-testid="promo-countdown">
-                        {countdown.map(([label, value], i) => (
-                            <div key={label}>
-                                <span className={`grid h-[4.25rem] place-items-center rounded-[18px] text-[2.1rem] font-black leading-none tabular-nums text-white shadow-[inset_0_-6px_0_rgba(25,21,12,0.28)] ${BLOCKS[i]}`}>
-                                    {String(value).padStart(2, "0")}
-                                </span>
-                                <span className="mt-2 block text-[0.95rem]">{label}</span>
-                            </div>
-                        ))}
+                    <div className="mt-6 lg:mt-0 lg:w-[19rem]">
+                        {/* The date above says the same thing, so screen readers skip the ticking digits. */}
+                        <div aria-hidden="true" className="grid grid-cols-4 gap-2.5 text-center" data-testid="promo-countdown">
+                            {countdown.map(([label, value], i) => (
+                                <div key={label}>
+                                    <span className={`grid h-[4.25rem] place-items-center rounded-[18px] text-[2.1rem] font-black leading-none tabular-nums text-white shadow-[inset_0_-6px_0_rgba(25,21,12,0.28)] ${BLOCKS[i]}`}>
+                                        {String(value).padStart(2, "0")}
+                                    </span>
+                                    <span className="mt-2 block text-[0.95rem]">{label}</span>
+                                </div>
+                            ))}
+                        </div>
+                        <a href="#form" className="pill pill-sun mt-5 h-14 w-full text-[1.15rem]" data-testid="promo-klaim">
+                            Klaim promo
+                        </a>
                     </div>
                 </div>
             )}

@@ -204,7 +204,7 @@ export default function Pendaftaran() {
                 <FAQ items={FAQ_DAFTAR} />
 
                 {/* Register */}
-                <section id="form" className="bg-sun py-20 sm:py-24 lg:py-32" data-testid="daftar-form">
+                <section className="bg-sun py-20 sm:py-24 lg:py-32" data-testid="daftar-form">
                     <div className="wrap">
                         <h2 className="max-w-[20ch] text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.03em]">
                             Daftar sekarang.{" "}
@@ -245,7 +245,8 @@ export default function Pendaftaran() {
                                 </dl>
                             </div>
 
-                            <LeadForm variant="daftar" className="lg:col-span-7" />
+                            {/* The anchor sits on the form itself: on a phone the contact details above it fill the first screen. */}
+                            <LeadForm id="form" variant="daftar" className="scroll-mt-28 lg:col-span-7" />
                         </div>
 
                         <MapCard />
