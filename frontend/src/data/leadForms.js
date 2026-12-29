@@ -104,7 +104,6 @@ export const LEAD_FORMS = {
             `Halo YAMET Palembang Dempo, saya mau daftar Observasi dan Assessment tumbuh kembang anak.\n\n${registration(f)}\nNo HP: ${f.whatsapp}`,
         submit: "Daftar observasi",
         submitWa: "Daftar lewat WhatsApp",
-        done: "Terdaftar, admin kami segera menghubungi",
         consent: "Dengan mendaftar, Anda sebagai orang tua atau wali setuju data ini disimpan dan dipakai YAMET untuk pendaftaran observasi, dan dihubungi admin kami lewat WhatsApp.",
     },
 };
