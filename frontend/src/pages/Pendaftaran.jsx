@@ -201,7 +201,7 @@ export default function Pendaftaran() {
                 <div className="bg-paper pt-16 sm:pt-20" aria-hidden="true" />
                 <FAQ items={FAQ_DAFTAR} />
 
-                {/* Register. The id is for links to #form shared while the form was still on this page. */}
+                {/* Register. The id dates from when the form was here: links to #form may still be around. */}
                 <section id="form" className="bg-sun py-20 sm:py-24 lg:py-32" data-testid="daftar-form">
                     <div className="wrap">
                         <h2 className="max-w-[20ch] text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.03em]">
