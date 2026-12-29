@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { WhatsAppIcon } from "@/components/Icons";
 import { ArrowBadge, CloudDivider, Sticker } from "@/components/Playful";
-import { GALLERY, gallerySrc } from "@/data/gallery";
+import { gallerySrc } from "@/data/gallery";
 import LOWONGAN from "@/data/lowongan.json"; // the owner's positions and requirements; scripts/build-pendaftaran.js reads it too
 import { ADDRESS, HRD_DISPLAY, HRD_NUMBER, MAPS_LINK, waLinkWith } from "@/data/site";
 
@@ -13,7 +13,13 @@ const NAV = [
     { label: "Beranda", href: "/" },
     { label: "Lowongan", href: "#lowongan" },
 ];
-const FOTO = GALLERY.find((f) => f.id === "dsc00402"); // the team at a training, no children in the picture
+// The team after a training, no children in the picture. Not in GALLERY, which is the home page's own gallery.
+const FOTO = {
+    id: "tim-bersorak",
+    w: 1800,
+    h: 1200,
+    alt: "Anggota tim berdiri melingkar di ruang terapi dan bersorak bersama, tangan mereka terangkat.",
+};
 
 const askHrd = waLinkWith("Halo HRD YAMET Palembang Dempo, saya mau bertanya tentang lowongan kerja.", HRD_NUMBER);
 const applyFor = (posisi) =>
