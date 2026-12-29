@@ -73,6 +73,7 @@ export default function Footer({ base = "", waMessage }) {
             <div className="wrap">
                 <div className="flex flex-col gap-2 border-t border-white/15 py-6 text-[0.95rem] text-white/55 sm:flex-row sm:justify-between">
                     <p>© {year} YAMET Palembang Dempo</p>
+                    <a href="/privasi/" className={`-my-1 self-start py-1 ${link}`}>Kebijakan privasi</a>
                     <p>Informasi di situs ini bersifat edukatif, bukan pengganti pemeriksaan dokter.</p>
                 </div>
             </div>

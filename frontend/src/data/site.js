@@ -7,7 +7,7 @@ export const WHATSAPP_DISPLAY = "0812-8808-0896";
 // Argumen `message` diabaikan dengan sengaja: pemilik meminta satu pesan yang sama untuk semua tombol.
 export const waLink = () => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WA_DAFTAR_MESSAGE)}`;
 
-// Hanya untuk form di situs: membawa isian orang tua ke WhatsApp.
+// Hanya untuk form di situs (membawa isian orang tua ke WhatsApp) dan halaman privasi, yang bukan pendaftaran.
 export const waLinkWith = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
 export const NAV_LINKS = [

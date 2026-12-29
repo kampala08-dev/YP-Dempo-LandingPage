@@ -55,7 +55,7 @@ export const LEAD_FORMS = {
         submit: "Kirim, minta dihubungi",
         submitWa: "Kirim lewat WhatsApp",
         done: "Terkirim, kami segera menghubungi",
-        consent: "Dengan mengirim, Anda setuju dihubungi tim YAMET lewat WhatsApp untuk keperluan konsultasi.",
+        consent: "Dengan mengirim, Anda sebagai orang tua atau wali setuju data ini disimpan dan dipakai YAMET untuk menjawab pertanyaan Anda, dan dihubungi admin kami lewat WhatsApp.",
     },
     daftar: {
         groups: [
