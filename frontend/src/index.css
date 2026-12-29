@@ -313,12 +313,22 @@
     .pill:is(:hover, :active) .arrow-badge > svg { animation: fly 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
     .group:is(:hover, :focus-visible, :active) .wiggle { animation: wiggle 0.5s ease-in-out; }
 
-    /* From one page of the app to the other, the new one rises from below over the old (switched on in public/index.html) */
+    /* From one page of the app to the other, the new one rises from below over the old (switched on in public/index.html).
+       So does the thank-you over the sent form (Formulir.jsx). */
     ::view-transition-old(root) { animation: none; }
     ::view-transition-new(root) {
         animation: rise 0.6s cubic-bezier(0.6, 0, 0.3, 1) both;
         mix-blend-mode: normal;
     }
+
+    /* Sending a form: the paper plane in the button hovers until there is an answer, then takes off in front of the rising thank-you */
+    .hovering { animation: hover 0.45s ease-in-out infinite alternate; }
+    .take-off { animation: take-off 1.3s linear; }
+    .hovering,
+    .take-off { view-transition-name: plane; } /* one and the same: it leaves the button empty */
+    ::view-transition-group(plane),
+    ::view-transition-new(plane) { animation: none; }
+    ::view-transition-old(plane) { display: none; }
 }
 
 @keyframes drift { to { translate: 0 var(--drift); rotate: var(--spin, 0deg); } }
@@ -332,6 +342,15 @@
 @keyframes pop { from { transform: scale(0.4); } 70% { transform: scale(1.18); } }
 @keyframes fly { 49% { transform: translate(120%, -120%); } 50% { transform: translate(-120%, 120%); } }
 @keyframes wiggle { 25% { rotate: -14deg; } 60% { rotate: 11deg; } }
+@keyframes hover { from { translate: -1px 2px; rotate: -5deg; } to { translate: 2px -2px; rotate: 7deg; } }
+@keyframes take-off { /* a step back, then along a curve: to the right first, then up and away */
+    from { visibility: visible; scale: 0.3; animation-timing-function: ease-out; }
+    18% { translate: -14px 10px; rotate: 34deg; scale: 0.6; animation-timing-function: ease-in; }
+    50% { translate: 26vw -6vh; rotate: 12deg; }
+    69% { translate: 54vw -25vh; rotate: -4deg; }
+    85% { translate: 79vw -56vh; rotate: -14deg; }
+    to { visibility: visible; translate: 100vw -100vh; rotate: -20deg; scale: 1.2; }
+}
 @keyframes rise { from { clip-path: ellipse(60% 0% at 50% 100%); } to { clip-path: ellipse(160% 106% at 50% 100%); } } /* 106% just clears the top corners */
 
 /* index.html carries plain text for crawlers and slow first visits. Between the pages of the app, whose script is
