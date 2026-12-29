@@ -110,11 +110,11 @@
 @layer components {
     /* Pill controls: the one button family on the page */
     .pill {
-        @apply inline-flex items-center justify-center gap-2.5 rounded-full font-semibold transition-[transform,background-color,color,box-shadow] duration-200;
+        @apply inline-flex items-center justify-center gap-2.5 rounded-full font-semibold transition-[transform,scale,background-color,color,box-shadow] duration-200;
         transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     .pill:active {
-        transform: translateY(1px) scale(0.99);
+        scale: 0.96; /* not `transform`: hover and the lightbox arrows already use that */
     }
     .pill-ink {
         @apply bg-yamet-ink text-paper;
@@ -164,6 +164,11 @@
     .wrap {
         @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10;
     }
+
+    /* A dark section laid over the end of the one before it, like a floor mat */
+    .sheet {
+        @apply relative z-10 -mt-10 rounded-t-[40px] lg:-mt-16 lg:rounded-t-[64px];
+    }
 }
 
 /* Lede: second sentence of a two-tone heading */
@@ -192,6 +197,148 @@
 }
 .marquee-track { animation: marquee 32s linear infinite; }
 .marquee-reverse { animation-direction: reverse; }
+
+/* ============================================================
+   Motion: the things in the room move like toys. Clouds puff up, mats slide over, photos spread out of a pile,
+   cards are dealt, stickers roll. The scroll position itself drives it (no script), and only transforms move,
+   so nothing waits to be shown. Without scroll timelines, or with reduced motion, the page simply stands still.
+   Keep .lag, .dealt and the like off elements that links jump to: a moving target is measured in the wrong place.
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        /* Longhands on purpose: the CSS minifier sorts declarations, and an `animation` shorthand would land last and reset the timeline. */
+        .drift,
+        .puff,
+        .lag,
+        .dealt,
+        .tossed > li,
+        .arrive > li > *,
+        .draw,
+        .stop {
+            animation-timing-function: linear;
+            animation-fill-mode: both;
+            animation-timeline: view();
+        }
+
+        /* Hero layers fall behind at their own speed; stickers roll as they go */
+        .drift {
+            animation-name: drift;
+            animation-timeline: scroll(root);
+            animation-range: 0px 100vh;
+        }
+
+        .puff {
+            transform-origin: bottom;
+            animation-name: puff;
+            animation-range: entry 0% cover 35%;
+        }
+
+        /* The end of a section slows down while the next sheet slides over it */
+        .lag {
+            animation-name: lag;
+            animation-range: entry-crossing 100% exit-crossing 100%;
+        }
+        .lag:has(:focus-visible) { animation-name: none; } /* or the sheet could cover what the keyboard is on */
+
+        .dealt {
+            animation-name: deal;
+            animation-range: entry 0% entry 80%;
+        }
+        li:nth-child(odd) > .dealt { --tilt: -5deg; }
+
+        /* Session photos: on phones each one is tossed in from its own side, from sm up they spread out of one pile */
+        .tossed > li {
+            box-shadow: 0 0 0 4px var(--sun); /* keeps overlapping photos apart; the wall colour, so unseen once they are in place */
+            animation-name: toss;
+            animation-range: entry 0% entry 90%;
+        }
+        .tossed > li:nth-child(odd) { --x: -34%; --tilt: -14deg; }
+        .tossed > li:nth-child(even) { --x: 34%; --tilt: 11deg; }
+        @media (min-width: 640px) {
+            .tossed { view-timeline: --photos block; }
+            .tossed > li {
+                animation-timeline: --photos;
+                animation-range: entry 30% entry 85%;
+            }
+            .tossed > li:nth-child(3n + 1) { --x: 100%; }
+            .tossed > li:nth-child(3n + 2) { --x: 0%; }
+            .tossed > li:nth-child(3n) { --x: -100%; }
+            .tossed > li:nth-child(-n + 3) { --y: 50%; }
+            .tossed > li:nth-child(n + 4) { --y: -50%; }
+            .tossed > li:nth-child(1) { --tilt: -13deg; }
+            .tossed > li:nth-child(2) { --tilt: 9deg; }
+            .tossed > li:nth-child(3) { --tilt: 17deg; }
+            .tossed > li:nth-child(4) { --tilt: -6deg; }
+            .tossed > li:nth-child(5) { --tilt: 4deg; }
+            .tossed > li:nth-child(6) { --tilt: -10deg; }
+        }
+
+        /* The gallery rail pulls in from the right like a train. Not the li itself: a swipe would snap to where it stood mid-way. */
+        .arrive { view-timeline: --rail block; }
+        .arrive > li > * {
+            animation-name: arrive;
+            animation-timeline: --rail;
+            animation-range: entry 0% entry 90%;
+        }
+
+        /* The five stops: the line runs along with the reader and each number pops as the line reaches it.
+           Across a wide screen it is done early: after a jump to #alur the row sits just above the bottom of a small laptop. */
+        .draw,
+        .stop {
+            animation-timeline: view(block auto 35%);
+            animation-range: entry-crossing 0% entry-crossing 100%;
+        }
+        .draw { transform-origin: top left; animation-name: draw-down; }
+        .stop { animation-name: pop; }
+        @media (min-width: 1024px) {
+            .draw,
+            .stop { animation-timeline: view(); }
+            .draw {
+                animation-name: draw-across;
+                animation-range: entry-crossing 0px entry-crossing 16vh;
+            }
+            .stop { animation-range: entry-crossing calc(var(--i) * 3vh) entry-crossing calc(var(--i) * 3vh + 4vh); }
+        }
+    }
+
+    /* Hero stickers lean towards the mouse, each by its own --reach */
+    @media (hover: hover) and (pointer: fine) {
+        .follow > * {
+            transform: translate(calc(var(--px, 0) * var(--reach)), calc(var(--py, 0) * var(--reach)));
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    }
+
+    /* The arrow in a button flies out and comes back round; the sticker on a therapy card wiggles */
+    .pill:is(:hover, :active) .arrow-badge > svg { animation: fly 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .group:is(:hover, :focus-visible, :active) .wiggle { animation: wiggle 0.5s ease-in-out; }
+
+    /* From one page of the app to the other, the new one rises from below over the old (switched on in public/index.html) */
+    ::view-transition-old(root) { animation: none; }
+    ::view-transition-new(root) {
+        animation: rise 0.6s cubic-bezier(0.6, 0, 0.3, 1) both;
+        mix-blend-mode: normal;
+    }
+}
+
+@keyframes drift { to { translate: 0 var(--drift); rotate: var(--spin, 0deg); } }
+@keyframes puff { from { transform: scaleY(0.15); } }
+@keyframes lag { to { translate: 0 22vh; } }
+@keyframes deal { from { translate: 0 64px; rotate: var(--tilt, 5deg); } }
+@keyframes toss { from { transform: translate(var(--x), var(--y, 0%)) rotate(var(--tilt)) scale(0.92); } }
+@keyframes arrive { from { translate: calc(var(--i) * 9vw) 0; } }
+@keyframes draw-down { from { transform: scaleY(0); } }
+@keyframes draw-across { from { transform: scaleX(0); } }
+@keyframes pop { from { transform: scale(0.4); } 70% { transform: scale(1.18); } }
+@keyframes fly { 49% { transform: translate(120%, -120%); } 50% { transform: translate(-120%, 120%); } }
+@keyframes wiggle { 25% { rotate: -14deg; } 60% { rotate: 11deg; } }
+@keyframes rise { from { clip-path: ellipse(60% 0% at 50% 100%); } to { clip-path: ellipse(160% 106% at 50% 100%); } } /* 106% just clears the top corners */
+
+/* index.html carries plain text for crawlers and slow first visits. Between the two pages of the app, whose script is
+   already stored, it would only flash by, so the yellow wall stands in. It shows after all if the app takes over 3 s. */
+.from-app body { background: var(--sun); }
+.from-app #root > main { animation: wait-for-app 0.01s 3s both; }
+@keyframes wait-for-app { from { visibility: hidden; } }
 
 @media (prefers-reduced-motion: reduce) {
     .marquee-track { animation: none; }

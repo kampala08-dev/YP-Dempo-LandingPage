@@ -1,6 +1,6 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowBadge } from "./Playful";
+import { ArrowBadge, CloudDivider } from "./Playful";
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -11,6 +11,9 @@ const STEPS = [
     { title: "Sesi Terapi Rutin", desc: "Terapi rutin sesuai program, dengan cara yang menyenangkan untuk anak." },
     { title: "Evaluasi & Laporan", desc: "Perkembangannya dicek berkala dan dilaporkan ke Ayah & Bunda." },
 ];
+
+// The line through the five stops: down the side on phones, across on a wide screen.
+const LINE = "absolute bottom-4 left-[17px] top-4 w-[2px] lg:bottom-auto lg:left-0 lg:right-0 lg:top-[17px] lg:h-[2px] lg:w-auto";
 
 // One session measured like a dimension drawing: 50 minutes therapy + 10 minutes report.
 function SessionBar() {
@@ -60,7 +63,7 @@ function SessionBar() {
 
 export default function Workflow() {
     return (
-        <section id="alur" data-testid="workflow-section" className="on-dark bg-yamet-ink py-20 text-white sm:py-24 lg:py-32">
+        <section id="alur" data-testid="workflow-section" className="sheet on-dark bg-yamet-ink pb-32 pt-20 text-white sm:pb-40 sm:pt-24 lg:pb-52 lg:pt-32">
             <div className="wrap">
                 <h2 className="max-w-[20ch] text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.03em]">
                     Dari observasi sampai laporan.{" "}
@@ -69,12 +72,14 @@ export default function Workflow() {
 
                 {/* The process as stops on one line */}
                 <ol className="relative mt-16 grid gap-10 lg:mt-20 lg:grid-cols-5 lg:gap-6">
-                    <span aria-hidden="true" className="absolute bottom-4 left-[17px] top-4 w-[2px] bg-white/25 lg:bottom-auto lg:left-0 lg:right-0 lg:top-[17px] lg:h-[2px] lg:w-auto" />
+                    <span aria-hidden="true" className={`${LINE} bg-white/25`} />
+                    <span aria-hidden="true" className={`${LINE} draw bg-sun`} />
                     {STEPS.map((s, i) => (
                         <li key={s.title} className="relative pl-14 lg:pl-0 lg:pt-16">
                             <span
                                 aria-hidden="true"
-                                className="absolute left-0 top-0 grid h-9 w-9 place-items-center rounded-full bg-sun text-[1.05rem] font-bold tabular-nums text-yamet-ink"
+                                className="stop absolute left-0 top-0 grid h-9 w-9 place-items-center rounded-full bg-sun text-[1.05rem] font-bold tabular-nums text-yamet-ink"
+                                style={{ "--i": i }}
                             >
                                 {i + 1}
                             </span>
@@ -91,6 +96,7 @@ export default function Workflow() {
                     <ArrowBadge className="bg-yamet-ink text-sun" />
                 </a>
             </div>
+            <CloudDivider fill="#F4C20D" puff />
         </section>
     );
 }

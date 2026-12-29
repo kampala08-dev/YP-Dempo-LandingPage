@@ -81,7 +81,7 @@ export default function Gallery() {
         "pill h-12 w-12 bg-white/10 text-white hover:bg-white/20 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-white/10";
 
     return (
-        <section id="galeri" data-testid="gallery-section" className="on-dark relative bg-mat py-20 text-white sm:py-24 lg:py-28">
+        <section id="galeri" data-testid="gallery-section" className="sheet on-dark bg-mat py-20 text-white sm:py-24 lg:py-28">
             <div className="wrap flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
                 <h2 className="max-w-[22ch] text-[clamp(2.4rem,4.8vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.03em]">
                     Begini suasana sesi di YAMET.{" "}
@@ -99,14 +99,14 @@ export default function Gallery() {
 
             <ul
                 ref={rail}
-                className="rail mt-10 flex scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 pt-2 sm:scroll-px-6 sm:gap-5 sm:px-6 lg:scroll-px-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))] lg:px-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))]"
+                className="rail arrive mt-10 flex scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 pt-2 sm:scroll-px-6 sm:gap-5 sm:px-6 lg:scroll-px-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))] lg:px-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))]"
                 data-testid="gallery-grid"
                 data-lenis-prevent-wheel
             >
                 {GALLERY.map((item, i) => {
                     const portrait = item.h > item.w;
                     return (
-                        <li key={item.id} className="shrink-0 snap-start">
+                        <li key={item.id} className="shrink-0 snap-start" style={{ "--i": Math.min(i, 5) }}>
                             <button
                                 type="button"
                                 onClick={(e) => {

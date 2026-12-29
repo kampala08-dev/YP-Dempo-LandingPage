@@ -16,7 +16,7 @@ const link = "text-white/80 underline decoration-white/0 decoration-2 underline-
 export default function Footer({ base = "", waMessage }) {
     const year = new Date().getFullYear();
     return (
-        <footer data-testid="footer" className="on-dark relative overflow-hidden bg-yamet-ink text-white">
+        <footer data-testid="footer" className="sheet on-dark overflow-hidden bg-yamet-ink text-white">
             <div className="wrap grid gap-12 pb-10 pt-20 sm:grid-cols-2 lg:grid-cols-12 lg:pt-28">
                 <div className="lg:col-span-4">
                     <p className="text-[1.45rem] font-bold leading-tight tracking-[-0.02em]">YAMET Child Development Center</p>

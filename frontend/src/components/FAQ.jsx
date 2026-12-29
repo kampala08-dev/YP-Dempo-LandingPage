@@ -1,6 +1,7 @@
 import React from "react";
 import { WA_DAFTAR_MESSAGE, waLink } from "../data/site";
 import { WhatsAppIcon } from "./Icons";
+import { CloudDivider } from "./Playful";
 import {
     Accordion,
     AccordionContent,
@@ -35,7 +36,7 @@ export const FAQS = [
 
 export default function FAQ({ items = FAQS }) {
     return (
-        <section id="faq" data-testid="faq-section" className="bg-paper pb-20 sm:pb-24 lg:pb-32">
+        <section id="faq" data-testid="faq-section" className="relative bg-paper pb-28 sm:pb-36 lg:pb-48">
             <div className="wrap">
                 <div className="grid gap-10 border-t-[3px] border-yamet-ink pt-16 lg:grid-cols-12 lg:pt-24">
                 <h2 className="text-[clamp(2.2rem,4.4vw,3.6rem)] font-bold leading-[1.02] tracking-[-0.03em] lg:col-span-4">
@@ -77,6 +78,7 @@ export default function FAQ({ items = FAQS }) {
                 </Accordion>
                 </div>
             </div>
+            <CloudDivider fill="#F4C20D" puff />
         </section>
     );
 }

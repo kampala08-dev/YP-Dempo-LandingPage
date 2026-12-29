@@ -43,10 +43,15 @@ const cloud = (() => {
     return `${d}V121Z`;
 })();
 
-/** Scalloped cloud that carries the next section's colour up into this one. */
-export function CloudDivider({ fill = "#FFF7E6", className = "" }) {
+/** Scalloped cloud that carries the next section's colour up into this one (a `relative` section). `puff` lets it swell as it scrolls in. */
+export function CloudDivider({ fill = "#FFF7E6", puff = false }) {
     return (
-        <svg aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none" className={`block w-full ${className}`}>
+        <svg
+            aria-hidden="true"
+            viewBox="0 0 1440 120"
+            preserveAspectRatio="none"
+            className={`pointer-events-none absolute inset-x-0 bottom-[-1px] z-20 block h-[64px] w-full sm:h-[96px] lg:h-[118px] ${puff ? "puff" : ""}`}
+        >
             <path d={cloud} fill={fill} />
         </svg>
     );
@@ -55,7 +60,7 @@ export function CloudDivider({ fill = "#FFF7E6", className = "" }) {
 /** The round arrow at the end of a pill button. */
 export function ArrowBadge({ className = "bg-sun text-yamet-ink" }) {
     return (
-        <span aria-hidden="true" className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ${className}`}>
+        <span aria-hidden="true" className={`arrow-badge grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-full ${className}`}>
             <ArrowUpRight className="h-[18px] w-[18px]" strokeWidth={2.6} />
         </span>
     );

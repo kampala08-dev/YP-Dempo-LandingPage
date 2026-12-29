@@ -7,6 +7,14 @@ import { ArrowBadge, CloudDivider, Doodle, Sticker } from "./Playful";
 
 const EASE = [0.16, 1, 0.3, 1];
 
+// Where the mouse is inside the hero, from -1 to 1. The stickers read it in index.css (.follow).
+function trackPointer(e) {
+    if (e.pointerType !== "mouse") return;
+    const box = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--px", ((2 * (e.clientX - box.left)) / box.width - 1).toFixed(3));
+    e.currentTarget.style.setProperty("--py", ((2 * (e.clientY - box.top)) / box.height - 1).toFixed(3));
+}
+
 /** Age chooser: six tags; each selects the age and jumps to its milestones. */
 function AgePicker({ active, onSelect }) {
     const groups = [...AGE_GROUPS].reverse();
@@ -44,12 +52,12 @@ export default function Hero({ activeAge, onSelectAge }) {
         reduce ? {} : { initial: from, animate: { opacity: 1, y: 0, scale: 1, rotate: 0 }, transition: { duration: 0.8, ease: EASE, delay } };
 
     return (
-        <section id="top" data-testid="hero-section" className="relative isolate overflow-hidden bg-sun pt-[76px] lg:pt-[92px]">
+        <section id="top" data-testid="hero-section" onPointerMove={trackPointer} className="relative isolate overflow-hidden bg-sun pt-[76px] lg:pt-[92px]">
             <div className="wrap relative pb-24 sm:pb-32 lg:h-[min(calc(100svh-92px),820px)] lg:min-h-[700px] lg:pb-0">
                 {/* The name, big and tilted, behind everything */}
                 <div aria-hidden="true" className="relative select-none pt-7 lg:absolute lg:inset-x-0 lg:top-[5%] lg:pt-0">
                     {/* the tilt lives on the wrapper: the entrance animation owns the inner transform */}
-                    <div className="-rotate-[5deg]">
+                    <div className="drift -rotate-[5deg] [--drift:13vh]">
                         <motion.p
                             {...enter(0, { opacity: 0, y: 40 })}
                             className="text-center text-[27vw] font-black leading-[0.82] tracking-[-0.045em] text-white lg:text-[min(23.5vw,21.5rem)]"
@@ -57,9 +65,9 @@ export default function Hero({ activeAge, onSelectAge }) {
                             YAMET
                         </motion.p>
                     </div>
-                    <Sticker domain="komunikasi" className="absolute left-[6%] top-[-6%] h-[17vw] w-[17vw] -rotate-12 lg:left-[14%] lg:top-[-12%] lg:h-28 lg:w-28" />
-                    <Sticker domain="kasar" className="absolute right-[3%] top-[2%] h-[15vw] w-[15vw] rotate-12 lg:right-[11%] lg:top-[-4%] lg:h-24 lg:w-24" />
-                    <Sticker domain="sosial" className="absolute left-[82%] top-[78%] z-20 h-[14vw] w-[14vw] rotate-6 lg:left-[72%] lg:top-[70%] lg:h-[5.5rem] lg:w-[5.5rem]" />
+                    <Sticker domain="komunikasi" className="drift follow absolute left-[6%] top-[-6%] h-[17vw] w-[17vw] -rotate-12 [--drift:20vh] [--reach:22px] [--spin:-70deg] lg:left-[14%] lg:top-[-12%] lg:h-28 lg:w-28" />
+                    <Sticker domain="kasar" className="drift follow absolute right-[3%] top-[2%] h-[15vw] w-[15vw] rotate-12 [--drift:7vh] [--reach:-16px] [--spin:80deg] lg:right-[11%] lg:top-[-4%] lg:h-24 lg:w-24" />
+                    <Sticker domain="sosial" className="drift follow absolute left-[82%] top-[78%] z-20 h-[14vw] w-[14vw] rotate-6 [--drift:-6vh] [--reach:30px] [--spin:50deg] lg:left-[72%] lg:top-[70%] lg:h-[5.5rem] lg:w-[5.5rem]" />
                 </div>
 
                 {/* Real photo, standing in front of the name */}
@@ -70,7 +78,7 @@ export default function Hero({ activeAge, onSelectAge }) {
                         <motion.div
                             {...enter(0.15, { opacity: 0, y: 36 })}
                             aria-hidden="true"
-                            className="pointer-events-none absolute left-[-21.77%] top-[-30%] -z-10 w-[136.24%] select-none"
+                            className="drift pointer-events-none absolute left-[-21.77%] top-[-30%] -z-10 w-[136.24%] select-none [--drift:5vh]"
                         >
                             <img src="/hero/latar-ruang.webp" alt="" width="938" height="776" decoding="async" draggable="false" className="block w-full opacity-20" />
                         </motion.div>
@@ -134,7 +142,7 @@ export default function Hero({ activeAge, onSelectAge }) {
             </div>
 
             {/* The next section rises into the hero as a cloud, in front of the photo's feet */}
-            <CloudDivider className="pointer-events-none absolute inset-x-0 bottom-[-1px] z-20 h-[64px] sm:h-[96px] lg:h-[118px]" />
+            <CloudDivider />
         </section>
     );
 }

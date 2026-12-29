@@ -64,12 +64,12 @@ export default function Services() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`Tanya soal ${s.title} lewat WhatsApp`}
-                                className={`group flex h-full min-h-[300px] flex-col rounded-[28px] p-6 transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:rounded-[28px] sm:p-7 ${s.card}`}
+                                className={`dealt group flex h-full min-h-[300px] flex-col rounded-[28px] p-6 transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:rounded-[28px] active:scale-[0.98] sm:p-7 ${s.card}`}
                             >
                                 <span className="flex items-start justify-between gap-4">
                                     <span className="max-w-[24ch] text-[1.1rem] leading-snug">{s.plain}</span>
                                     {s.domain ? (
-                                        <Sticker domain={s.domain} className="h-14 w-14 shrink-0 [&_path]:fill-white/25" />
+                                        <Sticker domain={s.domain} className="wiggle h-14 w-14 shrink-0 [&_path]:fill-white/25" />
                                     ) : (
                                         <span aria-hidden="true" className="h-14 w-14 shrink-0" />
                                     )}
