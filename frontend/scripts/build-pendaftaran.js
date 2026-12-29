@@ -1,9 +1,11 @@
-// /pendaftaran/ and /formulir/ are the same React app served from their own files. A plain copy of the home page tells
+// /pendaftaran/, /formulir/ and /privasi/ are the same React app served from their own files. A plain copy of the home page tells
 // Google and WhatsApp previews that it *is* the home page, so each copy gets its own identity here.
 const fs = require("fs");
 const path = require("path");
 
 const BUILD = path.join(__dirname, "..", "build");
+
+const WITHOUT_HERO = [/<link rel="preload" href="\/hero\/[^>]*>/, ""]; // the home page's photo, for pages that do not show it
 
 // `title`: keep equal to document.title in the page's component.
 // `fallback`: shown until React takes over, and to crawlers without JavaScript. Wording comes from the same component.
@@ -42,8 +44,21 @@ const PAGES = [
 `,
     extra: [
       [/(?=<link rel="canonical")/, '<meta name="robots" content="noindex">'], // searches should land on /pendaftaran/, which explains the steps
-      [/<link rel="preload" href="\/hero\/[^>]*>/, ""], // the home page's photo, not used here
+      WITHOUT_HERO,
     ],
+  },
+  {
+    dir: "privasi",
+    title: "Kebijakan Privasi | YAMET Palembang Dempo",
+    description:
+      "Ke mana isian formulir di situs YAMET Palembang Dempo pergi, siapa yang membacanya, berapa lama disimpan, dan cara memintanya dihapus.",
+    fallback: `
+<h1>Kebijakan privasi</h1>
+<p>Isian formulir di situs ini dibaca admin dan pengelola YAMET Palembang Dempo, dan disimpan sampai Anda meminta kami menghapusnya.</p>
+<p>Untuk melihat, memperbaiki, atau menghapusnya, kirim pesan ke admin lewat <a href="https://wa.me/6281288080896">WhatsApp +62 812-8808-0896</a>.</p>
+<p><a href="/">Beranda YAMET Palembang Dempo</a></p>
+`,
+    extra: [WITHOUT_HERO],
   },
 ];
 

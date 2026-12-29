@@ -137,7 +137,14 @@ export default function LeadForm({ variant = "kontak", className = "", onSent })
                     </a>
                 </div>
             )}
-            <p className="mt-4 max-w-[52ch] text-[0.95rem] text-yamet-ink/80">{v.consent}</p>
+            <p className="mt-4 max-w-[52ch] text-[0.95rem] text-yamet-ink/80">
+                {v.consent} Cara kami menyimpan dan memakai data ini ada di{" "}
+                {/* A new tab, because leaving would empty the form. `opener` hands it the visit marker, or hitung.js would count a second visit. */}
+                <a href="/privasi/" target="_blank" rel="opener" className="underline decoration-yamet-ink/30 decoration-2 underline-offset-4 hover:decoration-yamet-ink">
+                    kebijakan privasi
+                </a>
+                .
+            </p>
         </form>
     );
 }
