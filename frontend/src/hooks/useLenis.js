@@ -47,7 +47,7 @@ export default function useLenis() {
                 const el = document.querySelector(href);
                 if (el) {
                     e.preventDefault();
-                    // Lenis already honours each target's scroll-margin-top, so no extra offset.
+                    // Lenis already honours the scroll margin and padding in index.css, so no extra offset.
                     lenis.scrollTo(el, { offset: 0 });
                     window.history.pushState(null, "", href);
                 }

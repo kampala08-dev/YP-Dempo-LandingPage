@@ -38,7 +38,7 @@ function AgeTabs({ active, onSelect }) {
     };
 
     return (
-        <div id="pilih-usia" className="relative scroll-mt-24 lg:scroll-mt-28">
+        <div id="pilih-usia" className="relative">
             <div ref={railRef} className="rail -mx-4 -mt-2 scroll-px-4 overflow-x-auto px-4 pb-5 pt-2 sm:-mx-2 sm:px-2">
                 <div role="tablist" aria-label="Usia anak" className="flex min-w-max gap-2.5" onKeyDown={onKey}>
                     {AGE_GROUPS.map((g) => (

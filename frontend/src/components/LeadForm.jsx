@@ -14,7 +14,7 @@ const API = BACKEND === undefined ? null : `${BACKEND}/api`;
 const PHONE = /^(\+?62|0)8\d{7,11}$/;
 
 const field =
-    "mt-2 block w-full scroll-mt-32 rounded-2xl border-2 border-[#807E79] bg-white px-4 py-3.5 text-[1.05rem] text-yamet-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[#6B5F4C] focus:border-yamet-ink focus:shadow-[0_0_0_4px_rgba(25,21,12,0.14)] aria-[invalid=true]:border-[#8a1c14]";
+    "mt-2 block w-full scroll-mt-8 rounded-2xl border-2 border-[#807E79] bg-white px-4 py-3.5 text-[1.05rem] text-yamet-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[#6B5F4C] focus:border-yamet-ink focus:shadow-[0_0_0_4px_rgba(25,21,12,0.14)] aria-[invalid=true]:border-[#8a1c14]";
 
 function Field({ name, label, note, rows, wide, error, ...input }) {
     const Box = rows ? "textarea" : "input";
@@ -97,6 +97,7 @@ export default function LeadForm({ variant = "kontak", className = "", onSent })
         <form
             onSubmit={submit}
             noValidate
+            autoComplete="off" // or Back puts old text into boxes that this form believes are empty; a field's own autoComplete still counts
             data-testid="contact-form"
             className={`rounded-[28px] border-[3px] border-yamet-ink bg-paper p-5 sm:p-8 lg:p-10 ${className}`}
         >

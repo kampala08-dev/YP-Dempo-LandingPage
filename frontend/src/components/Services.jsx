@@ -58,7 +58,7 @@ export default function Services() {
 
                 <ul className="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:mt-16 lg:grid-cols-3">
                     {SERVICES.map((s) => (
-                        <li key={s.id} id={`layanan-${s.id}`} className="scroll-mt-28" data-testid={`service-${s.id}`}>
+                        <li key={s.id} id={`layanan-${s.id}`} data-testid={`service-${s.id}`}>
                             <a
                                 href={waLink(`Halo YAMET Palembang Dempo, saya ingin bertanya tentang ${s.title} untuk anak saya.`)}
                                 target="_blank"
