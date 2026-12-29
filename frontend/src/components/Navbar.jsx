@@ -120,7 +120,7 @@ export default function Navbar({ links = NAV_LINKS, homeHref = "#top", waMessage
                     open ? "visible opacity-100" : "invisible opacity-0"
                 }`}
             >
-                <div className="wrap flex h-[76px] items-center justify-between">
+                <div className="wrap flex h-[76px] shrink-0 items-center justify-between">
                     <img src="/logo-yamet.png" alt="" className="h-12 w-auto" />
                     <button
                         type="button"
@@ -145,7 +145,7 @@ export default function Navbar({ links = NAV_LINKS, homeHref = "#top", waMessage
                         </li>
                     ))}
                 </ul>
-                <div className="wrap mt-auto pb-10">
+                <div className="wrap mt-auto pb-10 pt-4">
                     <a
                         href={waHref}
                         target="_blank"

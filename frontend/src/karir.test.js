@@ -14,7 +14,7 @@ async function openPage() {
     const page = document.createElement("div");
     await act(async () => createRoot(page).render(<Karir />));
     const positions = [...page.querySelectorAll("#lowongan li")].filter((li) => li.querySelector("h3"));
-    return { text: page.querySelector("#lowongan").textContent, positions };
+    return { page, text: page.querySelector("#lowongan").textContent, positions };
 }
 
 test("an open position is applied for by name, at HRD's number; a closed one cannot be applied for", async () => {
@@ -25,6 +25,12 @@ test("an open position is applied for by name, at HRD's number; a closed one can
     expect(none).toBeNull();
     expect(positions[1].textContent).toContain("tidak dibuka");
     expect(text).not.toContain("Belum ada posisi");
+});
+
+test("every WhatsApp button on the page goes to HRD, never to the parents' number", async () => {
+    const { page } = await openPage();
+    const numbers = [...page.querySelectorAll("a[href^='https://wa.me/']")].map((a) => a.pathname);
+    expect(numbers).toEqual(Array(4).fill("/6281372394004")); // header, phone menu, position, footer
 });
 
 test("with every position closed the page says so", async () => {

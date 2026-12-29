@@ -26,7 +26,7 @@ function OpenPosition({ posisi, tugas, pendidikan, catatan }) {
     return (
         <li>
             <div
-                className="dealt on-dark grid gap-8 rounded-[28px] bg-mat p-6 text-white sm:p-9 lg:grid-cols-12 lg:gap-x-12 lg:rounded-[40px] lg:p-14"
+                className="dealt grid gap-8 rounded-[28px] bg-mat p-6 text-white sm:p-9 lg:grid-cols-12 lg:gap-x-12 lg:rounded-[40px] lg:p-14"
                 style={{ "--tilt": "-1.5deg" }}
             >
                 <div className="lg:col-span-6">
@@ -53,9 +53,9 @@ function OpenPosition({ posisi, tugas, pendidikan, catatan }) {
                     </a>
                 </div>
 
-                <div className="self-end lg:col-span-6">
-                    <a href={applyFor(posisi)} target="_blank" rel="noopener noreferrer" className="pill pill-sun h-16 pl-6 pr-4 text-[1.15rem] sm:text-[1.25rem]">
-                        <WhatsAppIcon className="h-7 w-7" />
+                <div className="on-dark self-end lg:col-span-6">
+                    <a href={applyFor(posisi)} target="_blank" rel="noopener noreferrer" className="pill pill-sun min-h-16 py-3 pl-6 pr-4 text-[1.15rem] sm:text-[1.25rem]">
+                        <WhatsAppIcon className="h-7 w-7 shrink-0" />
                         Lamar sebagai {posisi}
                         <ArrowBadge className="bg-yamet-ink text-sun" />
                     </a>
@@ -71,12 +71,12 @@ function OpenPosition({ posisi, tugas, pendidikan, catatan }) {
 
 function ClosedPosition({ posisi, pendidikan }) {
     return (
-        <li className="flex flex-col gap-3 rounded-[28px] border-[3px] border-yamet-ink/20 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-9 lg:rounded-[40px] lg:px-14">
+        <li className="flex flex-col gap-3 rounded-[28px] border-[3px] border-yamet-ink/20 p-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:p-9 lg:rounded-[40px] lg:px-14">
             <div>
                 <h3 className="text-[clamp(1.6rem,2.6vw,2.1rem)] font-bold leading-[1.05] tracking-[-0.025em]">{posisi}</h3>
-                <p className="mt-2 text-[1.1rem] text-ink-soft">{pendidikan.join(", ")}</p>
+                <p className="mt-2 text-[1.1rem] text-ink-soft">{pendidikan.join("; atau ")}</p>
             </div>
-            <p className="text-[1.1rem] font-semibold">Saat ini tidak dibuka</p>
+            <p className="shrink-0 text-[1.1rem] font-semibold">Saat ini tidak dibuka</p>
         </li>
     );
 }
@@ -157,7 +157,7 @@ export default function Karir() {
                 </section>
             </main>
 
-            <Footer base="/" />
+            <Footer base="/" waHref={askHrd} waLabel={`WhatsApp HRD ${HRD_DISPLAY}`} />
         </div>
     );
 }

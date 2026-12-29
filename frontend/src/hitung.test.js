@@ -43,6 +43,15 @@ test("a tab session is one visit, however many pages it loads", () => {
     expect(navigator.sendBeacon.mock.calls[0][0]).toBe("/api/track");
 });
 
+test("the careers page is not a visit, the page for parents opened after it is", () => {
+    window.history.replaceState(null, "", "/karir/");
+    openPage();
+    expect(navigator.sendBeacon).not.toHaveBeenCalled();
+    window.history.replaceState(null, "", "/");
+    openPage();
+    expect(navigator.sendBeacon).toHaveBeenCalledTimes(1);
+});
+
 test("only links to the admin count as a WhatsApp click, on any page of the session", async () => {
     sessionStorage.setItem("yamet-visit", "1"); // not the first page, so no visit is sent
     openPage();
