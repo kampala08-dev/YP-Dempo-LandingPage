@@ -55,7 +55,7 @@ const PAGES = [
     fallback: `
 <h1>Kebijakan privasi</h1>
 <p>Isian formulir di situs ini dibaca admin dan pengelola YAMET Palembang Dempo, dan disimpan sampai Anda meminta kami menghapusnya.</p>
-<p>Tempatnya di server situs ini, dengan salinan di Google Sheet milik klinik dan Telegram pengelola. Servernya bisa berada di luar Indonesia.</p>
+<p>Tempatnya di server situs ini, dengan salinan di Google Sheet milik klinik dan Telegram pengelola. Servernya bisa berada di luar Indonesia, dan cadangan mingguannya disimpan di luar Indonesia.</p>
 <p>Untuk melihat, memperbaiki, atau menghapusnya, kirim pesan ke admin lewat <a href="https://wa.me/6281288080896">WhatsApp +62 812-8808-0896</a>.</p>
 <p><a href="/">Beranda YAMET Palembang Dempo</a></p>
 `,

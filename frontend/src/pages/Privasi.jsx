@@ -89,7 +89,7 @@ export default function Privasi() {
                         </p>
                         <p>
                             Google, Telegram, dan WhatsApp adalah layanan perusahaan lain. Server mereka, begitu juga server yang kami
-                            sewa dan cadangannya, bisa berada di luar Indonesia.
+                            sewa, bisa berada di luar Indonesia. Cadangan mingguan server kami disimpan di luar Indonesia.
                         </p>
                     </Answer>
 
