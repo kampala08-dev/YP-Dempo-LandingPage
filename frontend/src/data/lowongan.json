@@ -1,0 +1,17 @@
+[
+    {
+        "posisi": "Terapis",
+        "dibuka": true,
+        "tugas": "Mendampingi anak dalam sesi 60 menit: 50 menit terapi, lalu 10 menit laporan ke orang tua. Bidangnya wicara, sensori integrasi, okupasi, perilaku, pedagogik, atau fisioterapi.",
+        "pendidikan": [
+            "S1 Psikologi atau Pendidikan Luar Biasa (PLB)",
+            "D3 atau D4 Okupasi Terapi, Terapi Wicara, atau Fisioterapi, dengan STR aktif"
+        ],
+        "catatan": "Lulusan baru boleh melamar."
+    },
+    {
+        "posisi": "Admin / front office",
+        "dibuka": false,
+        "pendidikan": ["Minimal S1"]
+    }
+]

@@ -40,6 +40,9 @@ export default function Footer({ base = "", waMessage }) {
                         <li>
                             <a href="/pendaftaran/" className={link}>Pendaftaran</a>
                         </li>
+                        <li>
+                            <a href="/karir/" className={link}>Karir</a>
+                        </li>
                     </ul>
                 </nav>
 

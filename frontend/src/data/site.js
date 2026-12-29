@@ -3,12 +3,16 @@
 export const WHATSAPP_NUMBER = "6281288080896";
 export const WHATSAPP_DISPLAY = "0812-8808-0896";
 
+// WhatsApp HRD, khusus pelamar kerja (dari pemilik, 29 Des 2026). Nomor di atas untuk orang tua.
+export const HRD_NUMBER = "6281372394004";
+export const HRD_DISPLAY = "0813-7239-4004";
+
 // Semua tombol WhatsApp membuka form pendaftaran dari pemilik (WA_DAFTAR_MESSAGE, di bawah).
 // Argumen `message` diabaikan dengan sengaja: pemilik meminta satu pesan yang sama untuk semua tombol.
 export const waLink = () => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WA_DAFTAR_MESSAGE)}`;
 
-// Hanya untuk form di situs (membawa isian orang tua ke WhatsApp) dan halaman privasi, yang bukan pendaftaran.
-export const waLinkWith = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+// Hanya untuk form di situs (membawa isian orang tua ke WhatsApp), halaman privasi, dan halaman karir (ke HRD), yang bukan pendaftaran.
+export const waLinkWith = (text, number = WHATSAPP_NUMBER) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 
 export const NAV_LINKS = [
     { label: "Tumbuh Kembang", href: "#tumbuh-kembang" },

@@ -1,9 +1,10 @@
-// /pendaftaran/, /formulir/ and /privasi/ are the same React app served from their own files. A plain copy of the home page tells
-// Google and WhatsApp previews that it *is* the home page, so each copy gets its own identity here.
+// /pendaftaran/, /formulir/, /karir/ and /privasi/ are the same React app served from their own files. A plain copy of the home page
+// tells Google and WhatsApp previews that it *is* the home page, so each copy gets its own identity here.
 const fs = require("fs");
 const path = require("path");
 
 const BUILD = path.join(__dirname, "..", "build");
+const LOWONGAN = require("../src/data/lowongan.json").filter((l) => l.dibuka);
 
 const WITHOUT_HERO = [/<link rel="preload" href="\/hero\/[^>]*>/, ""]; // the home page's photo, for pages that do not show it
 
@@ -46,6 +47,22 @@ const PAGES = [
       [/(?=<link rel="canonical")/, '<meta name="robots" content="noindex">'], // searches should land on /pendaftaran/, which explains the steps
       WITHOUT_HERO,
     ],
+  },
+  {
+    dir: "karir",
+    title: "Karir dan Lowongan Kerja | YAMET Palembang Dempo",
+    description:
+      "Lowongan kerja di YAMET Palembang Dempo, pusat tumbuh kembang dan terapi anak di Palembang: posisi yang dibuka, syaratnya, dan cara melamar ke HRD lewat WhatsApp.",
+    fallback: `
+<h1>Bergabung dengan tim YAMET Palembang Dempo</h1>
+<p>Kami pusat tumbuh kembang dan terapi untuk anak usia 0–15 tahun. Lamaran dikirim ke HRD lewat <a href="https://wa.me/6281372394004">WhatsApp +62 813-7239-4004</a>.</p>
+<h2>Lowongan saat ini</h2>
+${LOWONGAN.map((l) => `<h3>${l.posisi}</h3>
+<p>${l.tugas || ""} Pendidikan: ${l.pendidikan.join("; atau ")}. ${l.catatan || ""}</p>`).join("\n") || "<p>Saat ini belum ada lowongan yang dibuka.</p>"}
+<p>Tempat kerja: Jl. Dempo Luar No.558, 17 Ilir, Palembang.</p>
+<p><a href="/">Beranda YAMET Palembang Dempo</a></p>
+`,
+    extra: [WITHOUT_HERO],
   },
   {
     dir: "privasi",

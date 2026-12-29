@@ -18,7 +18,9 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import FloatingWhatsapp from "@/components/FloatingWhatsapp";
 import { DEFAULT_AGE_GROUP } from "@/data/ages";
+import { NAV_LINKS } from "@/data/site";
 import Formulir from "@/pages/Formulir";
+import Karir from "@/pages/Karir";
 import Pendaftaran from "@/pages/Pendaftaran";
 import Privasi from "@/pages/Privasi";
 
@@ -41,7 +43,7 @@ function Landing() {
             >
                 Lewati ke konten
             </a>
-            <Navbar />
+            <Navbar links={[...NAV_LINKS, { label: "Karir", href: "/karir/" }]} />
             <main>
                 <Hero activeAge={age} onSelectAge={selectAge} />
                 <GrowthJourney activeAge={age} onSelectAge={selectAge} />
@@ -77,6 +79,7 @@ function App() {
                     <Route path="/pendaftaran" element={<Pendaftaran />} />
                     <Route path="/formulir" element={<Formulir />} />
                     <Route path="/privasi" element={<Privasi />} />
+                    <Route path="/karir" element={<Karir />} />
                 </Routes>
             </BrowserRouter>
         </div>
