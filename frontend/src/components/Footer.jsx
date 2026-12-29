@@ -13,7 +13,7 @@ const GUIDES = [
 
 const link = "text-white/80 underline decoration-white/0 decoration-2 underline-offset-4 transition-colors hover:text-white hover:decoration-white/60";
 
-export default function Footer({ base = "", waMessage }) {
+export default function Footer({ base = "", waMessage, waHref = waLink(waMessage), waLabel = `WhatsApp ${WHATSAPP_DISPLAY}` }) {
     const year = new Date().getFullYear();
     return (
         <footer data-testid="footer" className="sheet on-dark overflow-hidden bg-yamet-ink text-white">
@@ -24,8 +24,8 @@ export default function Footer({ base = "", waMessage }) {
                     <p className="mt-4 max-w-[34ch] text-[1.02rem] leading-relaxed text-white/70">
                         Pusat tumbuh kembang dan terapi anak usia 0–15 tahun di {ADDRESS_SHORT}.
                     </p>
-                    <a href={waLink(waMessage)} target="_blank" rel="noopener noreferrer" className="pill pill-sun mt-7 h-12 px-6 text-[1.02rem]">
-                        WhatsApp {WHATSAPP_DISPLAY}
+                    <a href={waHref} target="_blank" rel="noopener noreferrer" className="pill pill-sun mt-7 min-h-12 px-6 py-2 text-[1.02rem]">
+                        {waLabel}
                     </a>
                 </div>
 
@@ -39,6 +39,9 @@ export default function Footer({ base = "", waMessage }) {
                         ))}
                         <li>
                             <a href="/pendaftaran/" className={link}>Pendaftaran</a>
+                        </li>
+                        <li>
+                            <a href="/karir/" className={link}>Karir</a>
                         </li>
                     </ul>
                 </nav>

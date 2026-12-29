@@ -1,4 +1,5 @@
-// Feeds the Telegram recap: one "visit" per browser tab session, and a "wa_click" for every WhatsApp link.
+// Feeds the Telegram recap: one "visit" per browser tab session, and a "wa_click" for every link to the admin's WhatsApp.
+// Job applicants are left out, both their visit to /karir/ and their click to HRD's number: the recap is about parents.
 // Counts only: no cookies, no visitor id. Form submissions are counted by the server.
 // Every page loads this file on its own, outside the React bundle, so a failure here cannot blank a page.
 // It is not compiled: keep to syntax that old phones understand.
@@ -30,7 +31,7 @@
     }
 
     document.addEventListener("click", function (e) {
-        if (e.target.closest && e.target.closest('a[href^="https://wa.me/"]')) send("wa_click");
+        if (e.target.closest && e.target.closest('a[href^="https://wa.me/6281288080896"]')) send("wa_click");
     });
-    if (isFirstVisitInSession()) send("visit", visitSource());
+    if (!location.pathname.startsWith("/karir") && isFirstVisitInSession()) send("visit", visitSource());
 })();
