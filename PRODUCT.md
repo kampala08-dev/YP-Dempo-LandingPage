@@ -63,10 +63,12 @@ The differentiators parents confirmed, in this order:
 
 - **Real photos:** 12 photos of therapy sessions in `frontend/public/galeri/` (480, 800, and 1800 px WebP), with captions and alt text in `frontend/src/data/gallery.js`. The rooms are painted yellow with green floor mats, and the photos show therapists with children on the flying fox, swings, tyres, climbing wall, and at therapy tables. Never put a child's name, age, or diagnosis in captions or alt text.
 - **Reviews:** 15 real Google Maps reviews from parents in `frontend/src/components/Testimonials.jsx`, lightly edited. The rating is 5.0 from 127 reviews (confirmed).
+- **Parent videos:** three clips in `frontend/public/video/`, cut from the centre's own Instagram videos. No child's name is heard or shown on screen; keep it that way when recutting.
+- **Parent chats:** three real chats from the centre's Instagram highlight, typed word for word in `Testimonials.jsx`, with children's names replaced by ❤️.
 - **FAQ answers:** in `frontend/src/components/FAQ.jsx`.
 - **Age milestones:** milestone content for ages 0–5 years, adapted from Denver II, in `frontend/src/data/growth.js`. The child portraits there (`u-*.webp`, `hf_*.webp`) are AI-generated, not photos of real YAMET children.
 - **Removed claims:** do not use "Ratusan anak terbantu" or "Tim terapis bersertifikat". The owner did not confirm them.
-- **Not available:** no therapist names or credentials, no prices, no outcome statistics, no video. Do not fabricate any of these.
+- **Not available:** no therapist names or credentials, no prices, no outcome statistics. Do not fabricate any of these.
 
 ## Product Principles
 
