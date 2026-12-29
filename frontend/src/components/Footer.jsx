@@ -24,7 +24,7 @@ export default function Footer({ base = "", waMessage, waHref = waLink(waMessage
                     <p className="mt-4 max-w-[34ch] text-[1.02rem] leading-relaxed text-white/70">
                         Pusat tumbuh kembang dan terapi anak usia 0–15 tahun di {ADDRESS_SHORT}.
                     </p>
-                    <a href={waHref} target="_blank" rel="noopener noreferrer" className="pill pill-sun mt-7 h-12 px-6 text-[1.02rem]">
+                    <a href={waHref} target="_blank" rel="noopener noreferrer" className="pill pill-sun mt-7 min-h-12 px-6 py-2 text-[1.02rem]">
                         {waLabel}
                     </a>
                 </div>

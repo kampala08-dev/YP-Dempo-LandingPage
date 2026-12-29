@@ -30,7 +30,7 @@ function OpenPosition({ posisi, tugas, pendidikan, catatan }) {
                 style={{ "--tilt": "-1.5deg" }}
             >
                 <div className="lg:col-span-6">
-                    <h3 className="text-[clamp(3.4rem,8vw,6.5rem)] font-bold leading-[0.95] tracking-[-0.04em]">{posisi}</h3>
+                    <h3 className="[overflow-wrap:anywhere] text-[clamp(3.4rem,8vw,6.5rem)] font-bold leading-[0.95] tracking-[-0.04em]">{posisi}</h3>
                     {tugas && <p className="mt-5 max-w-[44ch] text-[1.15rem] leading-relaxed">{tugas}</p>}
                 </div>
 
