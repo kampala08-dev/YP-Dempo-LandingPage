@@ -97,6 +97,7 @@ export default function LeadForm({ variant = "kontak", className = "", onSent })
         <form
             onSubmit={submit}
             noValidate
+            autoComplete="off" // or Back puts old text into boxes that this form believes are empty; a field's own autoComplete still counts
             data-testid="contact-form"
             className={`rounded-[28px] border-[3px] border-yamet-ink bg-paper p-5 sm:p-8 lg:p-10 ${className}`}
         >
