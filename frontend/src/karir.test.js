@@ -2,6 +2,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import LOWONGAN from "./data/lowongan.json";
 import Karir from "./pages/Karir";
+import Privasi from "./pages/Privasi";
 
 jest.mock("./data/lowongan.json", () => [
     { posisi: "Terapis", dibuka: true, pendidikan: ["S1"] },
@@ -10,11 +11,16 @@ jest.mock("./data/lowongan.json", () => [
 
 global.IS_REACT_ACT_ENVIRONMENT = true;
 
-async function openPage() {
+async function open(element) {
     const page = document.createElement("div");
-    await act(async () => createRoot(page).render(<Karir />));
+    await act(async () => createRoot(page).render(element));
+    return page;
+}
+
+async function openPage() {
+    const page = await open(<Karir />);
     const positions = [...page.querySelectorAll("#lowongan li")].filter((li) => li.querySelector("h3"));
-    return { page, text: page.querySelector("#lowongan").textContent, positions };
+    return { text: page.querySelector("#lowongan").textContent, positions };
 }
 
 test("an open position is applied for by name, at HRD's number; a closed one cannot be applied for", async () => {
@@ -27,10 +33,13 @@ test("an open position is applied for by name, at HRD's number; a closed one can
     expect(text).not.toContain("Belum ada posisi");
 });
 
-test("every WhatsApp button on the page goes to HRD, never to the parents' number", async () => {
-    const { page } = await openPage();
-    const numbers = [...page.querySelectorAll("a[href^='https://wa.me/']")].map((a) => a.pathname);
-    expect(numbers).toEqual(Array(4).fill("/6281372394004")); // header, phone menu, position, footer
+// Header, phone menu, the page's own button, footer. A mix-up sends parents' chats to HRD, or applicants to the admin.
+test.each([
+    ["careers page", "HRD", <Karir />, "/6281372394004"],
+    ["privacy page", "the admin", <Privasi />, "/6281288080896"],
+])("every WhatsApp button on the %s goes to %s", async (_, who, element, number) => {
+    const page = await open(element);
+    expect([...page.querySelectorAll("a[href^='https://wa.me/']")].map((a) => a.pathname)).toEqual(Array(4).fill(number));
 });
 
 test("with every position closed the page says so", async () => {
