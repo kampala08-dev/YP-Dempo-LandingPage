@@ -70,6 +70,7 @@ export default function LeadForm({ variant = "kontak", className = "", onSent })
             return;
         }
         setFailed(false);
+        toast.dismiss(); // or "belum terkirim" from an earlier try hangs over the thank-you
         if (!API) {
             window.open(waLinkWith(v.message(answers)), "_blank", "noopener,noreferrer");
             return;

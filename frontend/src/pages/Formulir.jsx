@@ -6,7 +6,6 @@ import LeadForm from "@/components/LeadForm";
 import { Sticker } from "@/components/Playful";
 import { PromoNote } from "@/components/Promo";
 import { OPENING_HOURS } from "@/data/site";
-import { pauseSmoothScroll, resumeSmoothScroll } from "@/hooks/useLenis";
 
 const NAV = [
     { label: "Beranda", href: "/" },
@@ -21,9 +20,7 @@ function ThankYou({ whatsapp }) {
 
     // The long form above the reader is gone: go to the top, and let a screen reader start at the heading.
     useEffect(() => {
-        pauseSmoothScroll(); // or a wheel scroll that is still gliding carries the page past the message
         window.scrollTo({ top: 0, behavior: "instant" });
-        resumeSmoothScroll();
         heading.current.focus({ preventScroll: true });
     }, []);
 
@@ -71,7 +68,7 @@ export default function Formulir() {
             </a>
             <Navbar links={NAV} homeHref="/" />
 
-            <main id="isi" className="wrap pb-28 pt-[108px] lg:pb-44 lg:pt-[156px]">
+            <main id="isi" className={`wrap pt-[108px] lg:pt-[156px] ${sent ? "pb-16" : "pb-28 lg:pb-44"}`}>
                 {sent ? (
                     <ThankYou whatsapp={sent.whatsapp} />
                 ) : (
@@ -88,7 +85,8 @@ export default function Formulir() {
                 )}
             </main>
 
-            <Footer base="/" />
+            {/* Nothing below the thank-you: a page still scrolling when the form goes could otherwise carry the reader past it. */}
+            {!sent && <Footer base="/" />}
             <Toaster position="top-center" closeButton toastOptions={{ style: { fontFamily: "Gabarito, system-ui, sans-serif", borderRadius: "18px", fontSize: "1rem" } }} />
         </div>
     );

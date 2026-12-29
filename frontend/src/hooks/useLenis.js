@@ -39,7 +39,8 @@ export default function useLenis() {
 
         // Smooth in-page anchor navigation (nav links, CTAs, footer, etc.)
         const onClick = (e) => {
-            const a = e.target.closest?.('a[href^="#"]');
+            // Not the skip link ("Lewati ke konten"): only the browser's own jump takes the keyboard along.
+            const a = e.target.closest?.('a[href^="#"]:not(.sr-only)');
             if (!a) return;
             const href = a.getAttribute("href");
             if (href && href.length > 1) {

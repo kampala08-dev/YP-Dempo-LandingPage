@@ -33,4 +33,5 @@ test("a registration is handed over for the thank-you once it has arrived; until
     await submit();
     expect(onSent).toHaveBeenCalledTimes(1);
     expect(onSent).toHaveBeenCalledWith(answers);
+    expect(axios.post).toHaveBeenLastCalledWith("/api/leads", expect.objectContaining({ whatsapp: "081200000000" }));
 });
