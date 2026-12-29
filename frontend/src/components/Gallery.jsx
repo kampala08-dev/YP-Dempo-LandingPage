@@ -97,11 +97,12 @@ export default function Gallery() {
                 </div>
             </div>
 
+            {/* Only sideways belongs to the photos. Lenis's stylesheet contains both directions, and then a finger on them can't scroll the page: hence !overscroll-y-auto. */}
             <ul
                 ref={rail}
-                className="rail arrive mt-10 flex scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 pt-2 sm:scroll-px-6 sm:gap-5 sm:px-6 lg:scroll-px-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))] lg:px-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))]"
+                className="rail arrive mt-10 flex scroll-px-4 gap-4 overflow-x-auto !overscroll-y-auto px-4 pb-2 pt-2 sm:scroll-px-6 sm:gap-5 sm:px-6 lg:scroll-px-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))] lg:px-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))]"
                 data-testid="gallery-grid"
-                data-lenis-prevent-wheel
+                data-lenis-prevent-horizontal
             >
                 {GALLERY.map((item, i) => {
                     const portrait = item.h > item.w;

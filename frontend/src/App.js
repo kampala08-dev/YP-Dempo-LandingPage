@@ -18,6 +18,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import FloatingWhatsapp from "@/components/FloatingWhatsapp";
 import { DEFAULT_AGE_GROUP } from "@/data/ages";
+import Formulir from "@/pages/Formulir";
 import Pendaftaran from "@/pages/Pendaftaran";
 
 function Landing() {
@@ -73,6 +74,7 @@ function App() {
                 <Routes>
                     <Route path="/" element={<Landing />} />
                     <Route path="/pendaftaran" element={<Pendaftaran />} />
+                    <Route path="/formulir" element={<Formulir />} />
                 </Routes>
             </BrowserRouter>
         </div>

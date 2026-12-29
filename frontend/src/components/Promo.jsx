@@ -27,6 +27,21 @@ const CONFETTI = [
     [41, 101, 0, `${DOT} bg-sun`],
 ];
 
+/** The discount in one line, for the form page: that is where "Klaim promo" leads. */
+export function PromoNote() {
+    if (Date.now() >= PROMO_ENDS_AT) return null;
+    return (
+        <p className="mt-7 flex items-center gap-4 rounded-[28px] border-[3px] border-yamet-ink bg-paper p-4 text-[1.1rem] font-semibold leading-snug" data-testid="promo-catatan">
+            <Sticker domain="komunikasi" className="h-[4.5rem] w-[4.5rem] shrink-0 -rotate-6 text-[1.4rem] font-black leading-none tracking-[-0.04em] text-white">
+                50%
+            </Sticker>{" "}
+            <span>
+                Diskon uang pangkal untuk pendaftar sebelum tanggal <span className="whitespace-nowrap">2 Januari 2027</span>
+            </span>
+        </p>
+    );
+}
+
 export default function Promo() {
     const [now, setNow] = useState(() => Date.now());
 
@@ -84,7 +99,7 @@ export default function Promo() {
                                 </div>
                             ))}
                         </div>
-                        <a href="#form" className="pill pill-sun mt-5 h-14 w-full text-[1.15rem]" data-testid="promo-klaim">
+                        <a href="/formulir/" className="pill pill-sun mt-5 h-14 w-full text-[1.15rem]" data-testid="promo-klaim">
                             Klaim promo
                         </a>
                     </div>

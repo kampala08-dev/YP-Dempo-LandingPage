@@ -1,16 +1,19 @@
-// /pendaftaran/ is the same React app served from its own file. A plain copy of the home page tells
-// Google and WhatsApp previews that it *is* the home page, so the copy gets its own identity here.
+// /pendaftaran/ and /formulir/ are the same React app served from their own files. A plain copy of the home page tells
+// Google and WhatsApp previews that it *is* the home page, so each copy gets its own identity here.
 const fs = require("fs");
 const path = require("path");
 
 const BUILD = path.join(__dirname, "..", "build");
-const PAGE_URL = "https://yametpalembang.com/pendaftaran/";
-const TITLE = "Pendaftaran Observasi dan Asesmen | YAMET Palembang Dempo"; // keep equal to document.title in Pendaftaran.jsx
-const DESCRIPTION =
-  "Daftar observasi anak di YAMET Palembang Dempo: observasi 60–90 menit bersama tim terapis, lalu asesmen bersama psikolog. Daftar lewat formulir atau WhatsApp.";
 
-// Shown until React takes over, and to crawlers without JavaScript. Wording comes from Pendaftaran.jsx.
-const FALLBACK = `
+// `title`: keep equal to document.title in the page's component.
+// `fallback`: shown until React takes over, and to crawlers without JavaScript. Wording comes from the same component.
+const PAGES = [
+  {
+    dir: "pendaftaran",
+    title: "Pendaftaran Observasi dan Asesmen | YAMET Palembang Dempo",
+    description:
+      "Daftar observasi anak di YAMET Palembang Dempo: observasi 60–90 menit bersama tim terapis, lalu asesmen bersama psikolog. Daftar lewat formulir atau WhatsApp.",
+    fallback: `
 <h1>Daftar observasi untuk si kecil</h1>
 <p>Sebelum terapi dimulai ada dua langkah: observasi bersama tim terapis, lalu asesmen bersama psikolog.</p>
 <p>Pendaftaran: <a href="https://wa.me/6281288080896">WhatsApp +62 812-8808-0896</a></p>
@@ -23,24 +26,45 @@ const FALLBACK = `
 <h2>Alamat dan jam buka</h2>
 <p>Jl. Dempo Luar No.558, 17 Ilir, Palembang. Senin–Jumat 08.00–18.00 WIB · Sabtu 08.00–15.00 WIB · Minggu tutup</p>
 <p><a href="/">Beranda YAMET Palembang Dempo</a></p>
-`;
-
-const REPLACEMENTS = [
-  [/(?<=<title>)[^<]*/, TITLE],
-  [/(?<=<meta name="description" content=")[^"]*/, DESCRIPTION],
-  [/(?<=<link rel="canonical" href=")[^"]*/, PAGE_URL],
-  [/(?<=<meta property="og:title" content=")[^"]*/, TITLE],
-  [/(?<=<meta property="og:description" content=")[^"]*/, DESCRIPTION],
-  [/(?<=<meta property="og:url" content=")[^"]*/, PAGE_URL],
-  [/(?<=<div id="root">\s*<main[^>]*>)[\s\S]*?(?=<\/main>)/, FALLBACK],
+`,
+    extra: [],
+  },
+  {
+    dir: "formulir",
+    title: "Formulir Pendaftaran | YAMET Palembang Dempo",
+    description:
+      "Isi formulir pendaftaran observasi anak di YAMET Palembang Dempo. Admin kami menghubungi Anda lewat WhatsApp untuk mengatur jadwal.",
+    fallback: `
+<h1>Formulir pendaftaran</h1>
+<p>Admin kami menghubungi Anda lewat WhatsApp untuk mengatur jadwal.</p>
+<p>Formulirnya tidak muncul? Daftar lewat <a href="https://wa.me/6281288080896">WhatsApp +62 812-8808-0896</a>.</p>
+<p><a href="/pendaftaran/">Info pendaftaran</a></p>
+`,
+    extra: [
+      [/(?=<link rel="canonical")/, '<meta name="robots" content="noindex">'], // searches should land on /pendaftaran/, which explains the steps
+      [/<link rel="preload" href="\/hero\/[^>]*>/, ""], // the home page's photo, not used here
+    ],
+  },
 ];
 
 const home = fs.readFileSync(path.join(BUILD, "index.html"), "utf8");
-const page = REPLACEMENTS.reduce((html, [pattern, value]) => {
-  // Fail the build instead of quietly publishing a second home page. The live site keeps the previous build.
-  if (!pattern.test(html)) throw new Error(`build/index.html no longer matches ${pattern}`);
-  return html.replace(pattern, () => value);
-}, home);
+for (const { dir, title, description, fallback, extra } of PAGES) {
+  const url = `https://yametpalembang.com/${dir}/`;
+  const page = [
+    [/(?<=<title>)[^<]*/, title],
+    [/(?<=<meta name="description" content=")[^"]*/, description],
+    [/(?<=<link rel="canonical" href=")[^"]*/, url],
+    [/(?<=<meta property="og:title" content=")[^"]*/, title],
+    [/(?<=<meta property="og:description" content=")[^"]*/, description],
+    [/(?<=<meta property="og:url" content=")[^"]*/, url],
+    [/(?<=<div id="root">\s*<main[^>]*>)[\s\S]*?(?=<\/main>)/, fallback],
+    ...extra,
+  ].reduce((html, [pattern, value]) => {
+    // Fail the build instead of quietly publishing a second home page. The live site keeps the previous build.
+    if (!pattern.test(html)) throw new Error(`build/index.html no longer matches ${pattern}`);
+    return html.replace(pattern, () => value);
+  }, home);
 
-fs.mkdirSync(path.join(BUILD, "pendaftaran"), { recursive: true });
-fs.writeFileSync(path.join(BUILD, "pendaftaran", "index.html"), page);
+  fs.mkdirSync(path.join(BUILD, dir), { recursive: true });
+  fs.writeFileSync(path.join(BUILD, dir, "index.html"), page);
+}

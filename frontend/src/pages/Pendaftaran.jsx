@@ -1,14 +1,12 @@
 import React, { useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Toaster } from "sonner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FAQ, { FAQS } from "@/components/FAQ";
 import Gallery from "@/components/Gallery";
-import LeadForm from "@/components/LeadForm";
 import MapCard from "@/components/MapCard";
 import { WhatsAppIcon } from "@/components/Icons";
-import { ArrowBadge, CloudDivider, Doodle, Sticker } from "@/components/Playful";
+import { ArrowBadge, CloudDivider, Sticker } from "@/components/Playful";
 import Promo from "@/components/Promo";
 import { ADDRESS, MAPS_LINK, OPENING_HOURS, WA_DAFTAR_MESSAGE, WHATSAPP_DISPLAY, waLink } from "@/data/site";
 
@@ -20,7 +18,7 @@ const NAV = [
     { label: "Dua langkah", href: "#langkah" },
     { label: "Foto kegiatan", href: "#galeri" },
     { label: "Pertanyaan", href: "#faq" },
-    { label: "Form daftar", href: "#form" },
+    { label: "Form daftar", href: "/formulir/" },
 ];
 
 // What the holistic observation looks at. Dots reuse the development-domain code from the home page.
@@ -105,7 +103,7 @@ export default function Pendaftaran() {
                                     Daftar via WhatsApp
                                     <ArrowBadge />
                                 </a>
-                                <a href="#form" className="pill pill-outline h-14 px-7 text-[1.1rem]" data-testid="daftar-cta-form">
+                                <a href="/formulir/" className="pill pill-outline h-14 px-7 text-[1.1rem]" data-testid="daftar-cta-form">
                                     Isi form pendaftaran
                                 </a>
                             </div>
@@ -203,8 +201,8 @@ export default function Pendaftaran() {
                 <div className="bg-paper pt-16 sm:pt-20" aria-hidden="true" />
                 <FAQ items={FAQ_DAFTAR} />
 
-                {/* Register */}
-                <section className="bg-sun py-20 sm:py-24 lg:py-32" data-testid="daftar-form">
+                {/* Register. The id dates from when the form was here: links to #form may still be around. */}
+                <section id="form" className="bg-sun py-20 sm:py-24 lg:py-32" data-testid="daftar-form">
                     <div className="wrap">
                         <h2 className="max-w-[20ch] text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.03em]">
                             Daftar sekarang.{" "}
@@ -213,40 +211,41 @@ export default function Pendaftaran() {
 
                         <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-16">
                             <div className="lg:col-span-5">
-                                <a href={waLink(WA_DAFTAR)} target="_blank" rel="noopener noreferrer" className="pill pill-ink h-16 w-full px-8 text-[1.25rem] sm:w-auto" data-testid="daftar-whatsapp">
-                                    <WhatsAppIcon className="h-7 w-7" />
-                                    Chat {WHATSAPP_DISPLAY}
-                                </a>
-                                <p className="mt-3 text-[1rem]">Dibalas admin kami di jam buka.</p>
-                                <Doodle kind="loop" className="mt-6 hidden h-12 w-32 lg:block" />
-
-                                <dl className="mt-8 divide-y divide-yamet-ink/15 border-y border-yamet-ink/15 text-[1.08rem]">
-                                    <div className="grid grid-cols-[7rem_1fr] gap-4 py-5">
-                                        <dt className="font-semibold">Jam buka</dt>
-                                        <dd>
-                                            <ul className="space-y-1">
-                                                {OPENING_HOURS.map((h) => (
-                                                    <li key={h.day} className="flex justify-between gap-4">
-                                                        <span>{h.day}</span>
-                                                        <span className={`tabular-nums ${h.closed ? "text-brown" : ""}`}>{h.hours}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </dd>
-                                    </div>
-                                    <div className="grid grid-cols-[7rem_1fr] gap-4 py-5">
-                                        <dt className="font-semibold">Alamat</dt>
-                                        <dd>
-                                            <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="underline decoration-yamet-ink/30 decoration-2 underline-offset-4 hover:decoration-yamet-ink">
-                                                {ADDRESS}
-                                            </a>
-                                        </dd>
-                                    </div>
-                                </dl>
+                                <div className="flex flex-col gap-3 sm:items-start">
+                                    <a href={waLink(WA_DAFTAR)} target="_blank" rel="noopener noreferrer" className="pill pill-ink h-16 px-8 text-[1.25rem]" data-testid="daftar-whatsapp">
+                                        <WhatsAppIcon className="h-7 w-7" />
+                                        Chat {WHATSAPP_DISPLAY}
+                                    </a>
+                                    <a href="/formulir/" className="pill pill-outline h-16 px-8 text-[1.25rem]" data-testid="daftar-isi-form">
+                                        Isi form pendaftaran
+                                    </a>
+                                </div>
+                                <p className="mt-4 text-[1rem]">Dibalas admin kami di jam buka.</p>
                             </div>
 
-                            {/* The anchor sits on the form itself: on a phone the contact details above it fill the first screen. */}
-                            <LeadForm id="form" variant="daftar" className="scroll-mt-28 lg:col-span-7" />
+                            <dl className="divide-y divide-yamet-ink/15 self-start border-y border-yamet-ink/15 text-[1.08rem] lg:col-span-7">
+                                <div className="grid grid-cols-[7rem_1fr] gap-4 py-5">
+                                    <dt className="font-semibold">Jam buka</dt>
+                                    <dd>
+                                        <ul className="space-y-1">
+                                            {OPENING_HOURS.map((h) => (
+                                                <li key={h.day} className="flex justify-between gap-4">
+                                                    <span>{h.day}</span>
+                                                    <span className={`tabular-nums ${h.closed ? "text-brown" : ""}`}>{h.hours}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </dd>
+                                </div>
+                                <div className="grid grid-cols-[7rem_1fr] gap-4 py-5">
+                                    <dt className="font-semibold">Alamat</dt>
+                                    <dd>
+                                        <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="underline decoration-yamet-ink/30 decoration-2 underline-offset-4 hover:decoration-yamet-ink">
+                                            {ADDRESS}
+                                        </a>
+                                    </dd>
+                                </div>
+                            </dl>
                         </div>
 
                         <MapCard />
@@ -255,7 +254,6 @@ export default function Pendaftaran() {
             </main>
 
             <Footer base="/" waMessage={WA_DAFTAR} />
-            <Toaster position="top-center" closeButton toastOptions={{ style: { fontFamily: "Gabarito, system-ui, sans-serif", borderRadius: "18px", fontSize: "1rem" } }} />
         </div>
     );
 }

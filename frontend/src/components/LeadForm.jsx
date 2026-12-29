@@ -37,7 +37,8 @@ function Field({ name, label, note, rows, wide, error, ...input }) {
     );
 }
 
-export default function LeadForm({ id, variant = "kontak", className = "" }) {
+/** `onSent` gets the answers once they have arrived, for a page that shows its own thank-you. Without it the form says so itself. */
+export default function LeadForm({ variant = "kontak", className = "", onSent }) {
     const v = LEAD_FORMS[variant];
     const fields = v.groups.flatMap((g) => g.fields);
     const [form, setForm] = useState({});
@@ -69,6 +70,7 @@ export default function LeadForm({ id, variant = "kontak", className = "" }) {
             return;
         }
         setFailed(false);
+        toast.dismiss(); // or "belum terkirim" from an earlier try hangs over the thank-you
         if (!API) {
             window.open(waLinkWith(v.message(answers)), "_blank", "noopener,noreferrer");
             return;
@@ -76,6 +78,10 @@ export default function LeadForm({ id, variant = "kontak", className = "" }) {
         setSubmitting(true);
         try {
             await axios.post(`${API}/leads`, v.lead({ ...answers, whatsapp: phone }));
+            if (onSent) {
+                onSent(answers);
+                return;
+            }
             setDone(true);
             toast.success("Terima kasih! Tim YAMET akan menghubungi Anda lewat WhatsApp.");
             setForm({});
@@ -89,7 +95,6 @@ export default function LeadForm({ id, variant = "kontak", className = "" }) {
 
     return (
         <form
-            id={id}
             onSubmit={submit}
             noValidate
             data-testid="contact-form"
