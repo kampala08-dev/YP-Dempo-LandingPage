@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Sticker } from "./Playful";
 
-// Owner's announcements (25 Dec 2026). Real deadlines in WIB; each card removes itself once its date has passed.
-const PROMO_ENDS_AT = Date.parse("2027-01-02T00:00:00+07:00"); // "sebelum tanggal 2 Januari": 1 January is the last day
+// Owner's announcements (25 Dec 2026; discount extended 30 Dec). Real deadlines in WIB; each card removes itself once its date has passed.
+const PROMO_ENDS_AT = Date.parse("2027-01-04T00:00:00+07:00"); // through 3 January 2027
 const ASSESSMENT_ENDS_AT = Date.parse("2027-01-09T00:00:00+07:00"); // through 8 January 2027
 const ASSESSMENT_SEATS_LEFT = 4; // counted by the clinic, not by the site: update by hand
 
@@ -36,7 +36,7 @@ export function PromoNote() {
                 50%
             </Sticker>{" "}
             <span>
-                Diskon uang pangkal untuk pendaftar sebelum tanggal <span className="whitespace-nowrap">2 Januari 2027</span>
+                Diskon uang pangkal untuk pendaftar sampai <span className="whitespace-nowrap">3 Januari 2027</span>
             </span>
         </p>
     );
@@ -84,7 +84,7 @@ export default function Promo() {
                             </span>
                         </h2>
                         <p className="mt-2 max-w-[24ch] text-[1.1rem] leading-snug">
-                            untuk pendaftar sebelum tanggal <span className="whitespace-nowrap">2 Januari 2027</span>
+                            untuk pendaftar sampai <span className="whitespace-nowrap">3 Januari 2027</span>
                         </p>
                     </div>
                     <div className="mt-6 lg:mt-0 lg:w-[19rem]">
