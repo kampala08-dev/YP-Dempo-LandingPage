@@ -103,6 +103,10 @@ class TrackEvent(BaseModel):
     source: str = Field(default="", max_length=100)  # utm_source or the referring host name, sent with a visit
 
 
+class Quota(BaseModel):
+    left: int = Field(strict=True, ge=0, le=99)  # the sticker on the page has room for two digits
+
+
 # ============================================================
 # Stats: one document per day (WIB) in `stats`,
 # e.g. {_id: "2026-12-24", visit: 31, wa_click: 9, lead: 2, source: {instagram: 20, other: 11}}
@@ -244,6 +248,19 @@ async def report():
     """The recap as Telegram HTML, fetched by n8n for the report bot. No login here, so counts only: never add leads to it."""
     rows = {doc["_id"]: doc async for doc in db.stats.find({})}
     return {"text": format_recap(rows, today_wib())}
+
+
+@api_router.get("/quota")
+async def get_quota():
+    """Seats left for the assessment, shown on the registration page. null until the first write."""
+    doc = await db.settings.find_one({"_id": "assessment_quota"})
+    return {"left": doc["left"] if doc else None}
+
+
+@api_router.put("/quota", status_code=204)
+async def set_quota(quota: Quota):
+    """n8n copies the number here from the clinic's sheet. No login: nginx lets only this server's own network write."""
+    await db.settings.update_one({"_id": "assessment_quota"}, {"$set": {"left": quota.left}}, upsert=True)
 
 
 # ============================================================
