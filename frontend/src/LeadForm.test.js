@@ -29,8 +29,10 @@ test("a registration is handed over for the thank-you once it has arrived; until
     expect(page.querySelector("[role=alert]")).not.toBeNull();
     expect(inForm()).toEqual(answers);
 
-    axios.post.mockResolvedValueOnce({});
+    axios.post.mockResolvedValue({});
     await submit();
+    await submit(); // a second tap while the thank-you is still coming in
+    expect(axios.post).toHaveBeenCalledTimes(2); // the failed one and the one that arrived
     expect(onSent).toHaveBeenCalledTimes(1);
     expect(onSent).toHaveBeenCalledWith(answers);
     expect(axios.post).toHaveBeenLastCalledWith("/api/leads", expect.objectContaining({ whatsapp: "081200000000" }));

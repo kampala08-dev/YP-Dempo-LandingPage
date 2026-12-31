@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Send } from "lucide-react";
 import { toast } from "sonner";
 import { LEAD_FORMS } from "../data/leadForms";
 import { waLinkWith } from "../data/site";
@@ -37,7 +37,7 @@ function Field({ name, label, note, rows, wide, error, ...input }) {
     );
 }
 
-/** `onSent` gets the answers once they have arrived, for a page that shows its own thank-you. Without it the form says so itself. */
+/** `onSent` gets the answers once they have arrived, for a page that shows its own thank-you in place of the form. Without it the form says so itself. */
 export default function LeadForm({ variant = "kontak", className = "", onSent }) {
     const v = LEAD_FORMS[variant];
     const fields = v.groups.flatMap((g) => g.fields);
@@ -78,19 +78,20 @@ export default function LeadForm({ variant = "kontak", className = "", onSent })
         setSubmitting(true);
         try {
             await axios.post(`${API}/leads`, v.lead({ ...answers, whatsapp: phone }));
-            if (onSent) {
-                onSent(answers);
-                return;
-            }
-            setDone(true);
-            toast.success("Terima kasih! Tim YAMET akan menghubungi Anda lewat WhatsApp.");
-            setForm({});
         } catch (err) {
+            setSubmitting(false);
             setFailed(true);
             toast.error("Pesan belum terkirim. Isian Anda masih tersimpan di form.");
-        } finally {
-            setSubmitting(false);
+            return;
         }
+        if (onSent) {
+            onSent(answers); // and stay locked: a second tap, while the thank-you comes in, would send it all again
+            return;
+        }
+        setSubmitting(false);
+        setDone(true);
+        toast.success("Terima kasih! Tim YAMET akan menghubungi Anda lewat WhatsApp.");
+        setForm({});
     };
 
     return (
@@ -123,7 +124,7 @@ export default function LeadForm({ variant = "kontak", className = "", onSent })
             </div>
             <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center">
                 <button type="submit" disabled={submitting} data-testid="form-submit" className="pill pill-ink h-14 px-7 text-[1.1rem] disabled:cursor-wait disabled:opacity-75">
-                    {submitting ? <Loader2 className="h-5 w-5 animate-spin" /> : done ? <CheckCircle2 className="h-5 w-5" /> : <ArrowRight className="h-5 w-5" />}
+                    {submitting ? <Send className="hovering h-6 w-6 fill-paper stroke-yamet-ink" /> : done ? <CheckCircle2 className="h-5 w-5" /> : <ArrowRight className="h-5 w-5" />}
                     {submitting ? "Mengirim…" : done ? v.done : API ? v.submit : v.submitWa}
                 </button>
             </div>
